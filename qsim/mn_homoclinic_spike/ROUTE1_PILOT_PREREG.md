@@ -205,13 +205,19 @@ The Bridge's read accepts the registration once these are folded in.
 - **(d) Cost.** The measured core-h per pass counts BOTH forms in full: the thin centre passes and every C² set pass.
   The same counting applies everywhere that per-pass cost enters:
   - the 3 core-h check-in;
-  - the 12 core-h pause-and-report cap;
+  - the 12 core-h A2(f) pause-and-ask point;
   - the A2(f) drop-order projection;
   - the TAMED/PARTIAL projection (core-h per pass × (0.03 / w_max_ok) × 1.5, × ρ_cost).
   - The A2(e) calibration pair uses the same `both` method at dev AND production settings, so ρ_cost compares like
     with like.
 - **Unchanged:** the A2 settings (order 15, tolerance 1e−14, MPFR-128), the c1 1% width bar as the arbiter, the
-  w-ladder, the drop order (f1)–(f3), the outcomes, the controls, the 3 core-h check-in, the 12 core-h cap and the
+  w-ladder, the drop order (f1)–(f3), the outcomes, the controls, the 3 core-h check-in, the 12 core-h pause-and-ask point and the
   kill date 2026-12-06 18:00 IST.
   - The code that implements (b) is capd/r1_dev.cpp as committed with this amendment (mode `fpw`, `both`). The later
     pass code (D4–D6) must call the same `ret2` path, and its own guard-built source is committed before any pass.
+- **(e) Wording (the Bridge, 2026-11-29, on accepting A3).**
+  - Every "12 core-h" in this file, including "the cap" on line 25 and "Spend cap" in Conduct, means the A2(f)
+    **pause-and-ask point**. On reaching it, I pause my own PIDs and ask the Bridge. It never stops or kills a job.
+  - Development time estimates (for example "each smoke test under 30 min") are **estimates, not limits**. A run that
+    goes longer is reported to the Bridge, never killed.
+  - Machine: 1 core on the Mac mini for this work until the Bridge says otherwise.

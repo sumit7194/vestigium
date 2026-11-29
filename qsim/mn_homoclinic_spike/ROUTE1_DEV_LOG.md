@@ -120,3 +120,43 @@
   - The expectation for larger sets: the mean-value relative width grows like (|D²|/|D|)·size, about 2–20 × size,
     plus D²-wrapping growth. That is untested beyond w = 1e−8; it is what the pilot's ladder measures.
 - Feeds amendment A3 (the enclosure method fixed before any pass).
+
+## D4 (2026-11-29): the lemma hypotheses (K1)–(K4) and the bounds H_β, H_uu, H_uβ
+- **Code:** capd/r1_dev.cpp, mode `lem`, guard-built (GUARD OK).
+  - Z in w-coordinates is {w_β + Tz : z ∈ [−δ, δ]², β ∈ B}, enclosed by the box ẑ(B) + [−r − |T|δ, r + |T|δ]² × B.
+  - One run makes a thin C¹ centre pass and one C² pass over that box, and applies A3's intersection rule to every
+    set derivative.
+  - From these it:
+    - re-certifies w_β, using the derivative over the larger box, which is valid because it is only wider;
+    - encloses c′;
+    - forms F_z = T⁻¹DP_wT, F_β = T⁻¹(∂_βP + (DP_w − I)c′), F_zz = T⁻¹D²P_ww(T·, T·) and
+      F_zβ = T⁻¹(D²P_wβ + D²P_ww[c′])T;
+    - checks (K1)–(K4) with L := 2c/(1 − d);
+    - computes Q and H as in ROUTE1_LEMMA_DRAFT §3. Every value is an upper bound.
+  - Frame: S2's T (Kerr eigenvectors), with δ = 1e−9 as in S2.
+- **Test:** the Kerr end, β ∈ [0, 1e−8], r = 3e−8, and D3's parametric centre. Dev settings. 1113 s on 1 core
+  (20 min). Output: capd/dev_out/d4_lem_kerr_1e-8.out.
+  - **RESULT lem OK.** The fixed point is CERTIFIED (Y 2.2e−11, Z 2.2e−5), and c′_x = 1.1592484 ± 4.7e−5.
+  - a = 26.8687, b = c = 1.97e−5, d = 0.03724, so L = 4.09e−5, μ = 26.869, ν = 0.519 and κ = 0.0372. K1, K2, K3 and K4
+    all hold.
+  - δ* = 3.7218e−11. S2's Kerr cone run gave 3.7207e−11, which is consistent.
+  - **H_β ≤ 1.50e−3, H_uu ≤ 0.501, H_uβ ≤ 0.713.**
+- **Width structure (development observations, NOT pilot results):**
+  - **b and c are wrapping.** Their true size is about 5e−8 (F_z u_s and s_u at the midpoint). The 3.9e−5 width of
+    every F_z entry comes from the intersected DP widths, about 4e−5, carried through T. This is harmless: it only sets
+    L.
+  - **H_β is wrapping-dominated, about 1e5 ×.** F_β's width is 2.9e−3, while its true size over Z is about
+    |F_zβ|·δ ≈ 2e−8.
+    - The cause is a cancellation: ∂_βP and (I − DP)c′ cancel exactly at z = 0, but the interval sum carries
+      |DP − I|·width(c′) ≈ 26 × 1e−4.
+    - **A rigorous identity-based alternative (NOT used; it would need an amendment).** F(0, β) = 0 for every β, so
+      F_β(0, β) = 0, and F_β(z, β) = ∫₀¹ F_zβ(tz, β) z dt. Hence |F^i_β| ≤ Σ_j ‖F^i_{z_jβ}‖·δ ≈ 20 × 1e−9.
+    - A3(b) fixes the enclosure forms, so this third form is NOT applied. It is proposed to the Bridge as a candidate
+      amendment.
+    - Its effect is small anyway. H_β and F_β enter Q_uβ through H_β‖F^s_us‖ (≈ 5.8e−3) and H_uu·G_β·(A + bL)
+      (≈ 0.5 × 1.45e−3 × 26.9 ≈ 1.95e−2): about 0.025 out of 19.1, i.e. 0.13%. At the BVP
+      start point, h_β(s, β) is bounded more tightly by H_uβ|s|, since h_β(0, β) = 0 (for D5).
+  - **The second-derivative enclosures are the plain C² ones (A3(b)).** F_zz has width 6.95 on every entry, and F_zβ
+    has width 18.7. F^s_uβ = 9.75 ± 9.35 dominates Q_uβ (19.1). That is the D² box wrapping disclosed in A3(a), now
+    seen in the frame.
+  - Q_uu (361) is dominated by the genuine |F^s_uu| ≈ 358.

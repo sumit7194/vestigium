@@ -10,6 +10,8 @@
 //   C^1 passes; the lifted initial set is the mean-value enclosure L(mid U) + DL(U)(U - mid U), and D(P o L) = DP . DL(U).
 // mode "fpw ... form" (D3b): form = plain (D3, C^1 box), mv (mean-value: thin D at the centre + D2(box) . offset, from a C^2
 //   pass over the box) or both (the INTERSECTION of the C^2 pass's plain D(box) and the mean-value form; A3's rule).
+// mode "lem" (D4): the lemma hypotheses (K1)-(K4) over Z = (w_beta + T[-delta, delta]^2) x B and the bounds H_beta, H_uu, H_ubeta
+//   (ROUTE1_LEMMA_DRAFT), with every set derivative by A3's intersection rule; also re-certifies w_beta and encloses c'.
 // Usage: r1_dev jet T x y px py beta  |  r1_dev ret Tstop x px beta order tol  |  r1_dev fpw Tstop xbar pxbar b0 b1 r order tol
 #include "capd/capdlib.h"
 #include "capd/mpcapdlib.h"
@@ -169,10 +171,100 @@ static int run_fpw(int argc, char** argv) {
   std::printf("CPRIME x %s\nCPRIME px %s\n", e(cx).c_str(), e(cp).c_str());
   return ok ? 0 : 3;
 }
+// ---- D4: the route-1 lemma hypotheses (K1)-(K4) and the bounds H_beta, H_uu, H_ubeta (ROUTE1_LEMMA_DRAFT §2-3) ----
+static MpInterval Qd(std::string s) {   // exact decimal "[-]i.f[e[+-]k]" (or a rational) -> outward-rounded interval
+  if (s.find('.') == std::string::npos && s.find('e') == std::string::npos && s.find('E') == std::string::npos) return Qs(s);
+  int ex = 0; size_t ep = s.find_first_of("eE"); if (ep != std::string::npos) { ex = std::stoi(s.substr(ep + 1)); s = s.substr(0, ep); }
+  bool neg = !s.empty() && s[0] == '-'; if (neg || (!s.empty() && s[0] == '+')) s = s.substr(1);
+  size_t dp = s.find('.'); std::string ip = s.substr(0, dp), fp = dp == std::string::npos ? "" : s.substr(dp + 1);
+  std::string num = ip + fp; int den = (int)fp.size() - ex; while (num.size() > 1 && num[0] == '0') num = num.substr(1);
+  std::string q = (neg ? "-" : "") + num; if (den > 0) q += "/1" + std::string(den, '0'); else if (den < 0) q += std::string(-den, '0');
+  return Qs(q);
+}
+static MpInterval up(const MpInterval& x) { return MpInterval(absmax(x).rightBound()); }   // thin upper bound of |x|
+static int run_lem(int argc, char** argv) {
+  if (argc < 17) { std::cerr << "usage: r1_dev lem Tstop xbar pxbar b0 b1 r ctx ctp T00 T01 T10 T11 delta order tol\n"; return 2; }
+  MpInterval Tstop = Qs(argv[2]), xb = Qd(argv[3]), pb = Qd(argv[4]), B(Qd(argv[5]).leftBound(), Qd(argv[6]).rightBound()), r = Qd(argv[7]);
+  MpInterval ctx = Qd(argv[8]), ctp = Qd(argv[9]); IM T(2, 2); T[0][0] = Qd(argv[10]); T[0][1] = Qd(argv[11]); T[1][0] = Qd(argv[12]); T[1][1] = Qd(argv[13]);
+  MpInterval delta = Qd(argv[14]); int order = std::stoi(argv[15]); double tol = std::stod(argv[16]);
+  MpInterval bm(B.mid().leftBound()), hw = absmax(B - bm);
+  MpInterval dT = T[0][0] * T[1][1] - T[0][1] * T[1][0]; if (dT.contains(MpInterval(0))) throw std::runtime_error("T singular");
+  IM Ti(2, 2); Ti[0][0] = T[1][1] / dT; Ti[0][1] = -T[0][1] / dT; Ti[1][0] = -T[1][0] / dT; Ti[1][1] = T[0][0] / dT;
+  capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f); capd::MpIMap L(lift5, 3, 5, 5, 2); setpar(L);
+  // Z in w-coordinates: {w_beta + T z : z in [-delta, delta]^2, beta in B}, with w_beta in zhat(beta) + [-r, r]^2 (certified below)
+  MpInterval Rx = r + absmax(ctx) * hw + (absmax(T[0][0]) + absmax(T[0][1])) * delta, Rp = r + absmax(ctp) * hw + (absmax(T[1][0]) + absmax(T[1][1])) * delta;
+  IV U(3); U[0] = xb + MpInterval(-Rx.rightBound(), Rx.rightBound()); U[1] = pb + MpInterval(-Rp.rightBound(), Rp.rightBound()); U[2] = B;
+  IV Upt(3); Upt[0] = xb; Upt[1] = pb; Upt[2] = bm;
+  Ret a = ret1(f, L, Upt, Tstop, order, tol); Ret2 q = ret2(f, L, U, Tstop, order, tol); IV Dl = U - Upt;
+  IM D(2, 3);   // A3(b): the intersection of the plain C2-pass enclosure and the mean-value form
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) {
+    MpInterval mv = a.D[i][j]; for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c];
+    D[i][j] = isect(q.D[i][j], mv); std::printf("DFORM %d %d plain %s mv %s used %s\n", i, j, wd(q.D[i][j]).c_str(), wd(mv).c_str(), wd(D[i][j]).c_str()); }
+  // (i) the parametric fixed point on zhat(beta) + [-r, r]^2 (derivative over U, a superset of the ball: valid, only wider)
+  IV G0(2); G0[0] = a.P[0] - xb; G0[1] = a.P[1] - pb;
+  IM DG(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) DG[i][j] = D[i][j] - (i == j ? MpInterval(1) : MpInterval(0));
+  IV DtG(2); for (int i = 0; i < 2; ++i) DtG[i] = DG[i][0] * ctx + DG[i][1] * ctp + D[i][2];
+  MpInterval m00(DG[0][0].mid().leftBound()), m01(DG[0][1].mid().leftBound()), m10(DG[1][0].mid().leftBound()), m11(DG[1][1].mid().leftBound());
+  MpInterval det = m00 * m11 - m01 * m10; IM A(2, 2); A[0][0] = m11 / det; A[0][1] = -m01 / det; A[1][0] = -m10 / det; A[1][1] = m00 / det;
+  IV AG0 = A * G0, ADt = A * DtG; IM ADG = A * DG;
+  MpInterval Y(0), Zk(0);
+  for (int i = 0; i < 2; ++i) { MpInterval yi = absmax(AG0[i]) + absmax(ADt[i]) * hw; if (yi.rightBound() > Y.rightBound()) Y = MpInterval(yi.rightBound());
+    MpInterval row = absmax((i == 0 ? MpInterval(1) : MpInterval(0)) - ADG[i][0]) + absmax((i == 1 ? MpInterval(1) : MpInterval(0)) - ADG[i][1]);
+    if (row.rightBound() > Zk.rightBound()) Zk = MpInterval(row.rightBound()); }
+  MpInterval marg = Zk * r - r + Y; bool fpok = Zk.rightBound() < 1 && marg.rightBound() < 0;
+  MpInterval dd = DG[0][0] * DG[1][1] - DG[0][1] * DG[1][0]; if (dd.contains(MpInterval(0))) throw std::runtime_error("D_z G singular on U");
+  IV cp(2); cp[0] = -(DG[1][1] * D[0][2] - DG[0][1] * D[1][2]) / dd; cp[1] = -(-DG[1][0] * D[0][2] + DG[0][0] * D[1][2]) / dd;
+  std::printf("LEM beta [%s] r %s delta %s Ux %s Upx %s\n", e(B).c_str(), e(r).c_str(), e(delta).c_str(), e(U[0]).c_str(), e(U[1]).c_str());
+  std::printf("FIXEDPOINT Y %s Z %s margin %s -> %s\n", e(Y).c_str(), e(Zk).c_str(), e(marg).c_str(), fpok ? "CERTIFIED" : "FAIL");
+  std::printf("CPRIME x %s\nCPRIME px %s\n", e(cp[0]).c_str(), e(cp[1]).c_str());
+  // (ii) frame derivatives of F_beta(z) = T^-1 (P(w_beta + T z, beta) - w_beta) over Z; u = 0, s = 1
+  IM Dw(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) Dw[i][j] = D[i][j];
+  IM Fz = Ti * Dw * T; IV Fb(2);
+  { IV v(2); for (int i = 0; i < 2; ++i) v[i] = D[i][2] + (Dw[i][0] - (i == 0 ? MpInterval(1) : MpInterval(0))) * cp[0] + (Dw[i][1] - (i == 1 ? MpInterval(1) : MpInterval(0))) * cp[1]; Fb = Ti * v; }
+  MpInterval Fzz[2][2][2], Fzb[2][2];
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) {
+    MpInterval sb(0); for (int al = 0; al < 2; ++al) for (int b = 0; b < 2; ++b) { MpInterval t = q.D2[al][b][2]; for (int c = 0; c < 2; ++c) t += q.D2[al][b][c] * cp[c]; sb += Ti[i][al] * t * T[b][j]; }
+    Fzb[i][j] = sb;
+    for (int k = 0; k < 2; ++k) { MpInterval s2(0); for (int al = 0; al < 2; ++al) for (int b = 0; b < 2; ++b) for (int c = 0; c < 2; ++c) s2 += Ti[i][al] * q.D2[al][b][c] * T[b][j] * T[c][k]; Fzz[i][j][k] = s2; } }
+  // (K4) finiteness, fails closed
+  capd_proof::require_finite_all(Fz, "F_z"); capd_proof::require_finite_all(Fb, "F_beta"); capd_proof::require_finite_all(cp, "c'");
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) { capd_proof::require_finite(Fzb[i][j], "F_zbeta"); for (int k = 0; k < 2; ++k) capd_proof::require_finite(Fzz[i][j][k], "F_zz"); }
+  const char* nm[2] = {"u", "s"};
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) std::printf("F_z %s_%s %s\n", nm[i], nm[j], e(Fz[i][j]).c_str());
+  for (int i = 0; i < 2; ++i) std::printf("F_beta %s %s\n", nm[i], e(Fb[i]).c_str());
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) for (int k = j; k < 2; ++k) std::printf("F_zz %s_%s%s %s\n", nm[i], nm[j], nm[k], e(Fzz[i][j][k]).c_str());
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) std::printf("F_zbeta %s_%sbeta %s\n", nm[i], nm[j], e(Fzb[i][j]).c_str());
+  // first-order bounds and (K1)-(K3)
+  MpInterval av(Fz[0][0].leftBound()), Av = up(Fz[0][0]), bv = up(Fz[0][1]), cv = up(Fz[1][0]), dv = up(Fz[1][1]);
+  if (!(av.leftBound() > 0) || !(dv.rightBound() < 1)) { std::printf("K1 FAIL (a <= 0 or d >= 1)\n"); return 3; }
+  MpInterval Lv = up(2 * cv / (1 - dv));                         // L := 2c/(1-d): then nu = (1+d)/2 < 1 and c <= L(mu - d) when mu > 1
+  MpInterval mu(MpInterval(av - bv * Lv).leftBound());
+  MpInterval kap = up(dv + Lv * bv), nu = up(cv / Lv + dv);
+  bool K1 = Lv.rightBound() <= 1 && Lv.leftBound() > 0 && mu.leftBound() > 1 && (cv + dv * Lv).rightBound() <= (Lv * mu).leftBound() && nu.rightBound() < 1;
+  bool K2 = kap.rightBound() < 1, K3 = kap.rightBound() < (mu * mu).leftBound() && kap.rightBound() < mu.leftBound();
+  MpInterval dstar(MpInterval(delta / (Av + bv * Lv)).leftBound());
+  std::printf("BOUNDS a %s A %s b %s c %s d %s\n", e(av).c_str(), e(Av).c_str(), e(bv).c_str(), e(cv).c_str(), e(dv).c_str());
+  std::printf("K L %s mu %s nu %s kappa %s deltastar %s\n", e(Lv).c_str(), e(mu).c_str(), e(nu).c_str(), e(kap).c_str(), e(dstar).c_str());
+  std::printf("K1 %s K2 %s K3 %s K4 OK (all finite)\n", K1 ? "OK" : "FAIL", K2 ? "OK" : "FAIL", K3 ? "OK" : "FAIL");
+  if (!(K1 && K2 && K3 && fpok)) { std::printf("RESULT lem FAIL\n"); return 3; }
+  // the lemma's bounds (§3 b-d), all upper bounds
+  MpInterval FsB = up(Fb[1]), FuB = up(Fb[0]);
+  MpInterval Fsuu = up(Fzz[1][0][0]), Fsus = up(Fzz[1][0][1]), Fsss = up(Fzz[1][1][1]), Fuuu = up(Fzz[0][0][0]), Fuus = up(Fzz[0][0][1]), Fuss = up(Fzz[0][1][1]);
+  MpInterval Fsub = up(Fzb[1][0]), Fssb = up(Fzb[1][1]), Fuub = up(Fzb[0][0]), Fusb = up(Fzb[0][1]);
+  MpInterval Qb = FsB + Lv * FuB, Hb = up(Qb / (1 - kap));
+  MpInterval Quu = Fsuu + 2 * Lv * Fsus + Lv * Lv * Fsss + Lv * (Fuuu + 2 * Lv * Fuus + Lv * Lv * Fuss), Huu = up(Quu / (mu * mu - kap));
+  MpInterval Gb = FuB + bv * Hb;
+  MpInterval Qub = Fsub + Hb * Fsus + Lv * Fssb + Lv * Hb * Fsss + Huu * Gb * (Av + bv * Lv) + Lv * (Fuub + Hb * Fuus + Lv * Fusb + Lv * Hb * Fuss), Hub = up(Qub / (mu - kap));
+  std::printf("Q beta %s uu %s ubeta %s\n", e(up(Qb)).c_str(), e(up(Quu)).c_str(), e(up(Qub)).c_str());
+  std::printf("H beta %s uu %s ubeta %s\n", e(Hb).c_str(), e(Huu).c_str(), e(Hub).c_str());
+  std::printf("RESULT lem OK (K1-K4 hold on Z; the bounds hold on D = [-deltastar, deltastar] x B)\n");
+  return 0;
+}
 int main(int argc, char** argv) {
   try {
     R::setDefaultPrecision(128);
     if (argc > 1 && std::string(argv[1]) == "fpw") return run_fpw(argc, argv);
+    if (argc > 1 && std::string(argv[1]) == "lem") return run_lem(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "ret") return run_ret(argc, argv);
     if (argc < 8) { std::cerr << "usage: r1_dev jet T x y px py beta (exact rationals)\n"; return 2; }
     capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f);
