@@ -248,3 +248,54 @@
   reach about 1e−6 relative. That would put the D² part of [t′] at about 3% relative, plus the ~1% floor.
   - **This is NOT under 1%, but it is far under the rel_width < 2 that 0 ∉ [t′] needs.** The 1% bar is the pilot's
     informativeness arbiter for the scaling projection; it is not the proof's requirement.
+
+## D5c C³ pilot (2026-11-29): the mean-value D² over one node set (CAPD Cn jets)
+- **Code:** capd/r1_dev.cpp, `ret3p`, `jd` and mode `c3cmp`, guard-built. D² over the registered parallelepiped is
+  computed as thin C² at the centre plus D³(set)·Δ, from CAPD C³ jets (Faà di Bruno at order 3); it is intersected with
+  the plain C³-pass D² (A3(b)).
+- **Run:** node 1 of D5, dev settings, 65 min on 1 core (the C² `d2cmp` run took 28 min, so 2.3× per node). Output:
+  capd/dev_out/d5c_c3cmp_node1.out.
+- **Result:** the D² max relative width is **1.4e−6 mean-value** against 4.9e−2 plain (C³ pass) and 1.1e−2 for the C²
+  parallelepiped. That is about **8000× tighter** than the C² parallelepiped. The mean-value width sits on the thin
+  centre's own width (1.0e−6 at dev settings), so the dev settings are now its floor.
+- A C³ D² is a new enclosure form, so it needs an amendment before any pass.
+
+## D5c lem over the parallelepiped (2026-11-29)
+- `lem` with the 17th argument `ppd`. Output: capd/dev_out/d5c_lem_ppd_kerr_1e-8.out.
+- lem OK. The frame fixed point is CERTIFIED. L = 3.43e−5, δ* = 3.72e−11, H_β = 2.65e−8, H_uu = 0.500,
+  **H_uβ = 0.658** (0.713 with boxes).
+
+## D5d (2026-11-30): the β-uniform half BVP over the registered parallelepipeds, both [t′] assemblies
+- **Run:** `r1_dev bvp dev_out/d5c_ppd_kerr_1e-8.spec` (`sets ppd`), at the Kerr end, β ∈ [0, 1e−8], dev settings.
+  2 h 59 min on 1 core (10,671 core-s). Output: capd/dev_out/d5c_ppd_kerr_1e-8.out.
+- **The checks all pass:**
+  - the frame fixed point is CERTIFIED, inside lem's ball;
+  - the BVP Krawczyk is CERTIFIED, with weighted ‖I − A DF‖ = 1.3e−6;
+  - the reach is 1.35e−11 against δ* = 3.72e−11 (the margin is 64% of δ*);
+  - det(D_k) contains 1 at all 9 nodes (the symplectic check behind the telescoped assembly).
+- **[t′], telescoped:** −1.0021e−3, width **0.295, rel_width 295**, so 0 ∈ [t′]. The old assembly gives width 0.371,
+  rel_width 370. The midpoint agrees with Step A's certified −1.00307e−3 to 0.1%.
+  - The parallelepiped brings the old assembly from 1250 (D5, boxes) down to 370, a factor of 3.4. Telescoping gains a
+    further 1.26×.
+- **Where the width sits:** TTERM 8 (the last half-step) has width 0.283, which is 96% of the total. TTERM 7 has width
+  0.012. Each earlier term has a relative width of about 0.09, and the cancellation in ω amplifies the relative width
+  of D′_k by about 30×.
+- **Two floors.**
+  1. **D² over the node sets.** The C² parallelepiped D² reaches 1.1e−2 relative. The C³ pilot gives 1.4e−6.
+  2. **The X′ enclosure.** The ZPRIME widths are 6.6e−5 (x) and 7.9e−5 (p_x), against |z′_x| ≈ 1.16.
+     - Float X″(0) from d5_x2.py (output capd/dev_out/d5d_x2_float.out; three h agree on the x components) is
+       z″_x ≈ −1.46 at every node and z″_p ≤ 0.47.
+     - So the genuine variation of z′ over w = 1e−8 is about 1.5e−8. **The enclosure is about 4000× wider than the
+       genuine variation.** This is the dependency loss in −DF⁻¹F_β over the set, not the dynamics.
+     - A mean-value X′ (thin X′(β̄) + X″(set)·w/2, needing only C² over the sets) would remove it. That is a new
+       enclosure form, so it needs an amendment.
+- **Inferred, not measured:**
+  - **C³ D² alone** (X′ kept as now) shrinks the D′ widths by about 5–25×. At node 1 the D′ width goes from 1.10 to
+    0.20, and the z′ widths then dominate. That gives [t′] rel_width ≈ 12–60, so 0 stays in [t′].
+  - **C³ D² plus a mean-value X′** leaves the thin-centre floor, about 1e−6 relative on D′. Through the ×30
+    cancellation and TTERM 8's further ×30, that gives **[t′] rel_width of order 1e−3 to 1e−2, around the 1% bar
+    (0.01), on an unknown side.**
+  - The genuine t″ has not been measured. It is a possible third floor.
+- **Growth with w:** both mean-value widths are linear in w. So 1e−6 would be about 100× worse (rel 0.1–1) and 1e−4
+  about 10⁴× worse (uninformative). The reach at 1e−4 has not been checked.
+- **Cost (estimates, not limits):** a C³ pass is about 2.3 × 3 h ≈ 7 h on 1 core. An explicit β₀ needs β₀/w passes.

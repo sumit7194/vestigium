@@ -18,7 +18,7 @@ machinery itself is not in doubt. Two of our own bugs were caught by exactly the
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24602464.svg)](https://doi.org/10.5281/zenodo.24602464) Archived release v2026.11.28: DOI
 [10.5281/zenodo.24602464](https://doi.org/10.5281/zenodo.24602464) (this version), [10.5281/zenodo.24602463](https://doi.org/10.5281/zenodo.24602463) (all versions).
-**Paper (preprint):** [doi:10.5281/zenodo.24623276](https://doi.org/10.5281/zenodo.24623276), *Chaotic geodesics in the
+**Paper (preprint):** [doi:10.5281/zenodo.24659743](https://doi.org/10.5281/zenodo.24659743) (v2, 29 November 2026; all versions [doi:10.5281/zenodo.24623275](https://doi.org/10.5281/zenodo.24623275)), *Chaotic geodesics in the
 Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)*, 6 pages, with a one-page plain
 summary and a referee guide.
 

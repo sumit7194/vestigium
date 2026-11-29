@@ -153,6 +153,41 @@ static Ret2 ret2p(capd::MpIMap& f, capd::MpIMap& L, const IV& um, const IM& C3, 
     capd_proof::require_finite(acc, "D2(PoL) ppd"); o.D2[a][b][cc] = acc; o.D2[a][cc][b] = acc; }
   return o;
 }
+// D5c-C3: one C^3 return of the parallelepiped {um + C3 rt}; TRUE derivatives of P o L over the set: D (2x3), D2 (2x3x3), D3 (2x3x3x3),
+// by Faa di Bruno at order 3 from CAPD jets (Taylor coefficients x multi-index factorial = true derivatives).
+struct Ret3 { IM D; MpInterval D2[2][3][3]; MpInterval D3[2][3][3][3]; };
+template <class J> static MpInterval jd(const J& jet, int i, std::vector<int> ix) {   // true derivative d^|ix| f_i / dx_ix
+  std::sort(ix.begin(), ix.end()); capd::vectalg::Multipointer mp(ix.size(), ix.data()); return jet(mp)[i] * MpInterval((double)mp.factorial());
+}
+static Ret3 ret3p(int order, double tol, const IV& um, const IM& C3, const IV& r3, const MpInterval& Tstop) {
+  capd::MpIMap f(mn_vf5, 5, 5, 5, 3); setpar(f); capd::MpIMap L(lift5, 3, 5, 5, 3); setpar(L);
+  IV rt(3); for (int i = 0; i < 3; ++i) rt[i] = MpInterval(-r3[i].rightBound(), r3[i].rightBound());
+  IV U = um + C3 * rt; IM DLm(5, 3); IV xm = L(um, DLm); IM DLU(5, 3); L(U, DLU);
+  capd::MpIMap::JetType JL(5, 3, 3); L(U, JL);                                   // the lift's jet over the hull U
+  IM Bm = DLm * C3; IM B5(5, 5); for (int i = 0; i < 5; ++i) for (int j = 0; j < 3; ++j) B5[i][j] = MpInterval(Bm[i][j].mid().leftBound());
+  IM Bt(5, 3); for (int i = 0; i < 5; ++i) for (int j = 0; j < 3; ++j) Bt[i][j] = B5[i][j];
+  IV c(5); for (int i = 0; i < 5; ++i) c[i] = MpInterval(xm[i].mid().leftBound());
+  IV rem = (xm - c) + (DLU * C3 - Bt) * rt; IV r0(5); for (int i = 0; i < 3; ++i) r0[i] = rt[i]; r0[3] = MpInterval(0); r0[4] = MpInterval(0);
+  capd::MpICnOdeSolver solver(f, order); solver.setAbsoluteTolerance(tol); solver.setRelativeTolerance(tol);
+  capd::MpICnTimeMap tm(solver); capd::MpCnRect2Set s(c, B5, r0, rem, 3); MpInterval T = Tstop; tm(T, s);
+  IV cS = (IV)s; if (!(cS[1].rightBound() < 0)) throw std::runtime_error("y(Tstop) < 0 not certified (C3)");
+  capd::MpICoordinateSection section(5, 1); capd::MpICnPoincareMap pm(solver, section, capd::poincare::MinusPlus);
+  capd::MpCnRect2Set::JetType phi(5, 3); MpInterval rtt; IV P = pm(s, phi, rtt); capd::MpCnRect2Set::JetType JP = pm.computeDP(phi);
+  capd_proof::require_finite_all(P, "P (C3)");
+  Ret3 o; o.D = IM(2, 3); int rows[2] = {0, 2};
+  auto Lj = [&](int j, std::vector<int> ix) { return jd(JL, j, ix); };
+  for (int a = 0; a < 2; ++a) { int i = rows[a];
+    for (int b = 0; b < 3; ++b) { MpInterval acc(0); for (int j = 0; j < 5; ++j) acc += jd(JP, i, {j}) * Lj(j, {b}); o.D[a][b] = acc; }
+    for (int b = 0; b < 3; ++b) for (int cc = 0; cc < 3; ++cc) { MpInterval acc(0);
+      for (int j = 0; j < 5; ++j) for (int k = 0; k < 5; ++k) acc += jd(JP, i, {j, k}) * Lj(j, {b}) * Lj(k, {cc});
+      for (int j = 0; j < 5; ++j) acc += jd(JP, i, {j}) * Lj(j, {b, cc}); o.D2[a][b][cc] = acc; }
+    for (int b = 0; b < 3; ++b) for (int cc = 0; cc < 3; ++cc) for (int d = 0; d < 3; ++d) { MpInterval acc(0);
+      for (int j = 0; j < 5; ++j) for (int k = 0; k < 5; ++k) for (int l = 0; l < 5; ++l) acc += jd(JP, i, {j, k, l}) * Lj(j, {b}) * Lj(k, {cc}) * Lj(l, {d});
+      for (int j = 0; j < 5; ++j) for (int k = 0; k < 5; ++k) acc += jd(JP, i, {j, k}) * (Lj(j, {b, cc}) * Lj(k, {d}) + Lj(j, {b, d}) * Lj(k, {cc}) + Lj(j, {cc, d}) * Lj(k, {b}));
+      for (int j = 0; j < 5; ++j) acc += jd(JP, i, {j}) * Lj(j, {b, cc, d});
+      capd_proof::require_finite(acc, "D3(PoL)"); o.D3[a][b][cc][d] = acc; } }
+  return o;
+}
 static MpInterval isect(const MpInterval& a, const MpInterval& b) {   // intersection of two rigorous enclosures; empty = a bug
   R lo = a.leftBound() > b.leftBound() ? a.leftBound() : b.leftBound(), hi = a.rightBound() < b.rightBound() ? a.rightBound() : b.rightBound();
   if (lo > hi) throw std::runtime_error("EMPTY intersection of two rigorous enclosures (a bug)"); return MpInterval(lo, hi);
@@ -230,10 +265,19 @@ static int run_lem(int argc, char** argv) {
   MpInterval Rx = r + absmax(ctx) * hw + (absmax(T[0][0]) + absmax(T[0][1])) * delta, Rp = r + absmax(ctp) * hw + (absmax(T[1][0]) + absmax(T[1][1])) * delta;
   IV U(3); U[0] = xb + MpInterval(-Rx.rightBound(), Rx.rightBound()); U[1] = pb + MpInterval(-Rp.rightBound(), Rp.rightBound()); U[2] = B;
   IV Upt(3); Upt[0] = xb; Upt[1] = pb; Upt[2] = bm;
-  Ret a = ret1(f, L, Upt, Tstop, order, tol); Ret2 q = ret2(f, L, U, Tstop, order, tol); IV Dl = U - Upt;
+  bool ppd = argc > 17 && std::string(argv[17]) == "ppd";      // D5c: Z as the registered beta-affine parallelepiped
+  IM C3(3, 3); C3[0][0] = 1; C3[1][1] = 1; C3[2][2] = 1; C3[0][2] = ctx; C3[1][2] = ctp; IV rtp(3);
+  { MpInterval qx = r + (absmax(T[0][0]) + absmax(T[0][1])) * delta, qp = r + (absmax(T[1][0]) + absmax(T[1][1])) * delta;
+    rtp[0] = MpInterval(-qx.rightBound(), qx.rightBound()); rtp[1] = MpInterval(-qp.rightBound(), qp.rightBound()); rtp[2] = MpInterval(-hw.rightBound(), hw.rightBound()); }
+  Ret a = ret1(f, L, Upt, Tstop, order, tol); Ret2 q; IV Uh;
+  if (ppd) { IV r3(3); for (int i = 0; i < 3; ++i) r3[i] = MpInterval(rtp[i].rightBound()); q = ret2p(f, L, Upt, C3, r3, Tstop, order, tol, Uh); std::printf("LEM SET parallelepiped\n"); }
+  else q = ret2(f, L, U, Tstop, order, tol);
+  IV Dl = U - Upt;
   IM D(2, 3);   // A3(b): the intersection of the plain C2-pass enclosure and the mean-value form
   for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) {
-    MpInterval mv = a.D[i][j]; for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c];
+    MpInterval mv = a.D[i][j];
+    if (ppd) { for (int fc = 0; fc < 3; ++fc) { MpInterval g(0); for (int c = 0; c < 3; ++c) g += q.D2[i][j][c] * C3[c][fc]; mv += g * rtp[fc]; } }
+    else for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c];
     D[i][j] = isect(q.D[i][j], mv); std::printf("DFORM %d %d plain %s mv %s used %s\n", i, j, wd(q.D[i][j]).c_str(), wd(mv).c_str(), wd(D[i][j]).c_str()); }
   // (i) the parametric fixed point on zhat(beta) + [-r, r]^2 (derivative over U, a superset of the ball: valid, only wider)
   IV G0(2); G0[0] = a.P[0] - xb; G0[1] = a.P[1] - pb;
@@ -256,7 +300,10 @@ static int run_lem(int argc, char** argv) {
   IM Dw(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) Dw[i][j] = D[i][j];
   IM Fz = Ti * Dw * T;
   auto fbeta = [&](const IM& DD) { IV v(2); for (int i = 0; i < 2; ++i) v[i] = DD[i][2] + (DD[i][0] - (i == 0 ? MpInterval(1) : MpInterval(0))) * cp[0] + (DD[i][1] - (i == 1 ? MpInterval(1) : MpInterval(0))) * cp[1]; return IV(Ti * v); };
-  IM Dmv(2, 3); for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) { MpInterval mv = a.D[i][j]; for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c]; Dmv[i][j] = mv; }
+  IM Dmv(2, 3); for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) { MpInterval mv = a.D[i][j];
+    if (ppd) { for (int fc = 0; fc < 3; ++fc) { MpInterval g(0); for (int c = 0; c < 3; ++c) g += q.D2[i][j][c] * C3[c][fc]; mv += g * rtp[fc]; } }
+    else for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c];
+    Dmv[i][j] = mv; }
   IV FbP = fbeta(q.D), FbM = fbeta(Dmv), Fb = fbeta(D);   // A3 forms: plain, mean-value, and from the intersected D
   MpInterval Fzz[2][2][2], Fzb[2][2];
   for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) {
@@ -342,6 +389,14 @@ static Node5 node5(capd::MpIMap& f, capd::MpIMap& L, const IV& Upt, const IV& U,
     o.D[i][j] = isect(o.box.D[i][j], mv); std::printf("DFORM %s %d %d plain %s mv %s used %s\n", tag.c_str(), i, j, wd(o.box.D[i][j]).c_str(), wd(mv).c_str(), wd(o.D[i][j]).c_str()); }
   std::fflush(stdout); return o;
 }
+static Node5 node5p(capd::MpIMap& f, capd::MpIMap& L, const IV& um, const IM& C3, const IV& r3, const MpInterval& Ts, int order, double tol, const std::string& tag) {
+  Node5 o; o.Upt = um; o.thin = ret1(f, L, um, Ts, order, tol); IV Uh; o.box = ret2p(f, L, um, C3, r3, Ts, order, tol, Uh); o.U = Uh; o.D = IM(2, 3);
+  IV rt(3); for (int i = 0; i < 3; ++i) rt[i] = MpInterval(-r3[i].rightBound(), r3[i].rightBound());
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) { MpInterval mv = o.thin.D[i][j];
+    for (int fc = 0; fc < 3; ++fc) { MpInterval g(0); for (int c = 0; c < 3; ++c) g += o.box.D2[i][j][c] * C3[c][fc]; mv += g * rt[fc]; }
+    o.D[i][j] = isect(o.box.D[i][j], mv); std::printf("DFORM %s %d %d plain %s mv %s used %s\n", tag.c_str(), i, j, wd(o.box.D[i][j]).c_str(), wd(mv).c_str(), wd(o.D[i][j]).c_str()); }
+  std::fflush(stdout); return o;
+}
 static IM Dw(const IM& D) { IM o(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) o[i][j] = D[i][j]; return o; }
 static IV Db(const IM& D) { IV o(2); o[0] = D[0][2]; o[1] = D[1][2]; return o; }
 static IV col(const IM& T, int j) { IV o(2); o[0] = T[0][j]; o[1] = T[1][j]; return o; }
@@ -407,11 +462,21 @@ static int run_bvp5(int argc, char** argv) {
   if (!(reach.rightBound() <= dstar.leftBound())) { std::printf("RESULT bvp5 FAIL (lemma reach: |u| + r exceeds deltastar)\n"); return 3; }
   // ---- stage 2: C^2 node sets over the ball x B
   MpInterval Uu = ub + upr * Bo + symI(r[0]); MpInterval Hh = symI(Lc * absmax(Uu));
-  std::vector<Node5> nd(m);
-  { IV w = T * v2(symI(rfp[0]) + Uu, symI(rfp[1]) + Hh); IV U(3); U[0] = xb + ctx * Bo + w[0]; U[1] = pb + ctp * Bo + w[1]; U[2] = B;
-    nd[0] = node5(f, Lf, Cpt[0], U, ts[0], order, tol, "n0"); }
-  for (int i = 1; i < m; ++i) { IV U(3); U[0] = zb[i][0] + zp[i][0] * Bo + symI(r[2 * i - 1]); U[1] = zb[i][1] + zp[i][1] * Bo + symI(r[2 * i]); U[2] = B;
-    nd[i] = node5(f, Lf, Cpt[i], U, ts[i], order, tol, "n" + std::to_string(i)); }
+  std::vector<Node5> nd(m); bool ppd = S.kv.count("sets") && S.v("sets")[0] == "ppd";
+  std::printf("NODE SETS %s\n", ppd ? "parallelepiped (registered)" : "box"); std::fflush(stdout);
+  if (!ppd) {
+    { IV w = T * v2(symI(rfp[0]) + Uu, symI(rfp[1]) + Hh); IV U(3); U[0] = xb + ctx * Bo + w[0]; U[1] = pb + ctp * Bo + w[1]; U[2] = B;
+      nd[0] = node5(f, Lf, Cpt[0], U, ts[0], order, tol, "n0"); }
+    for (int i = 1; i < m; ++i) { IV U(3); U[0] = zb[i][0] + zp[i][0] * Bo + symI(r[2 * i - 1]); U[1] = zb[i][1] + zp[i][1] * Bo + symI(r[2 * i]); U[2] = B;
+      nd[i] = node5(f, Lf, Cpt[i], U, ts[i], order, tol, "n" + std::to_string(i)); }
+  } else {
+    // node 0: x = zhat(beta) + T(u-hat(beta) + e_u, e_s + h); beta column = c~ + T(u~', 0); radii = the hull of T(e_u + [-r_0, r_0], e_s + h)
+    { IV wr = T * v2(symI(rfp[0]) + symI(r[0]), symI(rfp[1]) + Hh); IM C3(3, 3); C3[0][0] = 1; C3[1][1] = 1; C3[2][2] = 1;
+      C3[0][2] = ctx + T[0][0] * upr; C3[1][2] = ctp + T[1][0] * upr; IV r3(3); r3[0] = up(wr[0]); r3[1] = up(wr[1]); r3[2] = hw;
+      nd[0] = node5p(f, Lf, Cpt[0], C3, r3, ts[0], order, tol, "n0"); }
+    for (int i = 1; i < m; ++i) { IM C3(3, 3); C3[0][0] = 1; C3[1][1] = 1; C3[2][2] = 1; C3[0][2] = zp[i][0]; C3[1][2] = zp[i][1];
+      IV r3(3); r3[0] = r[2 * i - 1]; r3[1] = r[2 * i]; r3[2] = hw; nd[i] = node5p(f, Lf, Cpt[i], C3, r3, ts[i], order, tol, "n" + std::to_string(i)); }
+  }
   std::vector<IM> Ds(m); for (int i = 0; i < m; ++i) Ds[i] = nd[i].D;
   // h_beta at the start point: [-H_beta, H_beta] intersected with [-H_ubeta |u|, H_ubeta |u|] (h_beta(0, beta) = 0); both valid
   MpInterval hbU = isect(symI(Hb), symI(Hub * absmax(Uu)));
@@ -441,6 +506,20 @@ static int run_bvp5(int argc, char** argv) {
   IV v = rU[m] + rS[m] * hu; IV vp(2); vp[0] = MpInterval(0); vp[1] = MpInterval(0);
   for (int k = 0; k < m; ++k) vp += chain(k + 1, Dp[k] * rU[k]) + chain(k + 1, Dp[k] * rS[k]) * hu;
   vp += rS[m] * (symI(Huu) * up_ + symI(Hub));                         // M T(0, h_uu u' + h_ubeta) = (M s~)(h_uu u' + h_ubeta)
+  for (int k = 0; k < m; ++k) { IV y = chain(k + 1, Dp[k] * rU[k]) + chain(k + 1, Dp[k] * rS[k]) * hu; std::printf("VTERM %d v'_x %s v'_px %s\n", k, e(y[0]).c_str(), e(y[1]).c_str()); }
+  { IV y = rS[m] * (symI(Huu) * up_ + symI(Hub)); std::printf("VTERM lemma v'_x %s v'_px %s\n", e(y[0]).c_str(), e(y[1]).c_str()); }
+  // TELESCOPED (Neon / the Bridge): omega(a, b) = a_x b_px - a_px b_x, det D_k = 1 (area preservation of the section map in (x, p_x)), so
+  // t' = [omega(v'_0, v_0) + sum_k omega(D'_k v_k, v_{k+1})] / v_px^2 ; no post-multiplied chains. Check: det(D_k) encloses 1 (else a BUG).
+  { auto om = [](const IV& a, const IV& b) { return a[0] * b[1] - a[1] * b[0]; };
+    bool detok = true; for (int k = 0; k < m; ++k) { IM Dk = Dw(Ds[k]); MpInterval dt = Dk[0][0] * Dk[1][1] - Dk[0][1] * Dk[1][0];
+      std::printf("DET %d %s\n", k, e(dt).c_str()); if (!dt.contains(MpInterval(1))) detok = false; }
+    MpInterval vpx2 = (rU[m][1] + rS[m][1] * hu) * (rU[m][1] + rS[m][1] * hu), sum(0);
+    MpInterval q0 = symI(Huu) * up_ + symI(Hub); MpInterval t0 = q0 * om(col(T, 1), col(T, 0)) / vpx2;   // omega(s~ q, u~ + s~ h_u) = q omega(s~, u~)
+    std::printf("TTERM v0 %s\n", e(t0).c_str()); sum += t0;
+    for (int k = 0; k < m; ++k) { IV a = Dp[k] * rU[k] + (Dp[k] * rS[k]) * hu, b = rU[k + 1] + rS[k + 1] * hu; MpInterval tk = om(a, b) / vpx2; sum += tk;
+      std::printf("TTERM %d %s\n", k, e(tk).c_str()); }
+    MpInterval rwt = MpInterval(sum.rightBound() - sum.leftBound()) / absmax(MpInterval(sum.mid().leftBound()));
+    std::printf("TPRIME_TEL [t'] %s rel_width %s 0 %s [t'] ; det(D_k) contains 1 at every node: %s\n", e(sum).c_str(), e(rwt).c_str(), sum.contains(MpInterval(0)) ? "IN" : "NOT IN", detok ? "YES" : "NO (BUG: the identity is not applicable)"); }
   capd_proof::require_finite_all(v, "v"); capd_proof::require_finite_all(vp, "v'");
   if (v[1].contains(MpInterval(0))) { std::printf("RESULT bvp5 FAIL (v_px contains 0)\n"); return 3; }
   MpInterval t = v[0] / v[1], tp = (vp[0] * v[1] - v[0] * vp[1]) / (v[1] * v[1]);
@@ -471,6 +550,27 @@ static int run_d2cmp(int argc, char** argv) {
   std::printf("D2 max rel box %s ppd %s ratio %s\n", e(rmax_b).c_str(), e(rmax_p).c_str(), e(rmax_p / rmax_b).c_str());
   return 0;
 }
+// D5c-C3 pilot: the C3 mean-value form of D2 over the registered parallelepiped at one node, against the plain C2/C3 enclosures.
+static int run_c3cmp(int argc, char** argv) {
+  if (argc < 13) { std::cerr << "usage: r1_dev c3cmp Tstop zx zp zpx zpp rx rp b0 b1 order tol\n"; return 2; }
+  MpInterval Ts = Qd(argv[2]), zx = Qd(argv[3]), zp = Qd(argv[4]), zpx = Qd(argv[5]), zpp = Qd(argv[6]), rx = Qd(argv[7]), rp = Qd(argv[8]);
+  MpInterval B(Qd(argv[9]).leftBound(), Qd(argv[10]).rightBound()), bm(B.mid().leftBound()), hw = absmax(B - bm); int order = std::stoi(argv[11]); double tol = std::stod(argv[12]);
+  capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f); capd::MpIMap L(lift5, 3, 5, 5, 2); setpar(L);
+  IV um(3); um[0] = zx; um[1] = zp; um[2] = bm; IM C3(3, 3); C3[0][0] = 1; C3[1][1] = 1; C3[2][2] = 1; C3[0][2] = zpx; C3[1][2] = zpp;
+  IV r3(3); r3[0] = rx; r3[1] = rp; r3[2] = hw; IV rt(3); for (int i = 0; i < 3; ++i) rt[i] = MpInterval(-r3[i].rightBound(), r3[i].rightBound());
+  Ret2 c0 = ret2(f, L, um, Ts, order, tol); std::printf("THIN C2 at the centre done\n"); std::fflush(stdout);   // thin C2 at the centre
+  Ret3 q = ret3p(order, tol, um, C3, r3, Ts);
+  auto rel = [](const MpInterval& x) { MpInterval w(x.rightBound() - x.leftBound()); return MpInterval((w / absmax(MpInterval(x.mid().leftBound()))).rightBound()); };
+  MpInterval mxp(0), mxm(0), mxi(0);
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) for (int cc = b; cc < 3; ++cc) {
+    MpInterval mv = c0.D2[a][b][cc];   // D2(u) = D2(um) + sum_f (sum_e D3[.][e] C3[e][f]) rt_f  (the segment um -> u lies in the convex set)
+    for (int fcol = 0; fcol < 3; ++fcol) { MpInterval g(0); for (int ee = 0; ee < 3; ++ee) g += q.D3[a][b][cc][ee] * C3[ee][fcol]; mv += g * rt[fcol]; }
+    MpInterval used = isect(q.D2[a][b][cc], mv);
+    std::printf("D2 %d %d %d plainC3 rel %s mv rel %s used rel %s (thin centre rel %s) D3 %s\n", a, b, cc, e(rel(q.D2[a][b][cc])).c_str(), e(rel(mv)).c_str(), e(rel(used)).c_str(), e(rel(c0.D2[a][b][cc])).c_str(), e(q.D3[a][b][cc][0]).c_str());
+    if (rel(q.D2[a][b][cc]).rightBound() > mxp.rightBound()) mxp = rel(q.D2[a][b][cc]); if (rel(mv).rightBound() > mxm.rightBound()) mxm = rel(mv); if (rel(used).rightBound() > mxi.rightBound()) mxi = rel(used); }
+  std::printf("D2 max rel: plain(C3 pass) %s ; mean-value %s ; intersection %s\n", e(mxp).c_str(), e(mxm).c_str(), e(mxi).c_str());
+  return 0;
+}
 int main(int argc, char** argv) {
   try {
     R::setDefaultPrecision(128);
@@ -478,6 +578,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && std::string(argv[1]) == "lem") return run_lem(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "bvp") return run_bvp5(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "d2cmp") return run_d2cmp(argc, argv);
+    if (argc > 1 && std::string(argv[1]) == "c3cmp") return run_c3cmp(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "ret") return run_ret(argc, argv);
     if (argc < 8) { std::cerr << "usage: r1_dev jet T x y px py beta (exact rationals)\n"; return 2; }
     capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f);
