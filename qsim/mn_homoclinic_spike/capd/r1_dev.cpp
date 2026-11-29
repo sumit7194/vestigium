@@ -12,6 +12,8 @@
 //   pass over the box) or both (the INTERSECTION of the C^2 pass's plain D(box) and the mean-value form; A3's rule).
 // mode "lem" (D4): the lemma hypotheses (K1)-(K4) over Z = (w_beta + T[-delta, delta]^2) x B and the bounds H_beta, H_uu, H_ubeta
 //   (ROUTE1_LEMMA_DRAFT), with every set derivative by A3's intersection rule; also re-certifies w_beta and encloses c'.
+// mode "bvp spec" (D5): stage 0 the parametric fixed point in frame coordinates; stage 1 thin centre passes; stage 2 C^2 node
+//   sets over the ball x B; the componentwise parametric Krawczyk for the half BVP; X' (so s'); v, v' and [t'].
 // Usage: r1_dev jet T x y px py beta  |  r1_dev ret Tstop x px beta order tol  |  r1_dev fpw Tstop xbar pxbar b0 b1 r order tol
 #include "capd/capdlib.h"
 #include "capd/mpcapdlib.h"
@@ -19,6 +21,11 @@
 #include <cstdio>
 #include <iostream>
 #include <string>
+#include <map>
+#include <vector>
+#include <fstream>
+#include <sstream>
+#include <algorithm>
 #include "proof_guard.h"
 using capd::MpInterval; using capd::autodiff::Node; typedef capd::MpFloat R; typedef capd::MpIVector IV; typedef capd::MpIMatrix IM;
 struct RepAccess : capd::multiPrec::MpReal { static constexpr auto rep = &RepAccess::mpfr_rep; };
@@ -219,13 +226,28 @@ static int run_lem(int argc, char** argv) {
   std::printf("CPRIME x %s\nCPRIME px %s\n", e(cp[0]).c_str(), e(cp[1]).c_str());
   // (ii) frame derivatives of F_beta(z) = T^-1 (P(w_beta + T z, beta) - w_beta) over Z; u = 0, s = 1
   IM Dw(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) Dw[i][j] = D[i][j];
-  IM Fz = Ti * Dw * T; IV Fb(2);
-  { IV v(2); for (int i = 0; i < 2; ++i) v[i] = D[i][2] + (Dw[i][0] - (i == 0 ? MpInterval(1) : MpInterval(0))) * cp[0] + (Dw[i][1] - (i == 1 ? MpInterval(1) : MpInterval(0))) * cp[1]; Fb = Ti * v; }
+  IM Fz = Ti * Dw * T;
+  auto fbeta = [&](const IM& DD) { IV v(2); for (int i = 0; i < 2; ++i) v[i] = DD[i][2] + (DD[i][0] - (i == 0 ? MpInterval(1) : MpInterval(0))) * cp[0] + (DD[i][1] - (i == 1 ? MpInterval(1) : MpInterval(0))) * cp[1]; return IV(Ti * v); };
+  IM Dmv(2, 3); for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) { MpInterval mv = a.D[i][j]; for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c]; Dmv[i][j] = mv; }
+  IV FbP = fbeta(q.D), FbM = fbeta(Dmv), Fb = fbeta(D);   // A3 forms: plain, mean-value, and from the intersected D
   MpInterval Fzz[2][2][2], Fzb[2][2];
   for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) {
     MpInterval sb(0); for (int al = 0; al < 2; ++al) for (int b = 0; b < 2; ++b) { MpInterval t = q.D2[al][b][2]; for (int c = 0; c < 2; ++c) t += q.D2[al][b][c] * cp[c]; sb += Ti[i][al] * t * T[b][j]; }
     Fzb[i][j] = sb;
     for (int k = 0; k < 2; ++k) { MpInterval s2(0); for (int al = 0; al < 2; ++al) for (int b = 0; b < 2; ++b) for (int c = 0; c < 2; ++c) s2 += Ti[i][al] * q.D2[al][b][c] * T[b][j] * T[c][k]; Fzz[i][j][k] = s2; } }
+  // A4: the identity-based third enclosure of F_beta. (a) F(0, beta) = T^-1 (P(w_beta, beta) - w_beta) = 0 for every beta in B,
+  // since w_beta is the fixed point (certified above), so d_beta F(0, beta) = 0 and F_beta(z, beta) = int_0^1 F_zbeta(tz, beta) z dt.
+  // The CHECK (can fail): the enclosure of F(0, beta) over B, T^-1 (G0 + DtG (beta - bm) + DG [-r, r]^2), must contain 0.
+  { IV Gs(2); MpInterval rr(-r.rightBound(), r.rightBound()), bb = B - bm;
+    for (int i = 0; i < 2; ++i) Gs[i] = G0[i] + DtG[i] * bb + DG[i][0] * rr + DG[i][1] * rr;
+    IV F0 = Ti * Gs; bool z0 = F0[0].contains(MpInterval(0)) && F0[1].contains(MpInterval(0));
+    std::printf("A4 F(0,beta) u %s s %s -> %s\n", e(F0[0]).c_str(), e(F0[1]).c_str(), z0 ? "CONTAINS 0" : "EXCLUDES 0");
+    if (!fpok || !z0) { std::printf("A4 CHECK FAIL: the identity F(0, beta) = 0 is not supported; RESULT lem INVALID\n"); return 4; }
+    MpInterval dl(-delta.rightBound(), delta.rightBound());
+    for (int i = 0; i < 2; ++i) { MpInterval id = (Fzb[i][0] + Fzb[i][1]) * dl;   // (b) |F_beta^i| <= sum_j ||F^i_{z_j beta}|| delta
+      MpInterval used = isect(isect(FbP[i], FbM[i]), id);                          // intersected with BOTH A3 forms; empty = INVALID (throws)
+      std::printf("A4 F_beta %s plain %s mv %s identity %s used %s\n", i == 0 ? "u" : "s", wd(FbP[i]).c_str(), wd(FbM[i]).c_str(), wd(id).c_str(), wd(used).c_str());
+      Fb[i] = used; } }
   // (K4) finiteness, fails closed
   capd_proof::require_finite_all(Fz, "F_z"); capd_proof::require_finite_all(Fb, "F_beta"); capd_proof::require_finite_all(cp, "c'");
   for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) { capd_proof::require_finite(Fzb[i][j], "F_zbeta"); for (int k = 0; k < 2; ++k) capd_proof::require_finite(Fzz[i][j][k], "F_zz"); }
@@ -260,11 +282,144 @@ static int run_lem(int argc, char** argv) {
   std::printf("RESULT lem OK (K1-K4 hold on Z; the bounds hold on D = [-deltastar, deltastar] x B)\n");
   return 0;
 }
+// ---- D5: the beta-uniform R-symmetric half BVP, X'(beta) (so s'), and [t'] (ROUTE1_LEMMA_DRAFT §4). Development only. ----
+struct Spec5 { std::map<std::string, std::vector<std::string>> kv;
+  const std::vector<std::string>& v(const std::string& k) const { auto it = kv.find(k); if (it == kv.end()) throw std::runtime_error("spec: missing " + k); return it->second; }
+  MpInterval q(const std::string& k, int i = 0) const { return Qd(v(k).at(i)); } };
+static Spec5 readspec5(const char* fn) { Spec5 S; std::ifstream in(fn); if (!in) throw std::runtime_error("cannot open spec"); std::string ln;
+  while (std::getline(in, ln)) { std::istringstream is(ln); std::string k, t; if (!(is >> k) || k[0] == '#') continue; while (is >> t) S.kv[k].push_back(t); } return S; }
+static MpInterval symI(const MpInterval& r) { return MpInterval(-r.rightBound(), r.rightBound()); }
+static IM approxInv(const IM& M0) {   // Gauss-Jordan with partial pivoting on midpoints (an approximate inverse; rigour not needed)
+  int n = M0.numberOfRows(); std::vector<std::vector<MpInterval>> a(n, std::vector<MpInterval>(2 * n));
+  for (int i = 0; i < n; ++i) for (int j = 0; j < n; ++j) { a[i][j] = MpInterval(M0[i][j].mid().leftBound()); a[i][n + j] = MpInterval(i == j ? 1 : 0); }
+  for (int c = 0; c < n; ++c) { int p = c; for (int i = c + 1; i < n; ++i) if (absmax(a[i][c]).rightBound() > absmax(a[p][c]).rightBound()) p = i;
+    std::swap(a[c], a[p]); MpInterval piv = a[c][c]; if (piv.contains(MpInterval(0))) throw std::runtime_error("approxInv: singular midpoint matrix");
+    for (int j = 0; j < 2 * n; ++j) a[c][j] = MpInterval((a[c][j] / piv).mid().leftBound());
+    for (int i = 0; i < n; ++i) if (i != c) { MpInterval fct = a[i][c]; if (fct.leftBound() == 0 && fct.rightBound() == 0) continue;
+      for (int j = 0; j < 2 * n; ++j) a[i][j] = MpInterval((a[i][j] - fct * a[c][j]).mid().leftBound()); } }
+  IM A(n, n); for (int i = 0; i < n; ++i) for (int j = 0; j < n; ++j) A[i][j] = a[i][n + j]; return A;
+}
+// componentwise Krawczyk: Y + |I - A DF| r < r ?  (Y, r: upper bounds)
+static bool kraw_vec(const IV& Y, const IM& Zm, const IV& r, IV& lhs) { int n = Y.dimension(); bool ok = true; lhs = IV(n);
+  for (int i = 0; i < n; ++i) { MpInterval s = Y[i]; for (int j = 0; j < n; ++j) s += Zm[i][j] * r[j]; lhs[i] = MpInterval(s.rightBound()); if (!(s.rightBound() < r[i].leftBound())) ok = false; } return ok; }
+static IM absM(const IM& M) { IM o(M.numberOfRows(), M.numberOfColumns()); for (int i = 0; i < (int)M.numberOfRows(); ++i) for (int j = 0; j < (int)M.numberOfColumns(); ++j) o[i][j] = up(M[i][j]); return o; }
+static IV absV(const IV& v) { IV o(v.dimension()); for (int i = 0; i < (int)v.dimension(); ++i) o[i] = up(v[i]); return o; }
+struct Node5 { Ret thin; Ret2 box; IV U, Upt; IM D; };   // D (2 x 3) = A3 intersection over the node set
+static Node5 node5(capd::MpIMap& f, capd::MpIMap& L, const IV& Upt, const IV& U, const MpInterval& Ts, int order, double tol, const std::string& tag) {
+  Node5 o; o.Upt = Upt; o.U = U; o.thin = ret1(f, L, Upt, Ts, order, tol); o.box = ret2(f, L, U, Ts, order, tol); IV Dl = U - Upt; o.D = IM(2, 3);
+  for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) { MpInterval mv = o.thin.D[i][j]; for (int c = 0; c < 3; ++c) mv += o.box.D2[i][j][c] * Dl[c];
+    o.D[i][j] = isect(o.box.D[i][j], mv); std::printf("DFORM %s %d %d plain %s mv %s used %s\n", tag.c_str(), i, j, wd(o.box.D[i][j]).c_str(), wd(mv).c_str(), wd(o.D[i][j]).c_str()); }
+  std::fflush(stdout); return o;
+}
+static IM Dw(const IM& D) { IM o(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) o[i][j] = D[i][j]; return o; }
+static IV Db(const IM& D) { IV o(2); o[0] = D[0][2]; o[1] = D[1][2]; return o; }
+static IV col(const IM& T, int j) { IV o(2); o[0] = T[0][j]; o[1] = T[1][j]; return o; }
+static IV v2(const MpInterval& a, const MpInterval& b) { IV o(2); o[0] = a; o[1] = b; return o; }
+static int run_bvp5(int argc, char** argv) {
+  if (argc < 3) { std::cerr << "usage: r1_dev bvp spec\n"; return 2; }
+  Spec5 S = readspec5(argv[2]); int order = std::stoi(S.v("order")[0]); double tol = std::stod(S.v("tol")[0]); int m = std::stoi(S.v("m")[0]); int N = 2 * m - 1;
+  MpInterval B(S.q("b0").leftBound(), S.q("b1").rightBound()), bm(B.mid().leftBound()), hw = absmax(B - bm), Bo = B - bm;
+  IM T(2, 2); for (int i = 0; i < 4; ++i) T[i / 2][i % 2] = S.q("T", i);
+  MpInterval dT = T[0][0] * T[1][1] - T[0][1] * T[1][0]; IM Ti(2, 2); Ti[0][0] = T[1][1] / dT; Ti[0][1] = -T[0][1] / dT; Ti[1][0] = -T[1][0] / dT; Ti[1][1] = T[0][0] / dT;
+  MpInterval Lc = S.q("L"), Hb = S.q("Hbeta"), Huu = S.q("Huu"), Hub = S.q("Hubeta"), dstar = S.q("deltastar"), rlem = S.q("rlem");
+  MpInterval xb = S.q("xbar"), pb = S.q("pxbar"), ctx = S.q("ctx"), ctp = S.q("ctp"), Tfp = S.q("Tfp");
+  MpInterval ub = S.q("ubar"), upr = S.q("uprime"); std::vector<IV> zb(m), zp(m); std::vector<MpInterval> ts(m);
+  for (int i = 1; i < m; ++i) { zb[i] = v2(S.q("z", 2 * (i - 1)), S.q("z", 2 * (i - 1) + 1)); zp[i] = v2(S.q("zprime", 2 * (i - 1)), S.q("zprime", 2 * (i - 1) + 1)); }
+  for (int i = 0; i < m; ++i) ts[i] = S.q("tstop", i);
+  capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f); capd::MpIMap Lf(lift5, 3, 5, 5, 2); setpar(Lf);
+  IM I2(2, 2); I2[0][0] = 1; I2[1][1] = 1; IV ctv = v2(ctx, ctp);
+  // ---- stage 0: the parametric fixed point in FRAME coordinates, w_beta in zhat(beta) + T([-ru, ru] x [-rs, rs])
+  IV Upt0(3); Upt0[0] = xb; Upt0[1] = pb; Upt0[2] = bm;
+  Ret a0 = ret1(f, Lf, Upt0, Tfp, order, tol); IV G0 = v2(a0.P[0] - xb, a0.P[1] - pb);
+  IM A0 = approxInv(Ti * (Dw(a0.D) - I2) * T);
+  IV Ye = absV(A0 * (Ti * G0)) + absV(A0 * (Ti * ((Dw(a0.D) - I2) * ctv + Db(a0.D)))) * hw;
+  IV rfp(2); for (int i = 0; i < 2; ++i) rfp[i] = MpInterval((Ye[i] * 4 + MpInterval(1e-30)).rightBound());
+  IV ef = v2(symI(rfp[0]), symI(rfp[1])), Tef = T * ef;
+  IV U0(3); U0[0] = xb + ctx * Bo + Tef[0]; U0[1] = pb + ctp * Bo + Tef[1]; U0[2] = B;
+  Node5 n0 = node5(f, Lf, Upt0, U0, Tfp, order, tol, "fp");
+  IM DGf = Ti * (Dw(n0.D) - I2) * T; IV DtGf = Ti * ((Dw(n0.D) - I2) * ctv + Db(n0.D));
+  IV Yf = absV(A0 * (Ti * G0)) + absV(A0 * DtGf) * hw; IM Zf = absM(IM(I2 - A0 * DGf)); IV lf; bool fpok = kraw_vec(Yf, Zf, rfp, lf);
+  IM DG = Dw(n0.D) - I2; MpInterval dd = DG[0][0] * DG[1][1] - DG[0][1] * DG[1][0]; if (dd.contains(MpInterval(0))) throw std::runtime_error("fp: D_z G singular");
+  IV cpr = v2(-(DG[1][1] * n0.D[0][2] - DG[0][1] * n0.D[1][2]) / dd, -(-DG[1][0] * n0.D[0][2] + DG[0][0] * n0.D[1][2]) / dd);
+  bool incl = absmax(Tef[0]).rightBound() <= rlem.leftBound() && absmax(Tef[1]).rightBound() <= rlem.leftBound();
+  std::printf("FP frame radii ru %s rs %s  Y %s %s  lhs %s %s -> %s ; inside the lem ball (uniqueness, lem's H bounds apply): %s\n", e(rfp[0]).c_str(), e(rfp[1]).c_str(),
+    e(Yf[0]).c_str(), e(Yf[1]).c_str(), e(lf[0]).c_str(), e(lf[1]).c_str(), fpok ? "CERTIFIED" : "FAIL", incl ? "YES" : "NO");
+  std::printf("CPRIME x %s\nCPRIME px %s\n", e(cpr[0]).c_str(), e(cpr[1]).c_str()); std::fflush(stdout);
+  if (!fpok || !incl) { std::printf("RESULT bvp5 FAIL (stage 0)\n"); return 3; }
+  // ---- stage 1: thin centre passes; F(Xbar) without the node-0 offset; A; radii from the thin estimate
+  IV w0 = v2(xb, pb) + T * v2(ub, MpInterval(0)); std::vector<IV> Cpt(m);
+  Cpt[0] = IV(3); Cpt[0][0] = w0[0]; Cpt[0][1] = w0[1]; Cpt[0][2] = bm;
+  for (int i = 1; i < m; ++i) { Cpt[i] = IV(3); Cpt[i][0] = zb[i][0]; Cpt[i][1] = zb[i][1]; Cpt[i][2] = bm; }
+  std::vector<Ret> th(m); for (int i = 0; i < m; ++i) { th[i] = ret1(f, Lf, Cpt[i], ts[i], order, tol); std::printf("THIN node %d P %s %s\n", i, e(th[i].P[0]).c_str(), e(th[i].P[1]).c_str()); std::fflush(stdout); }
+  auto buildDF = [&](const std::vector<IM>& D, const MpInterval& hu) { IM DF(N, N);
+    IV c0 = Dw(D[0]) * (col(T, 0) + col(T, 1) * hu); DF[0][0] = c0[0]; DF[1][0] = c0[1];
+    for (int i = 0; i < m - 1; ++i) { int cl = 1 + 2 * i; DF[2 * i][cl] = -1; DF[2 * i + 1][cl + 1] = -1;
+      if (2 * i + 2 < N - 1) { for (int a = 0; a < 2; ++a) for (int b = 0; b < 2; ++b) DF[2 * i + 2 + a][cl + b] = D[i + 1][a][b]; }
+      else { DF[N - 1][cl] = D[i + 1][1][0]; DF[N - 1][cl + 1] = D[i + 1][1][1]; } }
+    return DF; };
+  auto buildFb = [&](const std::vector<IM>& D, const IV& cp, const MpInterval& hb) { IV Fb(N);
+    IV b0 = Dw(D[0]) * (cp + col(T, 1) * hb) + Db(D[0]); Fb[0] = b0[0]; Fb[1] = b0[1];
+    for (int i = 1; i < m - 1; ++i) { Fb[2 * i] = D[i][0][2]; Fb[2 * i + 1] = D[i][1][2]; } Fb[N - 1] = D[m - 1][1][2]; return Fb; };
+  IV F(N); for (int i = 0; i < m - 1; ++i) { F[2 * i] = th[i].P[0] - zb[i + 1][0]; F[2 * i + 1] = th[i].P[1] - zb[i + 1][1]; } F[N - 1] = th[m - 1].P[1];
+  IV Xt(N); Xt[0] = upr; for (int i = 1; i < m; ++i) { Xt[2 * i - 1] = zp[i][0]; Xt[2 * i] = zp[i][1]; }
+  std::vector<IM> Dthin(m); for (int i = 0; i < m; ++i) Dthin[i] = th[i].D;
+  IM A = approxInv(buildDF(Dthin, MpInterval(0)));
+  MpInterval hu0 = Lc * absmax(ub); IV off0 = Dw(Dthin[0]) * (T * v2(symI(rfp[0]), symI(rfp[1]) + symI(hu0)));
+  IV Fe = F; Fe[0] += off0[0]; Fe[1] += off0[1];
+  IV Yest = absV(A * Fe) + absV(A * (buildDF(Dthin, MpInterval(0)) * Xt + buildFb(Dthin, ctv, MpInterval(0)))) * hw;
+  IV r(N); for (int i = 0; i < N; ++i) r[i] = MpInterval((Yest[i] * 4 + MpInterval(1e-40)).rightBound());
+  MpInterval reach = absmax(ub) + r[0] + absmax(upr) * hw;
+  std::printf("BALL r_u %s (reach |u| <= %s vs deltastar %s) r_max %s\n", e(r[0]).c_str(), e(reach).c_str(), e(dstar).c_str(), e(*std::max_element(r.begin(), r.end(), [](const MpInterval& x, const MpInterval& y) { return x.rightBound() < y.rightBound(); })).c_str());
+  std::fflush(stdout);
+  if (!(reach.rightBound() <= dstar.leftBound())) { std::printf("RESULT bvp5 FAIL (lemma reach: |u| + r exceeds deltastar)\n"); return 3; }
+  // ---- stage 2: C^2 node sets over the ball x B
+  MpInterval Uu = ub + upr * Bo + symI(r[0]); MpInterval Hh = symI(Lc * absmax(Uu));
+  std::vector<Node5> nd(m);
+  { IV w = T * v2(symI(rfp[0]) + Uu, symI(rfp[1]) + Hh); IV U(3); U[0] = xb + ctx * Bo + w[0]; U[1] = pb + ctp * Bo + w[1]; U[2] = B;
+    nd[0] = node5(f, Lf, Cpt[0], U, ts[0], order, tol, "n0"); }
+  for (int i = 1; i < m; ++i) { IV U(3); U[0] = zb[i][0] + zp[i][0] * Bo + symI(r[2 * i - 1]); U[1] = zb[i][1] + zp[i][1] * Bo + symI(r[2 * i]); U[2] = B;
+    nd[i] = node5(f, Lf, Cpt[i], U, ts[i], order, tol, "n" + std::to_string(i)); }
+  std::vector<IM> Ds(m); for (int i = 0; i < m; ++i) Ds[i] = nd[i].D;
+  // h_beta at the start point: [-H_beta, H_beta] intersected with [-H_ubeta |u|, H_ubeta |u|] (h_beta(0, beta) = 0); both valid
+  MpInterval hbU = isect(symI(Hb), symI(Hub * absmax(Uu)));
+  IV off = Dw(Ds[0]) * (T * v2(symI(rfp[0]), symI(rfp[1]) + symI(hu0))); IV Fc = F; Fc[0] += off[0]; Fc[1] += off[1];
+  IM DF = buildDF(Ds, symI(Lc)); IV Fb = buildFb(Ds, cpr, hbU);
+  IV Y = absV(A * Fc) + absV(A * (DF * Xt + Fb)) * hw; IM ID(N, N); for (int i = 0; i < N; ++i) ID[i][i] = 1;
+  IM Zm = absM(IM(ID - A * DF)); IV lhs; bool ok = kraw_vec(Y, Zm, r, lhs);
+  MpInterval zw(0); for (int i = 0; i < N; ++i) { MpInterval s(0); for (int j = 0; j < N; ++j) s += Zm[i][j] * r[j]; MpInterval q = s / r[i]; if (q.rightBound() > zw.rightBound()) zw = MpInterval(q.rightBound()); }
+  std::printf("BVP KRAWCZYK %s ; weighted ||I - A DF|| %s ; Y_u %s r_u %s\n", ok ? "CERTIFIED" : "FAIL", e(zw).c_str(), e(Y[0]).c_str(), e(r[0]).c_str());
+  for (int i = 0; i < N; ++i) std::printf("KV %d Y %s lhs %s r %s\n", i, e(Y[i]).c_str(), e(lhs[i]).c_str(), e(r[i]).c_str());
+  std::fflush(stdout);
+  if (!ok || !(zw.rightBound() < 1)) { std::printf("RESULT bvp5 FAIL (half BVP)\n"); return 3; }
+  // ---- X' = -DF^-1 d_beta F over the set: X0' = mid(A (-Fb)), e = rho + M e, |e|_r <= |rho|_r / (1 - ||M||_r)
+  IV X0p = A * (-Fb); for (int i = 0; i < N; ++i) X0p[i] = MpInterval(X0p[i].mid().leftBound());
+  IV rho = A * (-Fb - DF * X0p); MpInterval rr(0); for (int i = 0; i < N; ++i) { MpInterval q = up(rho[i]) / r[i]; if (q.rightBound() > rr.rightBound()) rr = MpInterval(q.rightBound()); }
+  MpInterval kfac = up(rr / (1 - zw)); IV Xp(N); for (int i = 0; i < N; ++i) Xp[i] = X0p[i] + symI(kfac * r[i]);
+  std::printf("SPRIME u' %s\n", e(Xp[0]).c_str()); for (int i = 1; i < m; ++i) std::printf("ZPRIME %d %s %s\n", i, e(Xp[2 * i - 1]).c_str(), e(Xp[2 * i]).c_str());
+  // ---- v and v' along the chain; t = v_x / v_px; [t'] = (v_x' v_px - v_x v_px') / v_px^2
+  MpInterval hu = symI(Lc), up_ = Xp[0];
+  IV ev = col(T, 0) + col(T, 1) * hu;                                       // e = T (1, h_u)
+  std::vector<IV> xprime(m); xprime[0] = cpr + T * v2(up_, hu * up_ + hbU); for (int i = 1; i < m; ++i) xprime[i] = v2(Xp[2 * i - 1], Xp[2 * i]);
+  std::vector<IM> Dp(m); for (int k = 0; k < m; ++k) { Dp[k] = IM(2, 2); for (int a = 0; a < 2; ++a) for (int b = 0; b < 2; ++b) {
+    MpInterval s2 = nd[k].box.D2[a][b][2]; for (int c = 0; c < 2; ++c) s2 += nd[k].box.D2[a][b][c] * xprime[k][c]; Dp[k][a][b] = s2; } }
+  std::vector<IV> rv(m + 1); rv[0] = ev; for (int k = 0; k < m; ++k) rv[k + 1] = Dw(Ds[k]) * rv[k];
+  IV v = rv[m]; IV vp(2); vp[0] = MpInterval(0); vp[1] = MpInterval(0);
+  for (int k = 0; k < m; ++k) { IV y = Dp[k] * rv[k]; for (int j = k + 1; j < m; ++j) y = Dw(Ds[j]) * y; vp += y; }
+  { IV y = T * v2(MpInterval(0), symI(Huu) * up_ + symI(Hub)); for (int j = 0; j < m; ++j) y = Dw(Ds[j]) * y; vp += y; }
+  capd_proof::require_finite_all(v, "v"); capd_proof::require_finite_all(vp, "v'");
+  if (v[1].contains(MpInterval(0))) { std::printf("RESULT bvp5 FAIL (v_px contains 0)\n"); return 3; }
+  MpInterval t = v[0] / v[1], tp = (vp[0] * v[1] - v[0] * vp[1]) / (v[1] * v[1]);
+  MpInterval relw = MpInterval(tp.rightBound() - tp.leftBound()) / absmax(MpInterval(tp.mid().leftBound()));
+  std::printf("V v_x %s v_px %s\nVPRIME v_x' %s v_px' %s\n", e(v[0]).c_str(), e(v[1]).c_str(), e(vp[0]).c_str(), e(vp[1]).c_str());
+  std::printf("T t %s\nTPRIME [t'] %s rel_width %s 0 %s [t']\n", e(t).c_str(), e(tp).c_str(), e(relw).c_str(), tp.contains(MpInterval(0)) ? "IN" : "NOT IN");
+  std::printf("RESULT bvp5 OK (development; no claims)\n"); return 0;
+}
 int main(int argc, char** argv) {
   try {
     R::setDefaultPrecision(128);
     if (argc > 1 && std::string(argv[1]) == "fpw") return run_fpw(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "lem") return run_lem(argc, argv);
+    if (argc > 1 && std::string(argv[1]) == "bvp") return run_bvp5(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "ret") return run_ret(argc, argv);
     if (argc < 8) { std::cerr << "usage: r1_dev jet T x y px py beta (exact rationals)\n"; return 2; }
     capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f);

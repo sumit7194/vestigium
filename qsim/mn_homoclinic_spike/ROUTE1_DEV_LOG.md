@@ -160,3 +160,19 @@
     has width 18.7. F^s_uβ = 9.75 ± 9.35 dominates Q_uβ (19.1). That is the D² box wrapping disclosed in A3(a), now
     seen in the frame.
   - Q_uu (361) is dominated by the genuine |F^s_uu| ≈ 358.
+
+## D4-A4 (2026-11-29): the lemma rerun with A4's identity-based F_β
+- Code: mode `lem`, now with A4. Same inputs as D4. 1113 s on 1 core. Output: capd/dev_out/d4a4_lem_kerr_1e-8.out.
+- **A4 check:** the enclosure of F(0, β) over B is (5e−16 ± 1.1e−6, −2e−17 ± 1.1e−6). It CONTAINS 0, so the identity
+  is supported.
+- **F_β widths:**
+
+  | component | plain | mean-value | identity | used (intersection) |
+  |---|---|---|---|---|
+  | u | 0.121 | 2.89e−3 | 6.37e−8 | 6.37e−8 |
+  | s | 0.121 | 2.89e−3 | 5.69e−8 | 5.69e−8 |
+
+- **H_β ≤ 2.96e−8 (was 1.50e−3).** H_uu ≤ 0.501 is unchanged. H_uβ ≤ 0.7121 (was 0.7130).
+- RESULT lem OK; everything else matches D4.
+- **D5 code** (mode `bvp`) is in the same commit, guard-built but NOT yet run. It is described in the D5 entry once its
+  smoke test is in.

@@ -221,3 +221,23 @@ The Bridge's read accepts the registration once these are folded in.
   - Development time estimates (for example "each smoke test under 30 min") are **estimates, not limits**. A run that
     goes longer is reported to the Bridge, never killed.
   - Machine: 1 core on the Mac mini for this work until the Bridge says otherwise.
+
+## A4. A third, identity-based enclosure of F_β (2026-11-29; the Bridge's text; registered before any D5 or [t′] pass)
+- **Disclosure.** A4 was written AFTER D4's widths were seen (ROUTE1_DEV_LOG D4). At the Kerr end, w = 1e−8, the A3
+  enclosure of F_β had width 2.9e−3, against a true size of about 2e−8, because ∂_βP and (I − DP)c′ cancel at z = 0.
+  No D5 or [t′] pass has run.
+- **(a) The identity and its check.** F_β(z) = T⁻¹(P_β(w_β + Tz) − w_β), so F(0, β) = T⁻¹(P_β(w_β) − w_β) = 0 for every
+  β ∈ B, because w_β is the fixed point (certified by the parametric Krawczyk in the same run).
+  - Hence ∂_βF(0, β) = 0. Since F is C¹, this gives F_β(z, β) = ∫₀¹ F_zβ(tz, β)·z dt, where tz ∈ B for z ∈ B.
+  - **The interval check (it can fail):** the enclosure of F(0, β) over B is
+    T⁻¹(G(ẑ(β̄), β̄) + D_τG·(B − β̄) + D_zG·[−r, r]²). It must CONTAIN 0 in both components.
+  - If it does not, or the fixed point is not certified, the identity is not supported, and that pass is **INVALID**.
+- **(b) The bound.** |F^i_β| ≤ Σ_j ‖F^i_{z_jβ}‖·δ on Z, with F_zβ enclosed as in D4 (plain C², A3(b)).
+  - This enclosure is INTERSECTED with BOTH A3 forms of F_β (the plain one and the mean-value one). It is never used
+    instead of them.
+  - An EMPTY intersection makes the pass **INVALID**.
+- **(c) Reporting.** All three widths (plain, mean-value, identity) and the width actually used are reported for each
+  component (the `A4 F_beta` lines).
+- **(d) Cost.** It is interval arithmetic on enclosures already computed, so its added cost is negligible. Whatever it
+  is, it is inside the measured core-h of the `lem` run, which A3(d) already counts in full.
+- **Code:** capd/r1_dev.cpp, mode `lem`, as committed with this amendment.
