@@ -223,3 +223,28 @@
     the β column through the lift. Print the per-term v′ widths, and use a componentwise X′ bound. Then re-measure.
   - A C³ mean-value form for D² (CAPD Cn jets) is a further option. It is a new enclosure form, so it would need an
     amendment before any pass.
+
+## D5c pilot (2026-11-29): D and D² widths over one node set, as a box versus the registered parallelepiped
+- **Code:** capd/r1_dev.cpp, `ret2p` and mode `d2cmp`, guard-built.
+  - The parallelepiped {ū + C₃r̃}, with C₃ = [[1, 0, z′_x], [0, 1, z′_p], [0, 0, 1]], is lifted as a CAPD C²
+    doubleton: c + B r̃ + rem, with B = mid(DL(ū)C₃) and rem = (DL(U)C₃ − B)r̃ by the mean value theorem.
+- **Run:** node 1 of D5 (T_stop 105.616, the same radii and β ∈ [0, 1e−8]), at dev settings, 28 min on 1 core.
+  Output: capd/dev_out/d5c_d2cmp_node1.out.
+- **Result:**
+  - **D² relative widths: box 2.7e−3 to 4.3e−2; parallelepiped 5.1e−4 to 1.1e−2. The ratio is 0.19–0.30** (the max
+    ratio is 0.26).
+  - **D:** 3.5–6× tighter.
+  - The hull extents are identical (x 1.2e−8, p_x 4.6e−10), so the gain is purely from the representation.
+- **The implied [t′]** (D5's rel_width 1250, scaled by the D² ratio, if every node improved alike): **≈ 240–330**,
+  against A1's 1% bar. A naive D² scaling cannot reach it.
+- **The non-D² floor of [t′]'s width** (inferred from D5's numbers and S2's |M s̃|_x ≈ 2.17e6). The bar allows a
+  t′ width of 1e−5:
+  - the h_uβ term, 2|M s̃|_x·H_uβ ≈ 3.1e6 in v_x′, gives 8.3e−6, i.e. **83% of the bar**. With no wrapping at all
+    (F^s_uβ = 9.75 genuine, so H_uβ ≥ 0.363), it would still be ≥ 42%;
+  - the v_x width (5.3e5) × v_px′/v_px² gives 1.75e−6, i.e. 17.5%;
+  - the thin dev-setting D² widths (≈ 7e−7 relative) give ≈ 17% (rough).
+  - So the 1% bar needs a ~1e5× gain on the D² term AND a tighter H_uβ.
+- **A rough C³ estimate (to be measured, not assumed).** A mean-value D² (thin C² at the centre + D³(set)·Δ) might
+  reach about 1e−6 relative. That would put the D² part of [t′] at about 3% relative, plus the ~1% floor.
+  - **This is NOT under 1%, but it is far under the rel_width < 2 that 0 ∉ [t′] needs.** The 1% bar is the pilot's
+    informativeness arbiter for the scaling projection; it is not the proof's requirement.

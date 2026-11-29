@@ -125,6 +125,34 @@ static Ret2 ret2(capd::MpIMap& f, capd::MpIMap& L, const IV& U, const MpInterval
   capd_proof::require_finite_all(o.D, "D(PoL) (C2)");
   return o;
 }
+// D5c: one C^2 return of the REGISTERED beta-affine parallelepiped {um + C3 rt : rt in [-r3, r3]} (C3 = [[1,0,z'x],[0,1,z'p],[0,0,1]]),
+// lifted as a CAPD doubleton: X0 in xm + B rt + rem, B = mid(DL(um) C3) (5 x 3, padded to 5 x 5), rem = (DL(U) C3 - B) rt (a box).
+static Ret2 ret2p(capd::MpIMap& f, capd::MpIMap& L, const IV& um, const IM& C3, const IV& r3, const MpInterval& Tstop, int order, double tol, IV& Uhull) {
+  IV rt(3); for (int i = 0; i < 3; ++i) rt[i] = MpInterval(-r3[i].rightBound(), r3[i].rightBound());
+  IV U = um + C3 * rt; Uhull = U;
+  IM DLm(5, 3); IV xm = L(um, DLm); IM DLU(5, 3); capd::MpIHessian HLU(5, 3); L(U, DLU, HLU);
+  IM Bm = DLm * C3; IM B5(5, 5); for (int i = 0; i < 5; ++i) for (int j = 0; j < 3; ++j) B5[i][j] = MpInterval(Bm[i][j].mid().leftBound());
+  IM Bt(5, 3); for (int i = 0; i < 5; ++i) for (int j = 0; j < 3; ++j) Bt[i][j] = B5[i][j];
+  IV c(5); for (int i = 0; i < 5; ++i) c[i] = MpInterval(xm[i].mid().leftBound());
+  IV rem = (xm - c) + (DLU * C3 - Bt) * rt;                 // L(um + C3 rt) - c - B rt, for every rt (mean value), as a box
+  IV r0(5); for (int i = 0; i < 3; ++i) r0[i] = rt[i]; r0[3] = MpInterval(0); r0[4] = MpInterval(0);
+  capd_proof::require_finite_all(rem, "parallelepiped remainder");
+  capd::MpIC2OdeSolver solver(f, order); solver.setAbsoluteTolerance(tol); solver.setRelativeTolerance(tol);
+  capd::MpIC2TimeMap tm(solver); capd::MpC2Rect2Set s(c, B5, r0, rem); MpInterval T = Tstop; tm(T, s);
+  IV cS = (IV)s; if (!(cS[1].rightBound() < 0)) throw std::runtime_error("y(Tstop) < 0 not certified (C2, ppd)");
+  capd::MpICoordinateSection section(5, 1); capd::MpIC2PoincareMap pm(solver, section, capd::poincare::MinusPlus);
+  IM Dphi(5, 5); capd::MpIHessian Hphi(5, 5); MpInterval rtt; IV P = pm(s, Dphi, Hphi, rtt);
+  IM DP(5, 5); capd::MpIHessian D2P(5, 5); pm.computeDP(P, Dphi, Hphi, DP, D2P);
+  capd_proof::require_finite_all(P, "P (C2 ppd)"); capd_proof::require_finite_all(DP, "DP (C2 ppd)");
+  Ret2 o; o.P = IV(2); o.P[0] = P[0]; o.P[1] = P[2]; o.D = IM(2, 3); int rows[2] = {0, 2};
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) { MpInterval acc(0); for (int j = 0; j < 5; ++j) acc += DP[rows[a]][j] * DLU[j][b]; o.D[a][b] = acc; }
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) for (int cc = b; cc < 3; ++cc) {
+    MpInterval acc(0); int i = rows[a];
+    for (int j = 0; j < 5; ++j) for (int k = 0; k < 5; ++k) acc += d2(D2P, i, j, k) * DLU[j][b] * DLU[k][cc];
+    for (int j = 0; j < 5; ++j) acc += DP[i][j] * d2(HLU, j, b, cc);
+    capd_proof::require_finite(acc, "D2(PoL) ppd"); o.D2[a][b][cc] = acc; o.D2[a][cc][b] = acc; }
+  return o;
+}
 static MpInterval isect(const MpInterval& a, const MpInterval& b) {   // intersection of two rigorous enclosures; empty = a bug
   R lo = a.leftBound() > b.leftBound() ? a.leftBound() : b.leftBound(), hi = a.rightBound() < b.rightBound() ? a.rightBound() : b.rightBound();
   if (lo > hi) throw std::runtime_error("EMPTY intersection of two rigorous enclosures (a bug)"); return MpInterval(lo, hi);
@@ -421,12 +449,35 @@ static int run_bvp5(int argc, char** argv) {
   std::printf("T t %s\nTPRIME [t'] %s rel_width %s 0 %s [t']\n", e(t).c_str(), e(tp).c_str(), e(relw).c_str(), tp.contains(MpInterval(0)) ? "IN" : "NOT IN");
   std::printf("RESULT bvp5 OK (development; no claims)\n"); return 0;
 }
+// D5c pilot: the D and D2 enclosure widths over ONE node set, as a box hull (D5) and as the registered parallelepiped.
+static int run_d2cmp(int argc, char** argv) {
+  if (argc < 13) { std::cerr << "usage: r1_dev d2cmp Tstop zx zp zpx zpp rx rp b0 b1 order tol\n"; return 2; }
+  MpInterval Ts = Qd(argv[2]), zx = Qd(argv[3]), zp = Qd(argv[4]), zpx = Qd(argv[5]), zpp = Qd(argv[6]), rx = Qd(argv[7]), rp = Qd(argv[8]);
+  MpInterval B(Qd(argv[9]).leftBound(), Qd(argv[10]).rightBound()), bm(B.mid().leftBound()), hw = absmax(B - bm); int order = std::stoi(argv[11]); double tol = std::stod(argv[12]);
+  capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f); capd::MpIMap L(lift5, 3, 5, 5, 2); setpar(L);
+  IV um(3); um[0] = zx; um[1] = zp; um[2] = bm; IM C3(3, 3); C3[0][0] = 1; C3[1][1] = 1; C3[2][2] = 1; C3[0][2] = zpx; C3[1][2] = zpp;
+  IV r3(3); r3[0] = rx; r3[1] = rp; r3[2] = hw;
+  IV Ub(3); Ub[0] = zx + zpx * (B - bm) + MpInterval(-rx.rightBound(), rx.rightBound()); Ub[1] = zp + zpp * (B - bm) + MpInterval(-rp.rightBound(), rp.rightBound()); Ub[2] = B;
+  Ret2 qb = ret2(f, L, Ub, Ts, order, tol); std::printf("BOX done\n"); std::fflush(stdout);
+  IV Uh; Ret2 qp = ret2p(f, L, um, C3, r3, Ts, order, tol, Uh);
+  auto rel = [](const MpInterval& x) { MpInterval w(x.rightBound() - x.leftBound()); return MpInterval((w / absmax(MpInterval(x.mid().leftBound()))).rightBound()); };
+  std::printf("SET box x %s px %s ; ppd hull x %s px %s\n", wd(Ub[0]).c_str(), wd(Ub[1]).c_str(), wd(Uh[0]).c_str(), wd(Uh[1]).c_str());
+  MpInterval rmax_b(0), rmax_p(0), lsum(0); int n = 0;
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) std::printf("D %d %d box %s ppd %s (rel %s %s)\n", a, b, wd(qb.D[a][b]).c_str(), wd(qp.D[a][b]).c_str(), e(rel(qb.D[a][b])).c_str(), e(rel(qp.D[a][b])).c_str());
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) for (int c = b; c < 3; ++c) {
+    MpInterval rb = rel(qb.D2[a][b][c]), rp2 = rel(qp.D2[a][b][c]);
+    std::printf("D2 %d %d %d box %s ppd %s rel %s %s ratio %s\n", a, b, c, wd(qb.D2[a][b][c]).c_str(), wd(qp.D2[a][b][c]).c_str(), e(rb).c_str(), e(rp2).c_str(), e(rp2 / rb).c_str());
+    if (rb.rightBound() > rmax_b.rightBound()) rmax_b = rb; if (rp2.rightBound() > rmax_p.rightBound()) rmax_p = rp2; }
+  std::printf("D2 max rel box %s ppd %s ratio %s\n", e(rmax_b).c_str(), e(rmax_p).c_str(), e(rmax_p / rmax_b).c_str());
+  return 0;
+}
 int main(int argc, char** argv) {
   try {
     R::setDefaultPrecision(128);
     if (argc > 1 && std::string(argv[1]) == "fpw") return run_fpw(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "lem") return run_lem(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "bvp") return run_bvp5(argc, argv);
+    if (argc > 1 && std::string(argv[1]) == "d2cmp") return run_d2cmp(argc, argv);
     if (argc > 1 && std::string(argv[1]) == "ret") return run_ret(argc, argv);
     if (argc < 8) { std::cerr << "usage: r1_dev jet T x y px py beta (exact rationals)\n"; return 2; }
     capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f);
