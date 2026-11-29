@@ -243,6 +243,9 @@ static int run_lem(int argc, char** argv) {
     IV F0 = Ti * Gs; bool z0 = F0[0].contains(MpInterval(0)) && F0[1].contains(MpInterval(0));
     std::printf("A4 F(0,beta) u %s s %s -> %s\n", e(F0[0]).c_str(), e(F0[1]).c_str(), z0 ? "CONTAINS 0" : "EXCLUDES 0");
     if (!fpok || !z0) { std::printf("A4 CHECK FAIL: the identity F(0, beta) = 0 is not supported; RESULT lem INVALID\n"); return 4; }
+    { MpInterval pl = Qs("1/100000"); bool pz = (F0[0] + pl).contains(MpInterval(0)) || (F0[1] + pl).contains(MpInterval(0));   // must-fail plant (the Bridge, for A5)
+      std::printf("A4 PLANT F(0,beta) + 1e-5 -> %s\n", pz ? "CONTAINS 0 (the check cannot fail at this width: INVALID)" : "EXCLUDES 0 (the check can fail: OK)");
+      if (pz) { std::printf("RESULT lem INVALID (A4 plant)\n"); return 4; } }
     MpInterval dl(-delta.rightBound(), delta.rightBound());
     for (int i = 0; i < 2; ++i) { MpInterval id = (Fzb[i][0] + Fzb[i][1]) * dl;   // (b) |F_beta^i| <= sum_j ||F^i_{z_j beta}|| delta
       MpInterval used = isect(isect(FbP[i], FbM[i]), id);                          // intersected with BOTH A3 forms; empty = INVALID (throws)
@@ -352,24 +355,26 @@ static int run_bvp5(int argc, char** argv) {
   for (int i = 1; i < m; ++i) { Cpt[i] = IV(3); Cpt[i][0] = zb[i][0]; Cpt[i][1] = zb[i][1]; Cpt[i][2] = bm; }
   std::vector<Ret> th(m); for (int i = 0; i < m; ++i) { th[i] = ret1(f, Lf, Cpt[i], ts[i], order, tol); std::printf("THIN node %d P %s %s\n", i, e(th[i].P[0]).c_str(), e(th[i].P[1]).c_str()); std::fflush(stdout); }
   auto buildDF = [&](const std::vector<IM>& D, const MpInterval& hu) { IM DF(N, N);
-    IV c0 = Dw(D[0]) * (col(T, 0) + col(T, 1) * hu); DF[0][0] = c0[0]; DF[1][0] = c0[1];
+    IV c0 = Dw(D[0]) * col(T, 0) + (Dw(D[0]) * col(T, 1)) * hu; DF[0][0] = c0[0]; DF[1][0] = c0[1];   // DP T first, then the interval (no box wrapping)
     for (int i = 0; i < m - 1; ++i) { int cl = 1 + 2 * i; DF[2 * i][cl] = -1; DF[2 * i + 1][cl + 1] = -1;
       if (2 * i + 2 < N - 1) { for (int a = 0; a < 2; ++a) for (int b = 0; b < 2; ++b) DF[2 * i + 2 + a][cl + b] = D[i + 1][a][b]; }
       else { DF[N - 1][cl] = D[i + 1][1][0]; DF[N - 1][cl + 1] = D[i + 1][1][1]; } }
     return DF; };
   auto buildFb = [&](const std::vector<IM>& D, const IV& cp, const MpInterval& hb) { IV Fb(N);
-    IV b0 = Dw(D[0]) * (cp + col(T, 1) * hb) + Db(D[0]); Fb[0] = b0[0]; Fb[1] = b0[1];
+    IV b0 = Dw(D[0]) * cp + (Dw(D[0]) * col(T, 1)) * hb + Db(D[0]); Fb[0] = b0[0]; Fb[1] = b0[1];
     for (int i = 1; i < m - 1; ++i) { Fb[2 * i] = D[i][0][2]; Fb[2 * i + 1] = D[i][1][2]; } Fb[N - 1] = D[m - 1][1][2]; return Fb; };
   IV F(N); for (int i = 0; i < m - 1; ++i) { F[2 * i] = th[i].P[0] - zb[i + 1][0]; F[2 * i + 1] = th[i].P[1] - zb[i + 1][1]; } F[N - 1] = th[m - 1].P[1];
   IV Xt(N); Xt[0] = upr; for (int i = 1; i < m; ++i) { Xt[2 * i - 1] = zp[i][0]; Xt[2 * i] = zp[i][1]; }
   std::vector<IM> Dthin(m); for (int i = 0; i < m; ++i) Dthin[i] = th[i].D;
   IM A = approxInv(buildDF(Dthin, MpInterval(0)));
-  MpInterval hu0 = Lc * absmax(ub); IV off0 = Dw(Dthin[0]) * (T * v2(symI(rfp[0]), symI(rfp[1]) + symI(hu0)));
+  MpInterval hu0 = Lc * absmax(ub); IV off0 = (Dw(Dthin[0]) * T) * v2(symI(rfp[0]), symI(rfp[1]) + symI(hu0));   // (DP T) e: the stable radius contracts
   IV Fe = F; Fe[0] += off0[0]; Fe[1] += off0[1];
   IV Yest = absV(A * Fe) + absV(A * (buildDF(Dthin, MpInterval(0)) * Xt + buildFb(Dthin, ctv, MpInterval(0)))) * hw;
-  IV r(N); for (int i = 0; i < N; ++i) r[i] = MpInterval((Yest[i] * 4 + MpInterval(1e-40)).rightBound());
+  IV r(N); for (int i = 0; i < N; ++i) r[i] = MpInterval((Yest[i] * 2 + MpInterval(1e-40)).rightBound());
+  std::printf("YEST u %s |AF| %s |A DtauF| hw %s\n", e(Yest[0]).c_str(), e(absV(A * Fe)[0]).c_str(), e(absV(A * (buildDF(Dthin, MpInterval(0)) * Xt + buildFb(Dthin, ctv, MpInterval(0))))[0] * hw).c_str());
   MpInterval reach = absmax(ub) + r[0] + absmax(upr) * hw;
   std::printf("BALL r_u %s (reach |u| <= %s vs deltastar %s) r_max %s\n", e(r[0]).c_str(), e(reach).c_str(), e(dstar).c_str(), e(*std::max_element(r.begin(), r.end(), [](const MpInterval& x, const MpInterval& y) { return x.rightBound() < y.rightBound(); })).c_str());
+  std::printf("MARGIN deltastar - reach %s (fraction of deltastar %s)\n", e(dstar - reach).c_str(), e((dstar - reach) / dstar).c_str());
   std::fflush(stdout);
   if (!(reach.rightBound() <= dstar.leftBound())) { std::printf("RESULT bvp5 FAIL (lemma reach: |u| + r exceeds deltastar)\n"); return 3; }
   // ---- stage 2: C^2 node sets over the ball x B
@@ -382,7 +387,7 @@ static int run_bvp5(int argc, char** argv) {
   std::vector<IM> Ds(m); for (int i = 0; i < m; ++i) Ds[i] = nd[i].D;
   // h_beta at the start point: [-H_beta, H_beta] intersected with [-H_ubeta |u|, H_ubeta |u|] (h_beta(0, beta) = 0); both valid
   MpInterval hbU = isect(symI(Hb), symI(Hub * absmax(Uu)));
-  IV off = Dw(Ds[0]) * (T * v2(symI(rfp[0]), symI(rfp[1]) + symI(hu0))); IV Fc = F; Fc[0] += off[0]; Fc[1] += off[1];
+  IV off = (Dw(Ds[0]) * T) * v2(symI(rfp[0]), symI(rfp[1]) + symI(hu0)); IV Fc = F; Fc[0] += off[0]; Fc[1] += off[1];
   IM DF = buildDF(Ds, symI(Lc)); IV Fb = buildFb(Ds, cpr, hbU);
   IV Y = absV(A * Fc) + absV(A * (DF * Xt + Fb)) * hw; IM ID(N, N); for (int i = 0; i < N; ++i) ID[i][i] = 1;
   IM Zm = absM(IM(ID - A * DF)); IV lhs; bool ok = kraw_vec(Y, Zm, r, lhs);
@@ -398,14 +403,16 @@ static int run_bvp5(int argc, char** argv) {
   std::printf("SPRIME u' %s\n", e(Xp[0]).c_str()); for (int i = 1; i < m; ++i) std::printf("ZPRIME %d %s %s\n", i, e(Xp[2 * i - 1]).c_str(), e(Xp[2 * i]).c_str());
   // ---- v and v' along the chain; t = v_x / v_px; [t'] = (v_x' v_px - v_x v_px') / v_px^2
   MpInterval hu = symI(Lc), up_ = Xp[0];
-  IV ev = col(T, 0) + col(T, 1) * hu;                                       // e = T (1, h_u)
+  // two thin chains (u~ and s~), then the h_u interval, as S2 (no box wrapping of e = T(1, h_u))
   std::vector<IV> xprime(m); xprime[0] = cpr + T * v2(up_, hu * up_ + hbU); for (int i = 1; i < m; ++i) xprime[i] = v2(Xp[2 * i - 1], Xp[2 * i]);
   std::vector<IM> Dp(m); for (int k = 0; k < m; ++k) { Dp[k] = IM(2, 2); for (int a = 0; a < 2; ++a) for (int b = 0; b < 2; ++b) {
     MpInterval s2 = nd[k].box.D2[a][b][2]; for (int c = 0; c < 2; ++c) s2 += nd[k].box.D2[a][b][c] * xprime[k][c]; Dp[k][a][b] = s2; } }
-  std::vector<IV> rv(m + 1); rv[0] = ev; for (int k = 0; k < m; ++k) rv[k + 1] = Dw(Ds[k]) * rv[k];
-  IV v = rv[m]; IV vp(2); vp[0] = MpInterval(0); vp[1] = MpInterval(0);
-  for (int k = 0; k < m; ++k) { IV y = Dp[k] * rv[k]; for (int j = k + 1; j < m; ++j) y = Dw(Ds[j]) * y; vp += y; }
-  { IV y = T * v2(MpInterval(0), symI(Huu) * up_ + symI(Hub)); for (int j = 0; j < m; ++j) y = Dw(Ds[j]) * y; vp += y; }
+  auto chain = [&](int from, IV y) { for (int j = from; j < m; ++j) y = Dw(Ds[j]) * y; return y; };   // D_{m-1} ... D_from y
+  std::vector<IV> rU(m + 1), rS(m + 1); rU[0] = col(T, 0); rS[0] = col(T, 1);
+  for (int k = 0; k < m; ++k) { rU[k + 1] = Dw(Ds[k]) * rU[k]; rS[k + 1] = Dw(Ds[k]) * rS[k]; }
+  IV v = rU[m] + rS[m] * hu; IV vp(2); vp[0] = MpInterval(0); vp[1] = MpInterval(0);
+  for (int k = 0; k < m; ++k) vp += chain(k + 1, Dp[k] * rU[k]) + chain(k + 1, Dp[k] * rS[k]) * hu;
+  vp += rS[m] * (symI(Huu) * up_ + symI(Hub));                         // M T(0, h_uu u' + h_ubeta) = (M s~)(h_uu u' + h_ubeta)
   capd_proof::require_finite_all(v, "v"); capd_proof::require_finite_all(vp, "v'");
   if (v[1].contains(MpInterval(0))) { std::printf("RESULT bvp5 FAIL (v_px contains 0)\n"); return 3; }
   MpInterval t = v[0] / v[1], tp = (vp[0] * v[1] - v[0] * vp[1]) / (v[1] * v[1]);

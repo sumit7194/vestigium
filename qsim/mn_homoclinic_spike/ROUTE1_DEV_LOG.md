@@ -176,3 +176,50 @@
 - RESULT lem OK; everything else matches D4.
 - **D5 code** (mode `bvp`) is in the same commit, guard-built but NOT yet run. It is described in the D5 entry once its
   smoke test is in.
+
+## D5 (2026-11-29): the β-uniform half BVP, s′, and [t′] (smoke test, Kerr end, w = 1e−8)
+- **Code:** capd/r1_dev.cpp, mode `bvp spec`, guard-built.
+  - **Stage 0:** the parametric fixed point in FRAME coordinates, with componentwise radii, checked to lie inside
+    lem's ball.
+  - **Stage 1:** thin C¹ passes at the centres.
+  - **Stage 2:** C² node sets over the ball × B, using the A3 forms.
+  - **The half BVP:** a componentwise parametric Krawczyk (S2's equations).
+  - **X′** by a weighted-norm bound.
+  - **v and v′** by two thin chains, then [t′] = (v_x′v_px − v_xv_px′)/v_px².
+  - The spec comes from d5_spec.py (S2's Kerr X(0); X′ from d5_float.py at h = 1e−5; the D4-A4 bounds rounded
+    outward). Outputs are in capd/dev_out/d5_*.
+- **Attempt 1:** FAIL at the reach check, as designed: r_u 4.9e−10 against δ* 3.7e−11. 51 min.
+  - The cause was a code wrapping bug. The start offset T(±r_u, ±r_s) was boxed before DP was applied, so r_s was
+    amplified by |DP| ≈ 25 instead of contracted by 0.037.
+  - Fixed: (DP·T) is applied to the frame interval, here and in the u-column, and v and v′ use thin chains.
+    The radius factor went from 4× to 2×; A5 fixes it.
+- **Attempt 2:** 4 h 05 min on 1 core (13816 s), against the 3.5 h estimate.
+  - **Stage 0 CERTIFIED.** r_u = 4.36e−12 (Y_u 1.09e−12), r_s = 1.17e−10, c′_x = 1.15924839 ± 8e−6.
+  - **Reach** = |ū| + |u′|w/2 + r_u = 1.35e−11, against δ* = 3.72e−11. The margin is 64%.
+  - **The half-BVP Krawczyk is CERTIFIED** in every one of the 17 components (for example Y_u 5.67e−12 < r_u
+    1.12e−11). The weighted ‖I − A DF‖ is 1.5e−5.
+  - **Node derivative widths (A3):** the mean-value form is 1e3–1e4× tighter than the plain one at every node. The
+    intersection equals the mean-value form, with widths 4e−7 to 9e−6.
+  - **u′** = −2.1e−11 ± 9.7e−6. The weighted-norm X′ bound is loose: weights equal to the Krawczyk radii mismatch the
+    sizes of e, which a componentwise bound would fix. Its effect on [t′] is small.
+  - **v** = (1.89 ± 2.7e5, −3.7232e11 ± 4e5). S2's Kerr production run gave (±2.2e4, −3.7232e11).
+  - **v′** = (3.72e8 ± 2.3e11, 4.55e11 ± 2.7e11).
+  - **[t′] = −9.9957e−4 ± 0.62: rel_width ≈ 1250, and 0 ∈ [t′].** At A1's 1% bar that is UNINFORMATIVE.
+  - The midpoint agrees with Step A's certified t′(0) = −1.00307e−3 to 0.35%. That is consistent physics, and a cross
+    check of the assembly at the midpoint.
+- **Diagnosis (a development finding, partly inferred; NOT a pilot result):**
+  - [t′]'s width is v_x′'s. Because v is nearly along p_x (t ≈ 0 at Kerr), v_x′ ≈ 3.7e8 is a small residue of chain
+    terms that are each about |Dp_k|·|v|/27 ~ 1e11. Here Dp_k = D²P[x_k′] + D²P_β.
+  - The plain C² box enclosures of D² (A3(b): there is no mean-value form for D²) carry percent-level wrapping. That
+    is enough to make v_x′ about 1e3× too wide. Reaching the 1% bar needs D² over the node sets to about 1e−5
+    relative.
+  - This is inferred from the term magnitudes. The per-term widths were not printed, so the next run should print
+    them.
+- **Harness deviation from the registered design (found here, disclosed):** ROUTE1_PILOT_PREREG "What is computed"
+  registers β-AFFINE PARALLELEPIPED node sets, {z̄_i + z_i′(β − β̄) + ball} × {β}, "not a box in (z, β)".
+  - r1_dev's node sets (D3–D5) are box hulls, whose β-drift ~1.16 × w/2 ≈ 6e−9 dominates the ball (≤ 2.3e−10).
+  - So these widths measure the box form, not the registered one.
+  - **Next (D5c):** implement the registered parallelepiped initial sets, as CAPD doubletons whose C matrix carries
+    the β column through the lift. Print the per-term v′ widths, and use a componentwise X′ bound. Then re-measure.
+  - A C³ mean-value form for D² (CAPD Cn jets) is a further option. It is a new enclosure form, so it would need an
+    amendment before any pass.
