@@ -1,6 +1,6 @@
 # Referee guide: which file proves which claim, in what order, and what you should see
 
-**DRAFT (2026-11-28).** For: S. Pal, "Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and
+**Version 2 (29 November 2026).** For: S. Pal, "Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and
 a Melnikov theorem (AI-assisted)".
 
 All paths are relative to the software record vestigium v2026.11.28 (doi:10.5281/zenodo.24602464, the GitHub tag
