@@ -172,3 +172,46 @@ The Bridge's read accepts the registration once these are folded in.
   - If the pilot is still short after (f1)–(f3), the Bridge decides on more spend. Nothing is cut silently beyond this
     list (Sumit's rule: ask, don't ration).
 - **Unchanged:** the 25% check-in at 3 core-h, and the kill date 2026-12-06 18:00 IST.
+
+## A3. The enclosure method, fixed before any pass, and a dated disclosure addendum to A2(g) (2026-11-29; the Bridge's two points; registered before any pass)
+- **(a) Disclosure addendum to A2(g), dated 2026-11-29.** These are added to the list of what was known before the
+  passes:
+  - **D3 (2026-11-28):** C¹ derivative enclosures over a set came out ≈ 3e4 × the set size, against a genuine
+    curvature ratio of ≈ 2–20 (D2). So box wrapping dominated the plain form. A box evaluation of G lost the
+    β-correlation, and the parametric centre ẑ(β) fixed that.
+  - **D3b (2026-11-29), at the Kerr end only, with β ∈ [0, 1e−8] and dev settings:**
+    - the mean-value form was 1000–4500× tighter than the plain one on every derivative entry;
+    - the fixed-point Krawczyk improved from Y 2.6e−10, Z 0.026 to Y 2.2e−11, Z 2.2e−5;
+    - the cost was 3.3× the plain form;
+    - the D² box enclosures had relative widths of 5–14%.
+  - **Not known:** [t′] has still not been computed at any w, and no MN-side (β > 0) set run has been done. No pass
+    has run.
+- **(b) The enclosure method (fixed now).** It covers every derivative of a return map, a section map or a half-BVP
+  map over a SET that a pass uses: the fixed-point DG and D_τG, the lemma quantities (K1)–(K4), the parametric
+  half-BVP Jacobian, and everything that feeds [t′].
+  - Each such derivative is enclosed by BOTH forms, using the D3b `both` method:
+    - (i) the plain form, D over the set, from a C² pass over that set;
+    - (ii) the mean-value form, D at the thin centre (a C¹ pass) + D²(set)·(set − centre), with D² from that same C²
+      pass.
+  - **The reading uses the INTERSECTION of the two rigorous enclosures.** Nothing else is used: no choosing between
+    the forms per entry, per w or after seeing a pass.
+  - An EMPTY intersection is a bug, and that pass is INVALID. It is not resolved by dropping one form.
+  - **Second derivatives over a set** (the lemma's Q_uu, Q_uβ and Q_ββ, and any D² in [t′]) have no mean-value form
+    in this pilot, because that would need C³. They use the plain C² enclosure from the same pass, and this is
+    disclosed with each result.
+- **(c) Reporting.** For every pass, both forms' widths are reported separately (the `DFORM` lines, aggregated per
+  quantity), together with the intersection actually used. rel_width([t′]) is computed from the intersection.
+  - Where a form is the wider one at some w, that is reported as a finding. It is not hidden by the intersection.
+- **(d) Cost.** The measured core-h per pass counts BOTH forms in full: the thin centre passes and every C² set pass.
+  The same counting applies everywhere that per-pass cost enters:
+  - the 3 core-h check-in;
+  - the 12 core-h pause-and-report cap;
+  - the A2(f) drop-order projection;
+  - the TAMED/PARTIAL projection (core-h per pass × (0.03 / w_max_ok) × 1.5, × ρ_cost).
+  - The A2(e) calibration pair uses the same `both` method at dev AND production settings, so ρ_cost compares like
+    with like.
+- **Unchanged:** the A2 settings (order 15, tolerance 1e−14, MPFR-128), the c1 1% width bar as the arbiter, the
+  w-ladder, the drop order (f1)–(f3), the outcomes, the controls, the 3 core-h check-in, the 12 core-h cap and the
+  kill date 2026-12-06 18:00 IST.
+  - The code that implements (b) is capd/r1_dev.cpp as committed with this amendment (mode `fpw`, `both`). The later
+    pass code (D4–D6) must call the same `ret2` path, and its own guard-built source is committed before any pass.

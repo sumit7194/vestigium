@@ -8,6 +8,8 @@
 // mode "fpw" (D3): the fixed point uniformly over beta in [b0, b1] by a parametric Krawczyk argument for
 //   G(z, beta) = P(L(z, beta)) - z, z = (x, px), on the ball zbar + [-r, r]^2, and the drift c'(beta) = -(D_z G)^-1 d_beta G.
 //   C^1 passes; the lifted initial set is the mean-value enclosure L(mid U) + DL(U)(U - mid U), and D(P o L) = DP . DL(U).
+// mode "fpw ... form" (D3b): form = plain (D3, C^1 box), mv (mean-value: thin D at the centre + D2(box) . offset, from a C^2
+//   pass over the box) or both (the INTERSECTION of the C^2 pass's plain D(box) and the mean-value form; A3's rule).
 // Usage: r1_dev jet T x y px py beta  |  r1_dev ret Tstop x px beta order tol  |  r1_dev fpw Tstop xbar pxbar b0 b1 r order tol
 #include "capd/capdlib.h"
 #include "capd/mpcapdlib.h"
@@ -88,21 +90,65 @@ static Ret ret1(capd::MpIMap& f, capd::MpIMap& L, const IV& U, const MpInterval&
   capd_proof::require_finite_all(o.D, "D(PoL)");
   return o;
 }
+// D3b: one C^2 return of the lifted box U -> value box P, D (2 x 3) and TRUE second derivatives D2 (2 x 3 x 3) over U,
+// by d2(P o L)(U) = d2P(DL(U), DL(U)) + DP . d2L(U). L must be a C^2 map (order 2).
+struct Ret2 { IV P; IM D; MpInterval D2[2][3][3]; };
+static Ret2 ret2(capd::MpIMap& f, capd::MpIMap& L, const IV& U, const MpInterval& Tstop, int order, double tol) {
+  IV um(3); for (int i = 0; i < 3; ++i) um[i] = MpInterval(U[i].mid().leftBound());
+  IM DLm(5, 3); IV xm = L(um, DLm); IM DLU(5, 3); capd::MpIHessian HLU(5, 3); L(U, DLU, HLU);
+  IV X0 = xm + DLU * (U - um);
+  capd_proof::require_finite_all(X0, "lift box (C2)");
+  IV c(5); for (int i = 0; i < 5; ++i) c[i] = MpInterval(X0[i].mid().leftBound());
+  capd::MpIC2OdeSolver solver(f, order); solver.setAbsoluteTolerance(tol); solver.setRelativeTolerance(tol);
+  capd::MpIC2TimeMap tm(solver); capd::MpC2Rect2Set s(c, IV(X0 - c)); MpInterval T = Tstop; tm(T, s);
+  IV cS = (IV)s; if (!(cS[1].rightBound() < 0)) throw std::runtime_error("y(Tstop) < 0 not certified (C2)");
+  capd::MpICoordinateSection section(5, 1); capd::MpIC2PoincareMap pm(solver, section, capd::poincare::MinusPlus);
+  IM Dphi(5, 5); capd::MpIHessian Hphi(5, 5); MpInterval rt; IV P = pm(s, Dphi, Hphi, rt);
+  IM DP(5, 5); capd::MpIHessian D2P(5, 5); pm.computeDP(P, Dphi, Hphi, DP, D2P);
+  capd_proof::require_finite_all(P, "P (C2)"); capd_proof::require_finite_all(DP, "DP (C2)");
+  Ret2 o; o.P = IV(2); o.P[0] = P[0]; o.P[1] = P[2]; o.D = IM(2, 3); int rows[2] = {0, 2};
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) { MpInterval acc(0); for (int j = 0; j < 5; ++j) acc += DP[rows[a]][j] * DLU[j][b]; o.D[a][b] = acc; }
+  for (int a = 0; a < 2; ++a) for (int b = 0; b < 3; ++b) for (int cc = b; cc < 3; ++cc) {
+    MpInterval acc(0); int i = rows[a];
+    for (int j = 0; j < 5; ++j) for (int k = 0; k < 5; ++k) acc += d2(D2P, i, j, k) * DLU[j][b] * DLU[k][cc];
+    for (int j = 0; j < 5; ++j) acc += DP[i][j] * d2(HLU, j, b, cc);
+    capd_proof::require_finite(acc, "D2(PoL)"); o.D2[a][b][cc] = acc; o.D2[a][cc][b] = acc; }
+  capd_proof::require_finite_all(o.D, "D(PoL) (C2)");
+  return o;
+}
+static MpInterval isect(const MpInterval& a, const MpInterval& b) {   // intersection of two rigorous enclosures; empty = a bug
+  R lo = a.leftBound() > b.leftBound() ? a.leftBound() : b.leftBound(), hi = a.rightBound() < b.rightBound() ? a.rightBound() : b.rightBound();
+  if (lo > hi) throw std::runtime_error("EMPTY intersection of two rigorous enclosures (a bug)"); return MpInterval(lo, hi);
+}
+static std::string wd(const MpInterval& x) { R w = x.rightBound() - x.leftBound(); char* t = nullptr; mpfr_asprintf(&t, "%.2Re", w.*RepAccess::rep); std::string o(t); mpfr_free_str(t); return o; }
 static MpInterval absmax(const MpInterval& a) { R l = a.leftBound(), h = a.rightBound(); if (l < 0) l = -l; if (h < 0) h = -h; return MpInterval(l > h ? l : h); }
 static int run_fpw(int argc, char** argv) {
   // PARAMETRIC centre: zhat(beta) = zbar + ct (beta - bm), ct = a float estimate of c'. Then, along the path (zhat(beta), beta),
   // G(zhat(beta), beta) = G0 + D_tau G * (beta - bm) with D_tau G = D_z G ct + d_beta G - ct (mean value over the derivative pass),
   // so Y = |A G0| + |A D_tau G| w/2 keeps the beta-correlation that a box evaluation loses (D3, first attempt).
-  if (argc < 12) { std::cerr << "usage: r1_dev fpw Tstop xbar pxbar b0 b1 r ctx ctp order tol   (zbar = fixed point at bm = (b0+b1)/2)\n"; return 2; }
+  if (argc < 12) { std::cerr << "usage: r1_dev fpw Tstop xbar pxbar b0 b1 r ctx ctp order tol [form=plain|mv|both]   (zbar = fixed point at bm = (b0+b1)/2)\n"; return 2; }
+  std::string form = argc > 12 ? argv[12] : "plain";
+  if (form != "plain" && form != "mv" && form != "both") { std::cerr << "form must be plain, mv or both\n"; return 2; }
   MpInterval Tstop = Qs(argv[2]), xb = Qs(argv[3]), pb = Qs(argv[4]), B(Qs(argv[5]).leftBound(), Qs(argv[6]).rightBound()), r = Qs(argv[7]);
   MpInterval ctx = Qs(argv[8]), ctp = Qs(argv[9]); int order = std::stoi(argv[10]); double tol = std::stod(argv[11]);
   MpInterval bm(B.mid().leftBound()), hw = (B - bm); hw = absmax(hw);           // half-width of the beta interval
-  capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f); capd::MpIMap L(lift5, 3, 5, 5, 1); setpar(L);
+  capd::MpIMap f(mn_vf5, 5, 5, 5); setpar(f); capd::MpIMap L(lift5, 3, 5, 5, 2); setpar(L);
   IV Upt(3); Upt[0] = xb; Upt[1] = pb; Upt[2] = bm;                               // thin point (zbar, bm)
   MpInterval Rr = r + absmax(ctx) * hw; { MpInterval R2 = r + absmax(ctp) * hw; if (R2.rightBound() > Rr.rightBound()) Rr = R2; }
   MpInterval RR(-Rr.rightBound(), Rr.rightBound());
   IV Ub(3); Ub[0] = xb + RR; Ub[1] = pb + RR; Ub[2] = B;                           // contains zhat(beta) + [-r, r]^2 for all beta in B
-  Ret a = ret1(f, L, Upt, Tstop, order, tol); Ret b = ret1(f, L, Ub, Tstop, order, tol);
+  Ret a = ret1(f, L, Upt, Tstop, order, tol); Ret b;
+  if (form == "plain") b = ret1(f, L, Ub, Tstop, order, tol);    // D3: the C^1 box enclosure of D over Ub
+  else {                                                         // D3b: one C^2 pass over Ub gives the plain D(Ub) and D2(Ub)
+    Ret2 q = ret2(f, L, Ub, Tstop, order, tol); IV Dl = Ub - Upt;  // offsets u - um, um in the thin centre Upt
+    b.P = q.P; b.D = IM(2, 3);
+    for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) {
+      MpInterval mv = a.D[i][j]; for (int c = 0; c < 3; ++c) mv += q.D2[i][j][c] * Dl[c];   // mean-value form
+      MpInterval use = form == "mv" ? mv : isect(q.D[i][j], mv);
+      std::printf("DFORM %d %d plain %s mv %s used %s\n", i, j, wd(q.D[i][j]).c_str(), wd(mv).c_str(), wd(use).c_str());
+      b.D[i][j] = use; }
+    for (int i = 0; i < 2; ++i) for (int j = 0; j < 3; ++j) for (int c = j; c < 3; ++c) std::printf("D2BOX %d %d %d %s\n", i, j, c, e(q.D2[i][j][c]).c_str());
+  }
   IV G0(2); G0[0] = a.P[0] - xb; G0[1] = a.P[1] - pb;
   IM DG(2, 2); for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) DG[i][j] = b.D[i][j] - (i == j ? MpInterval(1) : MpInterval(0));
   IV DtG(2); DtG[0] = DG[0][0] * ctx + DG[0][1] * ctp + b.D[0][2]; DtG[1] = DG[1][0] * ctx + DG[1][1] * ctp + b.D[1][2];
@@ -117,7 +163,7 @@ static int run_fpw(int argc, char** argv) {
   if (d.contains(MpInterval(0))) throw std::runtime_error("D_z G singular on the ball");
   MpInterval g0 = b.D[0][2], g1 = b.D[1][2];
   MpInterval cx = -(DG[1][1] * g0 - DG[0][1] * g1) / d, cp = -(-DG[1][0] * g0 + DG[0][0] * g1) / d;
-  std::printf("FPW beta [%s] r %s R %s\n", e(B).c_str(), e(r).c_str(), e(Rr).c_str());
+  std::printf("FPW form %s beta [%s] r %s R %s\n", form.c_str(), e(B).c_str(), e(r).c_str(), e(Rr).c_str());
   std::printf("G0 %s %s\nDtauG %s %s\n", e(G0[0]).c_str(), e(G0[1]).c_str(), e(DtG[0]).c_str(), e(DtG[1]).c_str());
   std::printf("KRAWCZYK Y %s Z %s margin %s -> %s\n", e(Y).c_str(), e(Z).c_str(), e(marg).c_str(), ok ? "CERTIFIED (for every beta in B a unique fixed point in zhat(beta) + [-r,r]^2)" : "FAIL");
   std::printf("CPRIME x %s\nCPRIME px %s\n", e(cx).c_str(), e(cp).c_str());

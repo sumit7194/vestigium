@@ -79,3 +79,44 @@
     [D²P(set)]·Δ.
     - The D² enclosure over the set is itself wrapped, but it multiplies Δ.
     - Which form is tighter at w = 1e−6 and 1e−4 is exactly what the pilot measures. Both are built before any pass.
+
+## D3b (2026-11-29): the mean-value derivative form, and the intersection rule
+- **Code:** capd/r1_dev.cpp, guard-built (GUARD OK).
+  - New `ret2()`: one C² return of a lifted box U.
+    - It gives P(U), the plain D(P∘L)(U), and the TRUE second derivatives D²(P∘L)(U), by
+      d²(P∘L)(U) = d²P(DL(U), DL(U)) + DP·d²L(U). The lift is now a C² map (order 2).
+    - The diagonal ×2 convention is as in D1 and D2.
+  - Mode `fpw` takes a 12th argument, `form`:
+    - `plain`: D3's C¹ box enclosure, unchanged.
+    - `mv`: the mean-value form D(ū) + Σ_c D²(U)_c·(U_c − ū_c), where D(ū) is the thin C¹ pass at the centre.
+    - `both`: the INTERSECTION of the C² pass's plain D(U) and the mean-value form. An empty intersection throws, as a
+      bug.
+  - Each entry prints both widths and the one used (`DFORM` lines), plus D²(U) (`D2BOX` lines).
+- **Test:** the Kerr end, β ∈ [0, 1e−8], r = 3e−8, and the same parametric centre as D3. Dev settings (order 15,
+  tolerance 1e−14, MPFR-128). The outputs are in capd/dev_out/.
+  - **Regression:** `plain` reproduces D3 exactly (Y 2.593991679e−10, Z 0.026317, same c′). 315 s.
+  - **`both`:** CERTIFIED, with **Y 2.25e−11 (was 2.59e−10) and Z 2.24e−5 (was 0.026)**. 1026 s, i.e. **3.3× the plain
+    form**: the thin C¹ pass plus one C² box pass.
+  - **The derivative-entry widths, plain → mean-value:**
+
+    | entry | plain | mean-value |
+    |---|---|---|
+    | D_x x | 1.51e−2 | 3.36e−6 |
+    | D_px x | 9.1e−3 | 3.9e−6 |
+    | D_β x | 2.56e−2 | 3.9e−6 |
+    | D_x px | 4.57e−2 | 4.5e−5 |
+    | D_px px | 2.83e−2 | 3.6e−5 |
+    | D_β px | 8.10e−2 | 5.1e−5 |
+
+    That is about 4500× tighter for x and about 1000× for p_x. In every entry the intersection equals the mean-value
+    form.
+  - **c′:** x 1.1592484 ± 4.9e−5 (was ± 0.064); p_x (0.0 ± 2.8e−5). It contains the float value (1.15924840, ~0).
+- **Width structure (a development observation, NOT a pilot result):**
+  - The mean-value width is now about the GENUINE first-order variation of D over the box, |D²|·Δ. For D_x x:
+    14.3·7.2e−8 + 27.3·7.2e−8 + 18.2·1e−8 ≈ 3.2e−6, against 3.36e−6 measured. So at this size the wrapping that
+    dominated D3 is gone.
+  - The D² box enclosures themselves are still wrapped: relative widths ≈ 5–14% (for example d²x/dx² 14.27 ± 0.99).
+    In the mean-value form they only multiply Δ.
+  - The expectation for larger sets: the mean-value relative width grows like (|D²|/|D|)·size, about 2–20 × size,
+    plus D²-wrapping growth. That is untested beyond w = 1e−8; it is what the pilot's ladder measures.
+- Feeds amendment A3 (the enclosure method fixed before any pass).
