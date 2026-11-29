@@ -1,6 +1,6 @@
 # Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)
 
-**DRAFT record (2026-11-28).** Preprint by Sumit Pal (Independent researcher, ORCID 0009-0000-9541-2793).
+**Version 2 (29 November 2026).** Preprint by Sumit Pal (Independent researcher, ORCID 0009-0000-9541-2793). All versions: doi:10.5281/zenodo.24623275.
 
 ## Files in this record
 | File | What it is |
