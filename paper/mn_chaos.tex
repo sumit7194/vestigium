@@ -212,8 +212,8 @@ session; no external expert has yet read the proofs.
 \section{Reproducibility}
 Code, specifications, outputs and checkers are in the software record~\cite{Software}, in the directories
 \begin{center}\texttt{qsim/mn\_homoclinic\_spike/}\quad and\quad \texttt{qsim/mn\_melnikov/}.\end{center}
-Versions: CAPD (git 2f06098), MPFR 4.2.2,
-GMP 6.3.0, python-flint 0.9.0, mpmath 1.3.0, Python 3.13 on macOS (Apple silicon). Rerunning Theorem~\ref{thm:1} takes
+Versions: CAPD~\cite{CAPD} (git 2f06098), MPFR~\cite{MPFR} 4.2.2,
+GMP 6.3.0, python-flint~\cite{pyflint} 0.9.0 with FLINT and Arb~\cite{FLINT,Arb}, mpmath~\cite{mpmath} 1.3.0, Python 3.13 on macOS (Apple silicon); the field code was generated with SymPy~\cite{SymPy}, and the float design of the starting data used NumPy~\cite{NumPy} and SciPy~\cite{SciPy}. Rerunning Theorem~\ref{thm:1} takes
 about 1.6 core-hours (controls about 4 more); the Arb re-evaluation and the field comparison take seconds; the Melnikov
 certificates took about 2.5 and 24 hours. A referee guide in the record lists which file proves which statement.
 
@@ -227,20 +227,27 @@ systems; none is human peer review. No external expert has yet read the proofs.
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292.
 \bibitem{ALC} T.~A.~Apostolatos, G.~Lukes-Gerakopoulos, G.~Contopoulos, How to observe a non-Kerr spacetime using gravitational waves, Phys.\ Rev.\ Lett.\ 103 (2009) 111101, doi:10.1103/PhysRevLett.103.111101.
 \bibitem{BC} L.~Bombelli, E.~Calzetta, Chaos around a black hole, Class.\ Quantum Grav.\ 9 (1992) 2573--2599, doi:10.1088/0264-9381/9/12/004.
-\bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczy\'nski, CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems, arXiv:2010.07097.
+\bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczy\'nski, CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 101 (2021) 105578, doi:10.1016/j.cnsns.2020.105578.
 \bibitem{Carter} B.~Carter, Global structure of the Kerr family of gravitational fields, Phys.\ Rev.\ 174 (1968) 1559--1571, doi:10.1103/PhysRev.174.1559.
 \bibitem{CKMJ} M.~J.~Capi\'nski, S.~Kepley, J.~D.~Mireles James, Computer assisted proofs for transverse collision and near collision orbits in the restricted three body problem, arXiv:2205.03922.
 \bibitem{CLA} G.~Contopoulos, G.~Lukes-Gerakopoulos, T.~A.~Apostolatos, Orbits in a non-Kerr dynamical system, Int.\ J.\ Bifurc.\ Chaos 21 (2011) 2261, arXiv:1108.5057.
 \bibitem{DRR} A.~Delshams, R.~Ram\'irez-Ros, Poincar\'e--Melnikov--Arnold method for analytic planar maps, Nonlinearity 9 (1996) 1--26, doi:10.1088/0951-7715/9/1/001.
+\bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
 \bibitem{GLM} J.~R.~Gair, C.~Li, I.~Mandel, Observable properties of orbits in exact bumpy spacetimes, Phys.\ Rev.\ D 77 (2008) 024035, doi:10.1103/PhysRevD.77.024035, arXiv:0708.0628.
 \bibitem{LV} P.~S.~Letelier, W.~M.~Vieira, Chaos in black holes surrounded by gravitational waves, Class.\ Quantum Grav.\ 14 (1997), doi:10.1088/0264-9381/14/5/026.
 \bibitem{MN} V.~S.~Manko, I.~D.~Novikov, Generalizations of the Kerr and Kerr--Newman metrics possessing an arbitrary set of mass-multipole moments, Class.\ Quantum Grav.\ 9 (1992) 2477--2487, doi:10.1088/0264-9381/9/11/013.
 \bibitem{MelRes} S.~Pal (AI-assisted), certified Melnikov coefficients for the MN quadrupole, in~\cite{Software}, \texttt{qsim/mn\_melnikov/RESULT.md}.
 \bibitem{Moeckel} R.~Moeckel, A nonintegrable model in general relativity, Commun.\ Math.\ Phys.\ 150 (1992) 415--430, doi:10.1007/BF02096667.
+\bibitem{MPFR} L.~Fousse, G.~Hanrot, V.~Lef\`evre, P.~P\'elissier, P.~Zimmermann, MPFR: a multiple-precision binary floating-point library with correct rounding, ACM Trans.\ Math.\ Softw.\ 33 (2007) 13, doi:10.1145/1236463.1236468.
+\bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023, \url{http://mpmath.org/}.
+\bibitem{NumPy} C.~R.~Harris et al., Array programming with NumPy, Nature 585 (2020) 357--362, doi:10.1038/s41586-020-2649-2.
 \bibitem{PS} J.~Polcar, O.~Semer\'ak, Free motion around black holes with discs or rings: between integrability and chaos.\ VI.\ The Melnikov method, Phys.\ Rev.\ D 100 (2019) 103013, doi:10.1103/PhysRevD.100.103013.
+\bibitem{pyflint} python-flint, version 0.9.0, \url{https://github.com/flintlib/python-flint}.
 \bibitem{Robinson} C.~Robinson, Melnikov method for autonomous Hamiltonians, Contemp.\ Math.\ 198 (1996) 45--53, doi:10.1090/conm/198/02519.
 \bibitem{RobinsonETDS} C.~Robinson, Horseshoes for autonomous Hamiltonian systems using the Melnikov integral, Ergodic Theory Dynam.\ Systems 8 (1988) 395--409, doi:10.1017/S0143385700009500.
+\bibitem{SciPy} P.~Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nat.\ Methods 17 (2020) 261--272, doi:10.1038/s41592-019-0686-2.
 \bibitem{Smale} S.~Smale, Diffeomorphisms with many periodic points, in: Differential and Combinatorial Topology, Princeton Univ.\ Press (1965) 63--80, doi:10.1515/9781400874842-006.
 \bibitem{Software} S.~Pal, vestigium v2026.11.28 (software, AI-assisted), Zenodo, doi:10.5281/zenodo.24602464.
+\bibitem{SymPy} A.~Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput.\ Sci.\ 3 (2017) e103, doi:10.7717/peerj-cs.103.
 \end{thebibliography}
 \end{document}
