@@ -24,12 +24,15 @@ estimated ≈ 16.
   has not been done.
   - That is S2's status, now at eight points. Every condition fixed beforehand holds: see the controls below.
   - β = 3/100 is S2's existing result, reproduced exactly (c0).
-- **Release:** nothing goes into the README, the preprint or the outreach until the Bridge has read this note's
-  field-checklist addendum (fleet rule 7b).
+- **Release:**
+  - The Bridge read the field-checklist addendum (rule 7b) at 4a3d3e8: ACCEPT WITH ONE FIX, plus two wording items.
+  - The fix (Item 1: the field comparison at the new β) and both wording items are made in this version. The note is
+    then cleared for the repo.
+  - Any change to the README, the preprint or outreach is Sumit's decision.
 
 ## Results (all rigorous; MPFR-128, Taylor order 20, step tolerance 1e−24, m = 9)
 - **What the columns are:**
-  - v_x is the rigorous enclosure (Tier 1 agrees bit-for-bit with o0_main's verdicts).
+  - v_x is the rigorous enclosure. Tier 1 reaches the same verdict as o0_main on every point.
   - "rel width" = width(v_x)/|mid v_x|, i.e. the relative width of [t] = [v_x/v_px], since v_px is thin.
   - The predicted bands were fixed before any Option 0 compute (OPTION0_PREREG.md).
 - **Every row:** fixed point CERTIFIED (ρ 1e−19); cone lemma CERTIFIED (L 1.04–1.11e−2, δ\* 3.71–3.73e−11); BVP
@@ -55,9 +58,9 @@ estimated ≈ 16.
   - t < 0 for β > 0 and t > 0 for β < 0, consistent with Step A's t′(0) = −1.003e−3.
   - The midpoints give t(β) + t(−β) ≈ −3.5e−9 at 1/1000, ≈ −3.2e−8 at 3/1000 and ≈ −3.5e−7 at 1/100. Each is
     ≈ −3.5e−3·β², consistent with the float scan's t″ ≈ −(2–3.5)e−3.
-  - From the enclosures' endpoints (float endpoint arithmetic, NOT a certified statement), the sum lies within the
-    widths at 1/1000 and 3/1000. At 1/100 it is [−4.8e−7, −2.2e−7], excluding 0.
-  - This is a descriptive remark only. No claim about t″ is made.
+  - The sum lies within the widths at 1/1000 and 3/1000. At 1/100, float arithmetic on the rigorous endpoints gives
+    [−4.8e−7, −2.2e−7], excluding 0; this is NOT itself a certified statement about t″ or about the asymmetry of t.
+  - The whole remark is descriptive. No claim about t″ is made.
   - The certified values agree with the float t-scan within its noise.
 
 ## Controls (each as fixed beforehand)
@@ -92,9 +95,19 @@ Items 1, 3–7 and 10–14 carry over unchanged: the same field code, the same r
 c0-reproduced), the same lemmas and the same checker. Per-point differences:
 - **Item 2 (metric regular and Lorentzian along the orbit):** the S4 domain checks run inside o0_main at every
   integration step, for every β, and fail closed. All passed. **DONE.**
-- **Item 1 (field correct), at the new β:** Tier 2a compared the generated field header with an independent
-  re-derivation at β = 0, +3/100 and −3/100 (including the negative sign). The intermediate β use the same generated
-  expression. **DONE for the sign and for |β| ≤ 3/100 through that expression;** not re-run at each new β.
+- **Item 1 (field correct), at the new β:**
+  - Tier 2a had compared the generated field header with the independent re-derivation at β = 0 and ±3/100 only.
+  - At the Bridge's request, the same comparison was run at all six new β: tier2a/compare_o0.py (rules fixed before
+    the run, d87a91b; launched through the guard at d87a91b; output tier2a/compare_o0_result.json).
+  - It reuses compare.py unchanged: the frozen independent module, the 97 points and TIER2A_PREREG's tolerance. The
+    harness binaries were checked against HARNESS_SHA.txt.
+  - **AGREE.** At β = ±1/1000, ±3/1000 and ±1/100, every component (H, V, f₀–f₃) agrees at all 97 points. The worst
+    relative difference per β is 3.9e−46 to 5.4e−46, against a tolerance of 1e−20, and 0 points fall outside.
+  - It reproduces compare_result.json exactly at β = 0 and ±3/100.
+  - Both must-fails fired: the independent field at 1/1000 against the header at 3/1000 disagrees, and the sabotaged
+    header at 1/100 disagrees.
+  - **DONE.** All eight β now have a direct field comparison: ±3/100 from Tier 2a and the six new ones here. Tier 2a
+    also covers β = 0, the Kerr control.
 - **Item 15 (controls):** c0, the Kerr control through the wrapper, and four plants. **DONE.**
 - **Item 16 (predictions fixed before the computation):** the claim wording, the per-point predicted widths, the
   controls and the stop rules were all committed before the run (OPTION0_PREREG.md 2734461). **DONE.**

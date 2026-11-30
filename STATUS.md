@@ -59,7 +59,8 @@ named below. This page is the plain summary (fleet practice 3, 2026-11-27).
   - S2's code, rebuilt and reproducing S2's 3/100 dumps byte-for-byte; Tier-1 Arb re-check agrees; all must-fail
     plants fired; the predictions were fixed before the run. 13.8 core-h.
   - Tier 2 (a second integrator) is still OPEN, as for S2.
-  - Release (README, preprint, outreach) waits for the Bridge's read of the checklist addendum (fleet rule 7b).
+  - The Bridge read the checklist (rule 7b): accepted, after the field comparison at the six new β (AGREE). README,
+    preprint and outreach changes are Sumit's decision.
 - **Explicit β\* (an interval): OPEN, no route chosen.**
   - Route 1 (box and parallelepiped enclosures) is not informative at the 1% bar: measured rel width 295 (D5d).
   - The route comparison (ROUTES_COMPARISON_2026-11-30.md) puts the box split structure out of reach.
