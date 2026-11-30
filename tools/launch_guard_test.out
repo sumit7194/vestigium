@@ -1,0 +1,23 @@
+A clean, right hash: rc 0 (required 0), command ran: yes -> ok
+B wrong hash: rc 7 (required 7), command ran: no -> ok
+C hash shorter than 7: rc 7 (required 7), command ran: no -> ok
+D unstaged change to the launched script: rc 7 (required 7), command ran: no -> ok
+E staged-only change: rc 7 (required 7), command ran: no -> ok
+F unstaged change in a code dir: rc 7 (required 7), command ran: no -> ok
+G untracked code file in a code dir: rc 7 (required 7), command ran: no -> ok
+H HEAD moved past the launch hash: rc 7 (required 7), command ran: no -> ok
+I clean again, new hash: rc 0 (required 0), command ran: yes -> ok
+J compiled program without a build stamp: rc 7 (required 7), command ran: no -> ok
+K stamped build from committed sources: rc 0 (required 0), command ran: yes -> ok
+L stamped build from a DIRTY header: rc 7 (required 7), command ran: no -> ok
+M binary stale vs the restored header (still built from dirty): rc 7 (required 7), command ran: no -> ok
+N rebuilt from committed sources: rc 0 (required 0), command ran: yes -> ok
+O program modified after stamping: rc 7 (required 7), command ran: no -> ok
+P input file argument changed: rc 7 (required 7), command ran: no -> ok
+Q untracked input file argument: rc 7 (required 7), command ran: no -> ok
+R untracked .py beside a launched script: rc 7 (required 7), command ran: no -> ok
+S python script, clean: rc 0 (required 0), command ran: yes -> ok
+T detach, allowed: rc 0 (required 0), PID printed and job ran -> ok
+U detach, refused: rc 7 (required 7), job did not run -> ok
+guard log lines:       21
+LAUNCH GUARD TESTS: ALL AS REQUIRED
