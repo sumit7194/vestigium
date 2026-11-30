@@ -25,6 +25,15 @@ arithmetic.
   - (N2) rtol = atol = 1e−12.
   - The noise dt is the largest of the |differences| from the main value and |t(0)|, since t(0) = 0 exactly.
 
+## Setup correspondence
+- **The condition the published result runs at:** MN at (M, a) = (5, 3), k = 4, α = −1/3; E = 0.93528150456799871854,
+  L = 12.972532035607280691, H = −1/2; Σ = {y = 0, ẏ > 0}.
+- **The quantity:** the R-symmetric 3π/2 homoclinic point and the slope t(β) = v_x / v_px there. This is Step A (ii)'s
+  quantity, and the one S2 certified at β = 0.03.
+- **The match:** the same condition, read from the same flow code (s1.flow) and the same Kerr spec. The only change is
+  β, and that is the variable being scanned.
+- (Added before the run, after the commit gate flagged that the first commit of this file, cfac7ed, lacked this line.)
+
 ## What is reported: `float_scan_t.py read`
 - t and t/β on the grid.
 - t′ by central differences at h ∈ {2.5e−3, 5e−3, 1e−2}, each with its noise bound dt/h. Likewise t″, with the bound 4dt/h².
