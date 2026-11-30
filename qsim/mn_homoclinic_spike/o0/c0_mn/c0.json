@@ -1,0 +1,21 @@
+{
+ "fp": {
+  "rc": 0,
+  "dump_identical": true,
+  "out_identical_except_wall": true,
+  "wall_s": 431.8643591403961
+ },
+ "cone": {
+  "rc": 0,
+  "dump_identical": true,
+  "out_identical_except_wall": true,
+  "wall_s": 301.0825357437134
+ },
+ "bvp": {
+  "rc": 0,
+  "dump_identical": true,
+  "out_identical_except_wall": true,
+  "wall_s": 4177.998522758484
+ },
+ "REPRODUCED": true
+}

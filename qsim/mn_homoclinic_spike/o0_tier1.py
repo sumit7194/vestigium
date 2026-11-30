@@ -27,7 +27,7 @@ def run():
     out = {}
     for lab in LABELS:
         d = os.path.join(O0, lab)
-        if not os.path.exists(os.path.join(d, "bvp.dump")): out[lab] = dict(missing=True); continue
+        if not os.path.exists(os.path.join(d, "bvp.dump")): out[lab] = dict(missing=True, CERTIFIED=False); continue   # the Bridge's read: explicit
         try: out[lab] = check(lab, d, d)
         except T.CheckFail as e: out[lab] = dict(CHECKFAIL=str(e), CERTIFIED=False)
     try: out["c0_mn"] = check("c0_mn", os.path.join(HERE, "s2", "mn"), os.path.join(O0, "c0_mn"))   # baseline: must certify

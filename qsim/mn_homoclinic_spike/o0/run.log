@@ -1,0 +1,110 @@
+== c0 2026-11-30 12:06:03
+2026-11-30 12:06:03 LOAD_GATE GO load 5.13 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py repro
+c0 fp rc 0 dump identical True out identical (except wall lines) True (432 s)
+c0 cone rc 0 dump identical True out identical (except wall lines) True (301 s)
+c0 bvp rc 0 dump identical True out identical (except wall lines) True (4178 s)
+c0 REPRODUCED: True
+== p1e-3 2026-11-30 13:27:55
+2026-11-30 13:27:55 LOAD_GATE GO load 6.35 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point p1e-3
+OPTION0 point p1e-3 beta 1/1000 (0.001) binary o0_main
+  fp fp_pt.spec rc 0 (126 s)
+  fp fp.spec rc 0 (468 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (349 s) dump cone.dump
+  cone CERTIFIED L 1.040723529128911365809668e-02 deltastar 3.721139797168966372265187e-11
+  float start: continued 1 step(s) from scan beta +0.0000
+  float BVP residual 5.34e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1319 s)
+  bvp bvp.spec rc 0 (4487 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE p1e-3 6814 s
+== m1e-3 2026-11-30 15:21:31
+2026-11-30 15:21:31 LOAD_GATE WAIT load 7.53 + 1 > 7.5
+2026-11-30 15:22:31 LOAD_GATE GO load 5.90 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point m1e-3
+OPTION0 point m1e-3 beta -1/1000 (-0.001) binary o0_main
+  fp fp_pt.spec rc 0 (116 s)
+  fp fp.spec rc 0 (389 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (284 s) dump cone.dump
+  cone CERTIFIED L 1.038599927915668842928795e-02 deltastar 3.720206560536255833082891e-11
+  float start: continued 1 step(s) from scan beta +0.0000
+  float BVP residual 3.76e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1136 s)
+  bvp bvp.spec rc 0 (4261 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE m1e-3 6246 s
+== p3e-3 2026-11-30 17:06:38
+2026-11-30 17:06:38 LOAD_GATE GO load 5.19 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point p3e-3
+OPTION0 point p3e-3 beta 3/1000 (0.003) binary o0_main
+  fp fp_pt.spec rc 0 (109 s)
+  fp fp.spec rc 0 (403 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (316 s) dump cone.dump
+  cone CERTIFIED L 1.051408961410330029302122e-02 deltastar 3.722072023900928941894669e-11
+  float start: continued 1 step(s) from scan beta +0.0025
+  float BVP residual 4.57e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1105 s)
+  bvp bvp.spec rc 0 (4122 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE p3e-3 6110 s
+== m3e-3 2026-11-30 18:48:30
+2026-11-30 18:48:30 LOAD_GATE GO load 4.27 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point m3e-3
+OPTION0 point m3e-3 beta -3/1000 (-0.003) binary o0_main
+  fp fp_pt.spec rc 0 (107 s)
+  fp fp.spec rc 0 (392 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (288 s) dump cone.dump
+  cone CERTIFIED L 1.043793129450816875831792e-02 deltastar 3.719273776254592556025841e-11
+  float start: continued 1 step(s) from scan beta -0.0025
+  float BVP residual 3.92e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1155 s)
+  bvp bvp.spec rc 0 (4168 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE m3e-3 6164 s
+== p1e-2 2026-11-30 20:31:15
+2026-11-30 20:31:15 LOAD_GATE GO load 4.97 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point p1e-2
+OPTION0 point p1e-2 beta 1/100 (0.01) binary o0_main
+  fp fp_pt.spec rc 0 (116 s)
+  fp fp.spec rc 0 (417 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (308 s) dump cone.dump
+  cone CERTIFIED L 1.089898568885236654339289e-02 deltastar 3.725398398243211030513645e-11
+  float start: continued 1 step(s) from scan beta +0.0100
+  float BVP residual 3.99e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1167 s)
+  bvp bvp.spec rc 0 (4230 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE p1e-2 6295 s
+== m1e-2 2026-11-30 22:16:12
+2026-11-30 22:16:12 LOAD_GATE WAIT load 6.56 + 1 > 7.5
+2026-11-30 22:17:12 LOAD_GATE GO load 5.54 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point m1e-2
+OPTION0 point m1e-2 beta -1/100 (-0.01) binary o0_main
+  fp fp_pt.spec rc 0 (113 s)
+  fp fp.spec rc 0 (423 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (303 s) dump cone.dump
+  cone CERTIFIED L 1.062460250990243870774266e-02 deltastar 3.716076617793256531536333e-11
+  float start: continued 1 step(s) from scan beta -0.0100
+  float BVP residual 6.24e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1222 s)
+  bvp bvp.spec rc 0 (4193 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE m1e-2 6314 s
+== m3e-2 2026-12-01 00:02:27
+2026-12-01 00:02:27 LOAD_GATE GO load 4.65 + 1 <= 7.5 cmd /Users/sumit/Github/quantum/sims/.venv/bin/python -I o0run.py point m3e-2
+OPTION0 point m3e-2 beta -3/100 (-0.03) binary o0_main
+  fp fp_pt.spec rc 0 (114 s)
+  fp fp.spec rc 0 (396 s) dump fp.dump
+  fp CERTIFIED rho 1.000000000000000000000001e-19
+  cone cone.spec rc 0 (281 s) dump cone.dump
+  cone CERTIFIED L 1.105799872494600182261409e-02 deltastar 3.707568648310545707559516e-11
+  float start: continued 4 step(s) from scan beta -0.0200
+  float BVP residual 6.36e-13 after 14 iterations
+  bvp bvp_pt.spec rc 0 (1136 s)
+  bvp bvp.spec rc 0 (4804 s) dump bvp.dump
+  bvp CERTIFIED v_x excludes0 v_px excludes0
+DONE m3e-2 6847 s
+== tier1 2026-12-01 01:56:36
+tier1 run rc 0
+tier1 mustfail rc 0
+ALL DONE 2026-12-01 01:56:36

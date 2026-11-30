@@ -1,0 +1,18 @@
+{
+ "baseline": true,
+ "P1_sign_flip": {
+  "fired": true
+ },
+ "P2_shift_P_2r": {
+  "fired": true
+ },
+ "P3_kerr_through_wrapper": {
+  "fired": true,
+  "vx_contains0": true
+ },
+ "P4_nan": {
+  "fired": true,
+  "CheckFail": "non-finite dump endpoint: nan"
+ },
+ "ALL_FIRED": true
+}
