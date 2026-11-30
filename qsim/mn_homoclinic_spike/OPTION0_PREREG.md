@@ -150,3 +150,38 @@ jet check"), before any Option 0 compute. The basis is ROUTES_COMPARISON_2026-11
 - As S2_RESULT.md and its record: CAPD, MPFR, Arb (python-flint), and the Smale–Birkhoff theorem, as cited there and
   checked at source for v1/v2 of the preprint.
 - No new source is used.
+
+## Record (appended; nothing above is changed)
+- **2026-11-30 12:06 IST, launch.** The runner was launched as PID 69872, detached, nice 10, through
+  tools/load_gate.sh (load 5.13 + 1 ≤ 7.5) and tools/guarded_launch.sh (LAUNCH_GUARD OK).
+  - The guard verified o0_run.sh and capd/o0_main's build stamp: sha256 23ea2b6b…, 5 source blobs, none dirty.
+  - **Disclosure:** the launch hash is b38c6c3, two commits after this registration (2734461). The only commit in
+    between is the jet-check result (b38c6c3), which touches no file that Option 0 runs or reads.
+- **2026-11-30, non-author reads (reader: the Bridge, a non-author session), both at b38c6c3:**
+  - **o0_tier1.py: CORRECT.**
+    - It calls tier1_check's checkers unchanged, after the frame-centre consistency check.
+    - CERTIFIED = fp & cone & bvp ok & v_x ∌ 0 & v_px ∌ 0.
+    - Plants P1–P4 each count only if they fire. ALL_FIRED also needs the baseline to certify, so a mutation that does
+      not apply reads as NOT fired (fail-safe).
+    - **The Tier-1 verdicts count from this read.**
+    - **One fix requested:** a missing dump writes {missing: True} with no CERTIFIED key. It must state
+      CERTIFIED: False explicitly.
+    - **Handling:** o0_tier1.py is executed by the RUNNING runner at its end, and the guard verified it at launch.
+      Under the fleet rule (never edit what a running process will read), the fix is NOT made in place.
+      - It is applied when the runner is idle, in a committed version.
+      - Tier-1 is then re-run from that version through the guard, and that run is the reported Tier-1 verdict. The
+        runner's own end-of-run Tier-1 output is kept as a record.
+      - The fix only changes the missing-dump case. If all seven dumps exist, the two must agree exactly, and any
+        difference is reported.
+  - **o0run.py's three substitutions: CORRECT** against s2run.py at b38c6c3:
+    - (1) beta_str asserts that the float equals the registered rational exactly, and passes the exact string to
+      o0_main.
+    - (2) float_sym keeps s2run's Newton loop line for line, and changes only the START and m.
+    - (3) run_dump matches run's return signature and its rc handling, and adds only the dump argument for
+      fp/cone/bvp.spec.
+    - The float guess cannot create a certificate, since o0_main decides in MPFR intervals, so (2) can only cause a
+      failure, never a false pass.
+- **Fixed m = 9, and why.**
+  - s2run's m was adaptive: m₀ + KSHIFT, from the apoapsis return of a β = 0.03 S1 orbit.
+  - Here it is fixed at 9, the value S2 used at β = 3/100 and that the Kerr spec uses. All 25 t-scan points on
+    [−0.02, 0.04], and all 48 jet-check solves, converged at m = 9 (FLOAT_SCAN_T_RESULT.md, JET_CHECK_X_RESULT.md).

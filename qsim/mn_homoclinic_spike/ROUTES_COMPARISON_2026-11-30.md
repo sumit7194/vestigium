@@ -133,6 +133,11 @@ Item-by-item on Neon's holes (point 3). Each was checked against the draft and D
     - at 1e−3: ~30 pieces, so ~1500 core-h (BLOCKED under the fixed rule).
   - The far pieces in the C¹ mode (§1) would cost ≈ 1/3 of that (C¹ jets, n = q + 1).
   - The TAMED bar (≤ 120 core-h) needs w ≳ 1e−2 with q ≤ 2.
+> **SUPERSEDED BASIS (2026-11-30, the Bridge's ruling):** the projection below rests on a GUESSED convergence radius
+> ~0.1. The descriptive jet-check fit (JET_CHECK_X_RESULT.md, b38c6c3; its reading UNRESOLVED by rule c-R) puts the
+> nearest singularity near |β| ≈ 0.6, contradicting the guess. So the "~800–1500+ core-h" here and in §4 is **not a
+> basis for any decision**. The route-3 projection is OPEN; if route 3 is ever opened, q(w) is measured at D0.
+
 - **A coupling the scan sharpens: q is set by w** (INFERRED; one input is a GUESS).
   - The Taylor-model Krawczyk needs the residual of the degree-q centre X̄(s) below the BVP ball: r ≈ 1e−11 in u, and
     ≲ 2.3e−10 at the other nodes (D5d, KV lines).
@@ -176,7 +181,7 @@ Item-by-item on Neon's holes (point 3). Each was checked against the draft and D
 | Claim | chaos at 8 explicit β | interval [β₁, 0.03], gap below | interval (0, 0.03] | disc, maybe R > 0.03 |
 | New maths | none | none (A11 cone lemma) | route-1 lemma, F2 read | route 3 + holomorphic lemma |
 | Development | ~days (S2 code) | weeks | 1–2 months (GUESS) | 3–6 months (GUESS) |
-| Compute | 12–16 core-h (INFERRED) | 2e4–1e6 core-h (INFERRED) | ~800 to ≥ 1500 core-h (INFERRED, with a GUESSED convergence radius; the β-jet decides) | unknown; ≥ route 3 |
+| Compute | 12–16 core-h (INFERRED) | 2e4–1e6 core-h (INFERRED) | OPEN (the earlier ~800–1500 rested on a guessed radius now contradicted; see §2 note) | unknown; ≥ route 3 |
 | Risk | low | infeasible | the per-pass cost and w_max are unmeasured | highest |
 
 ## 5. Recommendation (for Sumit, through the Bridge)
@@ -196,3 +201,9 @@ Item-by-item on Neon's holes (point 3). Each was checked against the draft and D
 
 The draft ROUTE3_TM_PREREG_DRAFT.md stays as read by Neon (sha256 2e057f19…) until there is a ruling. The §2 changes
 are listed here, not made there.
+
+## Note added 2026-11-30 (after the jet check)
+- **The jet check** (JET_CHECK_X_PREREG.md 57a8e5a; JET_CHECK_X_RESULT.md b38c6c3) is UNRESOLVED by its registered
+  rule c-R. The Bridge accepted that as is: no third interval and no new fit, since either would be a post-hoc rescue.
+- **Descriptive only:** the nearest singularity of X is near |β| ≈ 0.6.
+- §2's projection and §4's route-3 compute cell are marked accordingly. Nothing else in this note changes.
