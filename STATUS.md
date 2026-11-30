@@ -1,6 +1,6 @@
 # Quantum: STATUS (one page; updated only on change)
 
-Last change: 2026-11-27 19:30 IST (S2 done), Claude Opus 5.5 (office "Quantum"). The full record lives in the registrations and write-ups
+Last change: 2026-12-01 02:10 IST (Option 0 done), Claude Opus 5.5 (office "Quantum"). The full record lives in the registrations and write-ups
 named below. This page is the plain summary (fleet practice 3, 2026-11-27).
 
 ## What we know (with grades)
@@ -53,12 +53,25 @@ named below. This page is the plain summary (fleet practice 3, 2026-11-27).
     and L must-fails fired. There was a GLM eq. (3h) typo, and both sides resolved it the same way
     (tier2a/TIER2A_RESULT.md).
   - **Not given:** an explicit β₀. Step A does not reach S2's β = 3/100. Draft routes are in EXPLICIT_BETA_ROUTES_DRAFT.md.
+- **MN chaos at eight explicit β: PROVED (computer-assisted), at these β only** (`qsim/mn_homoclinic_spike/OPTION0_RESULT.md`).
+  - β ∈ {±1/1000, ±3/1000, ±1/100, ±3/100}: the 3π/2 R-symmetric homoclinic is transversal at each value, so h_top > 0.
+  - It is weaker than an interval statement. Between the points, only Step A applies.
+  - S2's code, rebuilt and reproducing S2's 3/100 dumps byte-for-byte; Tier-1 Arb re-check agrees; all must-fail
+    plants fired; the predictions were fixed before the run. 13.8 core-h.
+  - Tier 2 (a second integrator) is still OPEN, as for S2.
+  - Release (README, preprint, outreach) waits for the Bridge's read of the checklist addendum (fleet rule 7b).
+- **Explicit β\* (an interval): OPEN, no route chosen.**
+  - Route 1 (box and parallelepiped enclosures) is not informative at the 1% bar: measured rel width 295 (D5d).
+  - The route comparison (ROUTES_COMPARISON_2026-11-30.md) puts the box split structure out of reach.
+  - Route 3 (Taylor models) has no cost projection: the jet check was UNRESOLVED by its own rule (JET_CHECK_X_RESULT.md).
 
 ## What is running
-- Nothing.
+- Nothing (Option 0 finished 2026-12-01 01:56 IST).
 
 ## Next decision, and who makes it
-- **Under way (Sumit's GO via the Bridge, 2026-11-27):**
+- **Sumit (via the Bridge), 2026-12-01:** whether to open route 3 (its first step would be a D0 measurement of q(w)), or to
+  stop the explicit-β\* thread at Option 0's eight points.
+- **Earlier (2026-11-27; superseded by the 2026-11-30 rulings):**
   - **Tier 2a: DONE, AGREE** (tier2a/TIER2A_RESULT.md).
   - **The route-1 pilot** for an explicit β*: the lemma write-up, then the Bridge's read, then the runs, which wait
     for 2a.
