@@ -1,0 +1,5 @@
+RUN mn spec d0_specs/stageA1_w1e-2.spec field mn prec 128 torder 15 tol 1.0e-14
+COVERAGE OK ; sup|t_a| 1.5861e-05 sup|t_b| 5.7936e-06 ball 2.3001e-10 ; r3 1.5862e-05 5.7938e-06 5.0001e-03
+PASS thin order 3 wall 6138.4 s
+RESULT d0 mn REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error
+   left=-6.60433e-1   right=5.05859e1 
