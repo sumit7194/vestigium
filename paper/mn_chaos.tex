@@ -1,4 +1,3 @@
-% Version 2 (2026-11-29), published on Zenodo; all versions: doi:10.5281/zenodo.24623275.
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amssymb,amsmath,graphicx,booktabs,xcolor}
@@ -14,7 +13,7 @@
 \author{Sumit Pal}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0000-9541-2793}
-\date{Version 2, 29 November 2026. All versions: \href{https://doi.org/10.5281/zenodo.24623275}{doi:10.5281/zenodo.24623275}.}
+\date{Version 3, 1 December 2026. All versions: \href{https://doi.org/10.5281/zenodo.24623275}{doi:10.5281/zenodo.24623275}.}
 
 \begin{document}
 \begin{abstract}
@@ -24,7 +23,9 @@ $\beta=3/100$ the stable and unstable manifolds of a hyperbolic periodic orbit i
 map has a Smale horseshoe and the geodesic flow on that level has positive topological entropy. The proof is
 computer-assisted, using interval arithmetic throughout. We also prove, by a Melnikov-type argument resting on an
 interval-certified Fourier coefficient, that the same conclusion holds for every $0<|\beta|<\beta_0$ of either sign,
-with $\beta_0>0$ not computed. The decision arithmetic of the first proof was re-evaluated in a second arithmetic
+with $\beta_0>0$ not computed. With the same computer-assisted proof we also establish transversality, and hence a
+horseshoe, at each of the eight explicit values $\beta\in\{\pm1/1000,\pm3/1000,\pm1/100,\pm3/100\}$; this is a
+statement at these values only. The decision arithmetic of the first and third proofs was re-evaluated in a second arithmetic
 library, the field was re-derived from the published metric by a separate implementation, and the same code applied
 to Kerr ($\beta=0$) correctly finds no transversality. No value of the entropy is claimed. This work was AI-assisted;
 the independent checks were carried out by separate AI sessions and systems, not by human peer review.
@@ -38,7 +39,7 @@ geodesic flow is completely integrable: besides the energy $E$, the axial angula
 conserves the Carter constant~\cite{Carter}. ``Bumpy'' spacetimes that deviate from Kerr through a higher multipole
 are used to test this uniqueness with gravitational waves from extreme-mass-ratio inspirals; for them a fourth
 integral is generally absent, and chaotic orbits would leave observable imprints such as resonance plateaus in the
-frequency evolution~\cite{GLM,ALC}.
+frequency evolution~\cite{GLM,ALC,LGAC}.
 
 The Manko--Novikov (MN) spacetime~\cite{MN} is an exact stationary axisymmetric vacuum solution that reduces to Kerr
 when its anomalous quadrupole parameter $\beta$ vanishes~\cite{GLM}. Numerical studies found chaotic and ergodic
@@ -64,7 +65,7 @@ $\{p_x=0\}$.
 \section{Results}
 \begin{theorem}[$\beta=3/100$]\label{thm:1}
 For $\beta=3/100$, $P_\beta$ has a hyperbolic fixed point $w$ (the periodic orbit near $r\approx16$) with
-\[ |w-(2.784144616590083788,\,0)|_\infty\le10^{-19}, \]
+\[ |w-(2.78414461659008378834,\,0)|_\infty\le1.1\cdot10^{-19}, \]
 and a point $p=(x_p,0)\in W^u(w)\cap\{p_x=0\}$ with
 \[ x_p\in[10.58222772208632,\ 10.58222772208635] \]
 at which $W^u(w)$ and $W^s(w)$ intersect transversally. Consequently
@@ -79,22 +80,38 @@ Theorem~\ref{thm:1} hold for every such $\beta$. The bound $\beta_0$ is not comp
 reach $\beta=3/100$, which Theorem~\ref{thm:1} covers separately.
 \end{theorem}
 
-Both theorems use the following elementary criterion.
+\begin{theorem}[eight explicit $\beta$]\label{thm:3}
+For the same $M,a,E,L$ and each
+\[ \beta\in B_8=\{\pm1/1000,\ \pm3/1000,\ \pm1/100,\ \pm3/100\}, \]
+$P_\beta$ has a hyperbolic fixed point $w_\beta$ near $r\approx16$ (Table~\ref{tab:thm3a}) and a point $p_\beta=(x_p,0)\in
+W^u(w_\beta)\cap\{p_x=0\}$, with $x_p$ in the interval of Table~\ref{tab:thm3} ($\beta=3/100$ is Theorem~\ref{thm:1}), at
+which $W^u(w_\beta)$ and $W^s(w_\beta)$ intersect transversally. Consequently, at each $\beta\in B_8$, an iterate of $P_\beta$ has a horseshoe and the geodesic flow on this level
+has positive topological entropy.
+\end{theorem}
+
+\begin{remark}
+Theorem~\ref{thm:3} is a statement at the eight listed values only. It does not imply transversality for any
+other $\beta$, nor for every $\beta$ in an interval. Away from the listed values only Theorem~\ref{thm:2} applies,
+and only on $0<|\beta|<\beta_0$ with $\beta_0$ not computed, so it need not reach between or beyond them. The values
+sample both signs over one and a half decades, down to $|\beta|=10^{-3}$, where the certified slope is consistent with
+Theorem~\ref{thm:2}'s $t'(0)$ (Section~\ref{sec:thm3}); an interval of $\beta$ would need enclosures uniform in
+$\beta$, which we leave open.
+\end{remark}
+
+All three theorems use the following elementary criterion.
 \begin{lemma}[reversible transversality]\label{lem:A1}
 Let $p\in W^u(w)\cap\mathrm{Fix}(R)$ and let $v=(v_x,v_{p_x})$ span $T_pW^u$. Since $R$ maps $W^u$ onto $W^s$,
 $T_pW^s$ is spanned by $Rv=(v_x,-v_{p_x})$; hence $W^u\pitchfork W^s$ at $p$ if and only if $v_x\neq0$ and $v_{p_x}\neq0$.
 \end{lemma}
 
-\section{Proof of Theorem~\ref{thm:1}: method}
-\emph{Fixed point.} A Newton--Krawczyk argument~\cite[Thm.~30]{CKMJ} for $P(w)-w$ on a ball of radius $10^{-19}$ gives
+\section{Proof of Theorem~\ref{thm:1}: method}\label{sec:thm1}
+\emph{Fixed point.} A Newton--Krawczyk argument~\cite[Thm.~30]{CKMJ} for $P(w)-w$ on a ball of radius $r=1.000\ldots01\cdot10^{-19}$ (certified value) gives
 $Y=1.55\cdot10^{-21}$, $Z=2.89\cdot10^{-8}$, $Zr-r+Y<0$. The enclosed derivative has trace $26.7986\ldots$ and
 determinant $1$, so the eigenvalues are $\lambda_u\approx26.76$ and $\lambda_u^{-1}$.
 
 \emph{Local unstable manifold.} In a frame of approximate eigenvectors, cone conditions on a box of half-width
-$\delta=10^{-9}$ give an expansion rate $\mu\ge26.75$ and contraction $\nu\le0.821$; a cone lemma (stated and proved in
-the record) then encloses $W^u_{\rm loc}$ as a graph of slope $\le L_c=1.203\cdot10^{-2}$ over $|u|\le\delta^*=3.735\cdot10^{-11}$.
-The lemma used is the following; its proof (cone invariance, backward contraction off the cone, and a
-continuation argument) is in the record (\texttt{PREREG.md}, amendment A11).
+$\delta=10^{-9}$ give an expansion rate $\mu\ge26.75$ and contraction $\nu\le0.821$; the cone lemma below then encloses $W^u_{\rm loc}$ as a graph of slope $\le L_c=1.203\cdot10^{-2}$ over $|u|\le\delta^*=3.735\cdot10^{-11}$.
+The lemma used is the following (record: \texttt{PREREG.md}, amendment A11, read by a separate AI session).
 
 \begin{lemma}[cone lemma]\label{lem:cone}
 In affine coordinates $(u,s)$ let $P$ be $C^1$ near $B=\{|u|\le\delta,\ |s|\le\delta\}$, with a fixed point
@@ -104,6 +121,24 @@ matrix containing $DP(\xi)$ for every $\xi\in B$. If for some $L>0$
 then $W^u(p^*)$ contains the graph $\{(u,h(u)):|u-u^*|\le\delta^*\}$ of a $C^1$ function with $|h'|\le L$ and
 $h(u^*)=s^*$, where $\delta^*=(\delta-\rho')/(\kappa\max(1,L))$ and $\kappa=a_{\max}+|b|_{\max}L$.
 \end{lemma}
+\begin{proof}
+Let $K=\{|\Delta s|\le L|\Delta u|\}$. (1) For $\Delta\in K$ and any $M\in[M]$, $|(M\Delta)_u|\ge\mu|\Delta u|$ and
+$|(M\Delta)_s|\le(|c|+|d|L)|\Delta u|\le L|(M\Delta)_u|$: $K$ is invariant and $u$-expanded. (2) Let $A$ be the set of
+points of $B$ with a full backward orbit in $B$. For $x,x'\in A$ with backward orbits $(x_n),(x'_n)\subset B$, the mean
+value theorem on the convex $B$ gives $x_n-x'_n=\tilde M_n(x_{n+1}-x'_{n+1})$ with $\tilde M_n\in[M]$. By the
+contrapositive of (1), $x_n-x'_n\notin K$ implies $x_{n+1}-x'_{n+1}\notin K$, and on the complement of $K$,
+$|\Delta u|<|\Delta s|/L$, so $|\Delta s_n|\le\nu|\Delta s_{n+1}|$. If $x-x'\notin K$, then $|\Delta s|$ would grow by
+$1/\nu>1$ at every backward step, contradicting $|\Delta s|\le2\delta$; so $x-x'\in K$, and $A$ lies in an
+$L$-Lipschitz graph over $u$. (3) By (1)--(2), $p^*$ is hyperbolic ($|\lambda_u|\ge\mu>1$, $|\lambda_s|\le\nu<1$), and
+its local unstable manifold is a $C^1$ curve whose points near $p^*$ lie in $A$. Let $\Gamma$ be the connected component,
+in the intrinsic topology of the immersed curve $W^u(p^*)$, of $W^u(p^*)\cap A$ containing $p^*$; it is a non-trivial
+arc, and a graph over $u$ by (2). Suppose it ended on one side at $e$ with $t=|e_u-u^*|<\delta^*$. Each point
+$y=P(x)$, $x$ on the arc $[p^*,e]$, satisfies $|y_u-u^*|\le\kappa t$ and $|y_s-s^*|\le L\kappa t$, so $y\in B$ by the
+choice of $\delta^*$; its preimage $x$ lies in $A$, so $y\in A$. Thus $P([p^*,e])$ is a connected subset of
+$W^u(p^*)\cap A$ containing $p^*$, hence lies in $\Gamma$. But $P(e)$ is on the same side as $e$ (since
+$a_{\min}>|b|_{\max}L$, $(M\Delta)_u$ has the sign of $\Delta u$ on $K$) at $u$-distance $\ge\mu t>t$, a contradiction.
+So $\Gamma$ covers $|u-u^*|\le\delta^*$, and $h$ is $C^1$ with $|h'|\le L$ by (2).
+\end{proof}
 
 \begin{table}[h]
 \centering\footnotesize\setlength\tabcolsep{4pt}
@@ -113,44 +148,106 @@ $h(u^*)=s^*$, where $\delta^*=(\delta-\rho')/(\kappa\max(1,L))$ and $\kappa=a_{\
  & (Theorem~\ref{thm:1}) & (control i) & (control iii)\\
 \midrule
 fixed point $Y$ & $1.55\cdot10^{-21}$ & $1.16\cdot10^{-21}$ & $1.56\cdot10^{-21}$\\
-fixed point $Z$ & $2.9\cdot10^{-8}$ & $1.1\cdot10^{-8}$ & $2.4\cdot10^{-8}$\\
-cone slope $L$ & $1.203\cdot10^{-2}$ & $1.036\cdot10^{-2}$ & $1.202\cdot10^{-2}$\\
-reach $\delta^*$ & $3.735\cdot10^{-11}$ & $3.721\cdot10^{-11}$ & $3.735\cdot10^{-11}$\\
-half BVP $Y$ & $7.8\cdot10^{-16}$ & $6.6\cdot10^{-16}$ & $7.8\cdot10^{-16}$\\
-half BVP $Z$ & $3.4\cdot10^{-4}$ & $3.0\cdot10^{-4}$ & $3.4\cdot10^{-4}$\\
-half BVP $r$ & $1.2\cdot10^{-14}$ & $1.0\cdot10^{-14}$ & $1.2\cdot10^{-14}$\\
-$v_x$ & $[1.1245,1.1300]\cdot10^{7}$ & $[-2.24,2.24]\cdot10^{4}$ & $[1.1243,1.1298]\cdot10^{7}$\\
+fixed point $Z$ & $2.9\cdot10^{-8}$ & $1.1\cdot10^{-8}$ & $2.5\cdot10^{-8}$\\
+cone slope $L$ & $1.203\cdot10^{-2}$ & $1.036\cdot10^{-2}$ & $1.203\cdot10^{-2}$\\
+reach $\delta^*$ & $3.735\cdot10^{-11}$ & $3.720\cdot10^{-11}$ & $3.735\cdot10^{-11}$\\
+half BVP $Y$ & $7.9\cdot10^{-16}$ & $6.7\cdot10^{-16}$ & $7.9\cdot10^{-16}$\\
+half BVP $Z$ & $3.5\cdot10^{-4}$ & $3.0\cdot10^{-4}$ & $3.5\cdot10^{-4}$\\
+half BVP $r$ & $1.2\cdot10^{-14}$ & $1.1\cdot10^{-14}$ & $1.2\cdot10^{-14}$\\
+$v_x$ & $[1.1244,1.1301]\cdot10^{7}$ & $[-2.244,2.244]\cdot10^{4}$ & $[1.1242,1.1298]\cdot10^{7}$\\
 $0\in v_x$? & no: transversal & yes, as required & no\\
 \bottomrule
 \end{tabular}
-\caption{The three certificates computed by the same code (printed values; full enclosures in the record).}
+\caption{The three certificates computed by the same code. Printed values are rounded in the safe direction (upper
+bounds up, the reach $\delta^*$ down, enclosures outward); full enclosures are in the record.}
 \label{tab:cert}
 \end{table}
 
 \emph{Symmetric half boundary-value problem.} We solve for $(u,z_1,\dots,z_8)\in\R^{17}$ such that the point of
 $W^u_{\rm loc}$ with unstable coordinate $u$ is mapped by $P$ through the nodes $z_1,\dots,z_8$ to a point on
 $\{p_x=0\}$ ($m=9$ maps; the last includes a long excursion to the outer turning point). A Newton--Krawczyk argument
-uniform over the manifold's enclosure gives $Y=7.84\cdot10^{-16}$, $Z=3.42\cdot10^{-4}$, radius $r=1.20\cdot10^{-14}$:
-a unique solution, hence the point $p$ of Theorem~\ref{thm:1}.
+uniform over the manifold's enclosure gives $Y=7.84\cdot10^{-16}$, $Z=3.43\cdot10^{-4}$, and the certified
+radius $r=1.197452\ldots\cdot10^{-14}$: a unique solution in that ball, hence the point $p$ of Theorem~\ref{thm:1}.
 
 \emph{Transversality.} Pushing the unstable tangent (with its cone uncertainty) through the certified derivatives of the
 nine maps gives
-\[ v_x\in[1.12449\cdot10^{7},\ 1.13004\cdot10^{7}],\qquad v_{p_x}\in[-3.58821\cdot10^{11},\ -3.58821\cdot10^{11}], \]
-both excluding $0$; Lemma~\ref{lem:A1} gives transversality. The ratio $v_x/|v|\approx3.13\cdot10^{-5}$ agrees with a
-floating-point prediction ($3.1258\cdot10^{-5}$). The Smale--Birkhoff homoclinic theorem~\cite{Smale} gives the
+\[ v_x\in[1.12448\cdot10^{7},\ 1.13004\cdot10^{7}],\qquad v_{p_x}\in[-3.58822\cdot10^{11},\ -3.58821\cdot10^{11}], \]
+both excluding $0$; Lemma~\ref{lem:A1} gives transversality. The slope $t=v_x/v_{p_x}\in[-3.1494,-3.1338]\cdot10^{-5}$ agrees to
+$0.5\%$ with a floating-point value ($-3.1258\cdot10^{-5}$); single float runs carry an absolute noise of about
+$4\cdot10^{-7}$ in $t$, measured by repeating them, which covers that offset. The Smale--Birkhoff homoclinic theorem~\cite{Smale} gives the
 horseshoe; positivity of the entropy passes to the flow because return times are bounded on the compact invariant set.
 
 \emph{Arithmetic.} All enclosures use CAPD~\cite{CAPD} with MPFR 128-bit intervals, Taylor order 20 and a
-Lohner-type set representation. A compile-time guard rejects any non-MPFR interval type; every enclosure that enters a
+Lohner-type set representation ($C^1$-Lohner~\cite{Zgl02}). A compile-time guard rejects any non-MPFR interval type; every enclosure that enters a
 decision is checked finite before use (interval multiplication can otherwise absorb a NaN---we found and fixed this
 during the work and repeated all runs, with identical results). Every integration step certifies that the orbit stays
 in the region where the metric is regular and Lorentzian ($x-1\ge0.05$, $\det g<0$, $g_{\phi\phi}>0$), and each return
 certifies the crossing direction and $H=-\tfrac12$.
 
+\section{Proof of Theorem~\ref{thm:3}}\label{sec:thm3}
+The verifying program, its integration and arithmetic settings, and Lemmas~\ref{lem:A1} and~\ref{lem:cone} are those of
+Section~\ref{sec:thm1}, unchanged. Two things differ from Theorem~\ref{thm:1}'s run: the number of maps is fixed at
+$m=9$ (it was chosen adaptively there, and was also $9$), and the floating-point starting data (approximate fixed
+point, frame and nodes) are recomputed at each $\beta$. The program was rebuilt from
+the same source and, before any new value was run, reproduced the dumped enclosures of Theorem~\ref{thm:1} bit for bit.
+At each $\beta\in B_8\setminus\{3/100\}$ the fixed point is certified with radius $1.000\ldots01\cdot10^{-19}$
+($Y\le1.3\cdot10^{-21}$, $Z\le1.8\cdot10^{-8}$), the cone lemma with $\mu\ge26.82$, $\nu\le0.83$,
+$L_c\in[1.03,1.11]\cdot10^{-2}$ and $\delta^*\in[3.70,3.73]\cdot10^{-11}$, and the symmetric half boundary-value
+problem with $Y\le7.1\cdot10^{-16}$, $Z\le3.2\cdot10^{-4}$ and $r\le1.1\cdot10^{-14}$ (per value in
+Table~\ref{tab:thm3a}). The domain, crossing and energy-shell checks of Section~\ref{sec:thm1} passed at every step.
+Both $v_x$ and $v_{p_x}$ exclude $0$ (Table~\ref{tab:thm3}); over the seven values
+$v_{p_x}\in[-3.846,-3.679]\cdot10^{11}$. The relative width of the slope
+$t=v_x/v_{p_x}$ was predicted before the computation from Theorem~\ref{thm:1}'s and control~(i)'s widths; all seven
+values fell inside or slightly below the predicted bands. The sign of $t$ is opposite to that of $\beta$, as
+Theorem~\ref{thm:2}'s $t'(0)<0$ predicts, and at $\beta=\pm1/1000$ the certified $t/\beta$ lies in
+$[-1.07,-0.94]\cdot10^{-3}$, consistent with $t'(0)\approx-1.003\cdot10^{-3}$.
+
+\begin{table}[h]
+\centering\scriptsize\setlength\tabcolsep{3pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\beta$ & $x_w$ & $L_c$ & $\delta^*$ & BVP $Y$ & BVP $Z$ & BVP $r$\\
+\midrule
+$-3/100$ & $2.71453841393356765803$ & $1.106\cdot10^{-2}$ & $3.707\cdot10^{-11}$ & $7.0\cdot10^{-16}$ & $3.2\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+$-1/100$ & $2.73833352086865730511$ & $1.063\cdot10^{-2}$ & $3.716\cdot10^{-11}$ & $6.8\cdot10^{-16}$ & $3.1\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+$-3/1000$ & $2.74651565617074463585$ & $1.044\cdot10^{-2}$ & $3.719\cdot10^{-11}$ & $6.7\cdot10^{-16}$ & $3.0\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+$-1/1000$ & $2.74884002032720826712$ & $1.039\cdot10^{-2}$ & $3.720\cdot10^{-11}$ & $6.7\cdot10^{-16}$ & $3.0\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+$1/1000$ & $2.75115851901949208725$ & $1.041\cdot10^{-2}$ & $3.721\cdot10^{-11}$ & $6.7\cdot10^{-16}$ & $3.0\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+$3/1000$ & $2.75347119773823100416$ & $1.052\cdot10^{-2}$ & $3.722\cdot10^{-11}$ & $6.8\cdot10^{-16}$ & $3.1\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+$1/100$ & $2.76152038473547621958$ & $1.090\cdot10^{-2}$ & $3.725\cdot10^{-11}$ & $7.1\cdot10^{-16}$ & $3.2\cdot10^{-4}$ & $1.1\cdot10^{-14}$\\
+\bottomrule
+\end{tabular}
+\caption{Theorem~\ref{thm:3}, the certificates: $|w_\beta-(x_w,0)|_\infty\le1.1\cdot10^{-19}$; constants rounded in the safe
+direction (upper bounds up, $\delta^*$ down; BVP $r$ is rounded up, so it bounds where the solution lies, while
+uniqueness is certified in the exact radius given in the record). $\beta=3/100$ is Table~\ref{tab:cert}.}
+\label{tab:thm3a}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize\setlength\tabcolsep{3pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\beta$ & $v_x$ & $v_{p_x}$ & $x_p$ & rel.\ width of $t$\\
+\midrule
+$-3/100$ & $[-1.0882,-1.0829]\cdot10^{7}$ & $[-3.84537,-3.84536]\cdot10^{11}$ & $[10.6731424742747,10.6731424742749]$ & $0.48\%$\\
+$-1/100$ & $[-3.7309,-3.6837]\cdot10^{6}$ & $[-3.76554,-3.76553]\cdot10^{11}$ & $[10.6422615884966,10.6422615884967]$ & $1.28\%$\\
+$-3/1000$ & $[-1.1411,-1.0954]\cdot10^{6}$ & $[-3.73603,-3.73602]\cdot10^{11}$ & $[10.6315943767513,10.6315943767514]$ & $4.09\%$\\
+$-1/1000$ & $[-3.9578,-3.5069]\cdot10^{5}$ & $[-3.72747,-3.72746]\cdot10^{11}$ & $[10.6285596016651,10.6285596016653]$ & $12.08\%$\\
+$1/1000$ & $[3.5107,3.9627]\cdot10^{5}$ & $[-3.71884,-3.71883]\cdot10^{11}$ & $[10.6255305334444,10.6255305334445]$ & $12.10\%$\\
+$3/1000$ & $[1.0993,1.1452]\cdot10^{6}$ & $[-3.71017,-3.71016]\cdot10^{11}$ & $[10.6225071341561,10.6225071341562]$ & $4.09\%$\\
+$1/100$ & $[3.7274,3.7757]\cdot10^{6}$ & $[-3.67938,-3.67937]\cdot10^{11}$ & $[10.6119693412598,10.6119693412599]$ & $1.29\%$\\
+$3/100$ & $[1.1244,1.1301]\cdot10^{7}$ & $[-3.58822,-3.58821]\cdot10^{11}$ & Theorem~\ref{thm:1} & $0.50\%$\\
+\bottomrule
+\end{tabular}
+\caption{Theorem~\ref{thm:3}, the transversality data: enclosures rounded outward; the relative width of $t$ rounded up.
+Full enclosures are in the record.}
+\label{tab:thm3}
+\end{table}
+
 \section{Proof of Theorem~\ref{thm:2}: the Melnikov route}
 At $\beta=0$ the separatrix $\Gamma_0=W^u=W^s$ lies in a level set of the radial Kerr integral
 $K_r=\tfrac12\big[\Delta p_r^2-\mathcal P(r)^2/\Delta+r^2\big]$, with $r=M+kx$, $p_r=p_x/k$, $\Delta=r^2-2Mr+a^2$ and
-$\mathcal P=E(r^2+a^2)-aL$; along geodesics in Mino time $\lambda$ ($d\tau=\Sigma\,d\lambda$) the polar motion has
+$\mathcal P=E(r^2+a^2)-aL$; along geodesics in Mino time $\lambda$~\cite{Mino} ($d\tau=\Sigma\,d\lambda$) the polar motion has
 frequency $\Upsilon_\theta$ and phase $\psi$. The first-order
 displacement of $W^u_\beta$ and $W^s_\beta$, measured by $K_r$ on a transversal at Mino $\theta$-phase $\psi_0$, is
 $\beta M(\psi_0)+O(\beta^2)$ with $M=\Upsilon_\theta L'$ (Robinson~\cite[Thm.~3.4, Rem.~3.10]{Robinson}; we checked its
@@ -166,8 +263,10 @@ with its $R$-image $W^s_\beta$ on $\Sigma$ gives the exact first-order relation
 \[ t'(0)=\frac{\Upsilon_\theta^{2}\,L''(\psi_*)}{2k^2F_t^2},\qquad F_t=\partial_r\!\left[\tfrac12\big(r^2-\mathcal P(r)^2/\Delta(r)\big)\right]_{r=r_t}, \]
 with $r_t$ the outer turning radius; numerically $t'(0)\approx-1.003\cdot10^{-3}$. Since $t(0)=0$ and $t'(0)\neq0$,
 $t(\beta)\neq0$ for small $\beta\neq0$, and Lemma~\ref{lem:A1} gives transversality. As checks: floating-point slopes
-$t/\beta=1.0119\cdot10^{-3}$ ($\beta=10^{-2}$) and $1.0419\cdot10^{-3}$ ($3\cdot10^{-2}$) extrapolate to within
-$0.6\%$ of $t'(0)$, the rigorous slope at $\beta=3/100$ from Theorem~\ref{thm:1} is $t\in[-3.1494,-3.1338]\cdot10^{-5}$,
+$t/\beta=-1.0119\cdot10^{-3}$ ($\beta=10^{-2}$) and $-1.0419\cdot10^{-3}$ ($3\cdot10^{-2}$) extrapolate to within
+$0.6\%$ of $t'(0)$ (single float runs, with an absolute noise of about $4\cdot10^{-7}$ in $t$, about $1\%$ of $|t|$ at
+$\beta=3\cdot10^{-2}$, which is why the second lies $0.26\%$ beyond the edge of the rigorous enclosure that follows,
+$0.5\%$ from its midpoint), the rigorous slope at $\beta=3/100$ from Theorem~\ref{thm:1} is $t\in[-3.1494,-3.1338]\cdot10^{-5}$,
 and a separate AI system derived the same constant independently from the discrete-map form of the Melnikov
 method~\cite{DRR}.
 
@@ -181,7 +280,7 @@ $4\Upsilon_\theta|L_2|\sin2\psi_0$ with the certified $L_2$. The zero used in bo
 
 \section{Verification}
 \begin{itemize}
-\item \textbf{Controls.} (i) Kerr ($\beta=0$), same code: $v_x\in[-2.24\cdot10^4,\,2.24\cdot10^4]$ contains $0$, as
+\item \textbf{Controls.} (i) Kerr ($\beta=0$), same code: $v_x\in[-2.244\cdot10^4,\,2.244\cdot10^4]$ contains $0$, as
 integrability requires; MN's $v_x$ lies $\sim500$ times outside Kerr's enclosure (relative to $|v|$). (ii) Kerr's
 homoclinic points are certified to form a continuous arc (a parametric Newton--Krawczyk argument plus the exact Carter
 bracket). (iii) A field with one $\beta^2$ term removed certifies a symmetric point disjoint from MN's by
@@ -189,21 +288,25 @@ $1.3\cdot10^{-6}$. (iv) The validator reproduces Capi\'nski--Kepley--Mireles Jam
 restricted three-body problem~\cite[Thm.~3]{CKMJ}.
 \item \textbf{Second arithmetic library.} Every inequality decided in Theorem~\ref{thm:1} and controls (i)--(iii) was
 re-evaluated from exact dumps of the enclosures in python-flint/Arb~\cite{Arb} (256-bit), with exact rational coverage
-checks. Deliberately corrupted inputs (NaN/$\infty$, a flipped sign, a perturbed point image, a shrunk box) were
+checks; the same checker re-evaluated every decision of Theorem~\ref{thm:3} and reached the same verdicts. The re-check covers every decision made after integration (the Krawczyk
+inequalities, the cone-lemma hypotheses, coverage and the sign tests) on CAPD's dumped enclosures; the integration
+itself rests on CAPD. Deliberately corrupted inputs (NaN/$\infty$, a flipped sign, a perturbed point image, a shrunk box) were
 rejected. The checker was written from the stated formulas by the same AI session that wrote the main code, and read
 by a separate AI session.
 \item \textbf{Independent field.} A separate AI agent, without access to our code, implemented the reduced Hamiltonian
-from~\cite{GLM} in mpmath. It agrees with the field used in both proofs to $4\cdot10^{-46}$ (relative to scale) at 97
-points along the orbit for $\beta\in\{0,\pm3/100\}$, and a field with the $\beta^2$ term removed was rejected. Both
-sides resolved a typesetting ambiguity in~\cite[eq.~(3h)]{GLM} the same way, consistent with the vacuum Einstein
-equations.
+from~\cite{GLM} in mpmath. It agrees with the field used in all three proofs to $6\cdot10^{-46}$ (relative to scale) at the same 97
+points along the reference orbit, for each $\beta\in\{0\}\cup B_8$, and a field with the $\beta^2$ term removed was rejected. Both
+sides resolved a typesetting ambiguity in~\cite[eq.~(3h)]{GLM} the same way: the constant $-2$ printed inside the
+$\ell$-sum is applied once, as $2\beta\cdot(-2)$, the only reading for which $\gamma'$ vanishes on the axis and at
+infinity; this is consistent with the vacuum Einstein equations.
 \item \textbf{Decision rules fixed before each computation.} The decision rules, controls and expected outcomes were
 written and committed before each run.
 \end{itemize}
 
 \section{Limits}
 No value or lower bound of the topological entropy is claimed; only one energy level, one spin and one orbit family
-are treated; $\beta_0$ in Theorem~\ref{thm:2} is not explicit. The flow and derivative enclosures rest on a single
+are treated; $\beta_0$ in Theorem~\ref{thm:2} is not explicit, and Theorem~\ref{thm:3} says nothing between or beyond its
+eight values, where only Theorem~\ref{thm:2} applies, on its non-explicit range. The flow and derivative enclosures rest on a single
 validated integrator (CAPD); a second integrator has not been run. The Melnikov coefficients rest on a single interval
 implementation (Arb). Lemma~3.8 of~\cite{Robinson}, which underlies the cited Theorem~3.4, is proved
 in~\cite{RobinsonETDS}, which we did not read. The cone lemmas and the theorem glue were checked by a separate AI
@@ -214,7 +317,7 @@ Code, specifications, outputs and checkers are in the software record~\cite{Soft
 \begin{center}\texttt{qsim/mn\_homoclinic\_spike/}\quad and\quad \texttt{qsim/mn\_melnikov/}.\end{center}
 Versions: CAPD~\cite{CAPD} (git 2f06098), MPFR~\cite{MPFR} 4.2.2,
 GMP 6.3.0, python-flint~\cite{pyflint} 0.9.0 with FLINT and Arb~\cite{FLINT,Arb}, mpmath~\cite{mpmath} 1.3.0, Python 3.13 on macOS (Apple silicon); the field code was generated with SymPy~\cite{SymPy}, and the float design of the starting data used NumPy~\cite{NumPy} and SciPy~\cite{SciPy}. Rerunning Theorem~\ref{thm:1} takes
-about 1.6 core-hours (controls about 4 more); the Arb re-evaluation and the field comparison take seconds; the Melnikov
+about 1.6 core-hours (controls about 4 more), and Theorem~\ref{thm:3} about 1.7--1.9 core-hours per new value; the Arb re-evaluation and the field comparison take seconds; the Melnikov
 certificates took about 2.5 and 24 hours. A referee guide in the record lists which file proves which statement.
 
 \section*{AI assistance}
@@ -229,14 +332,16 @@ systems; none is human peer review. No external expert has yet read the proofs.
 \bibitem{BC} L.~Bombelli, E.~Calzetta, Chaos around a black hole, Class.\ Quantum Grav.\ 9 (1992) 2573--2599, doi:10.1088/0264-9381/9/12/004.
 \bibitem{CAPD} T.~Kapela, M.~Mrozek, D.~Wilczak, P.~Zgliczy\'nski, CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 101 (2021) 105578, doi:10.1016/j.cnsns.2020.105578.
 \bibitem{Carter} B.~Carter, Global structure of the Kerr family of gravitational fields, Phys.\ Rev.\ 174 (1968) 1559--1571, doi:10.1103/PhysRev.174.1559.
-\bibitem{CKMJ} M.~J.~Capi\'nski, S.~Kepley, J.~D.~Mireles James, Computer assisted proofs for transverse collision and near collision orbits in the restricted three body problem, arXiv:2205.03922.
-\bibitem{CLA} G.~Contopoulos, G.~Lukes-Gerakopoulos, T.~A.~Apostolatos, Orbits in a non-Kerr dynamical system, Int.\ J.\ Bifurc.\ Chaos 21 (2011) 2261, arXiv:1108.5057.
+\bibitem{CKMJ} M.~J.~Capi\'nski, S.~Kepley, J.~D.~Mireles James, Computer assisted proofs for transverse collision and near collision orbits in the restricted three body problem, arXiv:2205.03922; published in J.\ Differential Equations 366 (2023) 132--191, doi:10.1016/j.jde.2023.03.053. Theorem numbers here refer to the arXiv version.
+\bibitem{CLA} G.~Contopoulos, G.~Lukes-Gerakopoulos, T.~A.~Apostolatos, Orbits in a non-Kerr dynamical system, Int.\ J.\ Bifurc.\ Chaos 21 (2011) 2261--2277, doi:10.1142/S0218127411029768, arXiv:1108.5057.
 \bibitem{DRR} A.~Delshams, R.~Ram\'irez-Ros, Poincar\'e--Melnikov--Arnold method for analytic planar maps, Nonlinearity 9 (1996) 1--26, doi:10.1088/0951-7715/9/1/001.
 \bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, \url{https://flintlib.org}.
 \bibitem{GLM} J.~R.~Gair, C.~Li, I.~Mandel, Observable properties of orbits in exact bumpy spacetimes, Phys.\ Rev.\ D 77 (2008) 024035, doi:10.1103/PhysRevD.77.024035, arXiv:0708.0628.
-\bibitem{LV} P.~S.~Letelier, W.~M.~Vieira, Chaos in black holes surrounded by gravitational waves, Class.\ Quantum Grav.\ 14 (1997), doi:10.1088/0264-9381/14/5/026.
+\bibitem{LGAC} G.~Lukes-Gerakopoulos, T.~A.~Apostolatos, G.~Contopoulos, Observable signature of a background deviating from the Kerr metric, Phys.\ Rev.\ D 81 (2010) 124005, doi:10.1103/PhysRevD.81.124005, arXiv:1003.3120.
+\bibitem{LV} P.~S.~Letelier, W.~M.~Vieira, Chaos in black holes surrounded by gravitational waves, Class.\ Quantum Grav.\ 14 (1997) 1249--1257, doi:10.1088/0264-9381/14/5/026.
 \bibitem{MN} V.~S.~Manko, I.~D.~Novikov, Generalizations of the Kerr and Kerr--Newman metrics possessing an arbitrary set of mass-multipole moments, Class.\ Quantum Grav.\ 9 (1992) 2477--2487, doi:10.1088/0264-9381/9/11/013.
 \bibitem{MelRes} S.~Pal (AI-assisted), certified Melnikov coefficients for the MN quadrupole, in~\cite{Software}, \texttt{qsim/mn\_melnikov/RESULT.md}.
+\bibitem{Mino} Y.~Mino, Perturbative approach to an orbital evolution around a supermassive black hole, Phys.\ Rev.\ D 67 (2003) 084027, doi:10.1103/PhysRevD.67.084027.
 \bibitem{Moeckel} R.~Moeckel, A nonintegrable model in general relativity, Commun.\ Math.\ Phys.\ 150 (1992) 415--430, doi:10.1007/BF02096667.
 \bibitem{MPFR} L.~Fousse, G.~Hanrot, V.~Lef\`evre, P.~P\'elissier, P.~Zimmermann, MPFR: a multiple-precision binary floating-point library with correct rounding, ACM Trans.\ Math.\ Softw.\ 33 (2007) 13, doi:10.1145/1236463.1236468.
 \bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023, \url{http://mpmath.org/}.
@@ -247,7 +352,8 @@ systems; none is human peer review. No external expert has yet read the proofs.
 \bibitem{RobinsonETDS} C.~Robinson, Horseshoes for autonomous Hamiltonian systems using the Melnikov integral, Ergodic Theory Dynam.\ Systems 8 (1988) 395--409, doi:10.1017/S0143385700009500.
 \bibitem{SciPy} P.~Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nat.\ Methods 17 (2020) 261--272, doi:10.1038/s41592-019-0686-2.
 \bibitem{Smale} S.~Smale, Diffeomorphisms with many periodic points, in: Differential and Combinatorial Topology, Princeton Univ.\ Press (1965) 63--80, doi:10.1515/9781400874842-006.
-\bibitem{Software} S.~Pal, vestigium v2026.11.28 (software, AI-assisted), Zenodo, doi:10.5281/zenodo.24602464.
+\bibitem{Software} S.~Pal, vestigium v2026.12.01 (software, AI-assisted), Zenodo, doi:10.5281/zenodo.24706058.
 \bibitem{SymPy} A.~Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput.\ Sci.\ 3 (2017) e103, doi:\mbox{10.7717/peerj-cs.103}.
+\bibitem{Zgl02} P.~Zgliczy\'nski, $C^1$ Lohner algorithm, Found.\ Comput.\ Math.\ 2 (2002) 429--465, doi:10.1007/s102080010025.
 \end{thebibliography}
 \end{document}

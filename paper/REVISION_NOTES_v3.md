@@ -114,14 +114,14 @@ Bridge. Both read MINOR FIXES.
   - **GMP 6.3.0:** gmplib.org was unreachable (HTTP 000) on 2026-12-01, as on 2026-11-29, so its citation request could
     not be checked. The version stays listed without a citation, as in v2.
 
-## Placeholders (state at the software release v2026.12.01)
-- **Merged to main and tagged v2026.12.01** (Sumit's go, 2026-12-01). A release cannot contain its own DOI, so inside
-  this folder the software DOI reads "[software DOI: filled in the paper record]" in these places:
-  - mn_chaos.tex (the Software bibitem);
-  - SUMMARY.tex, where it reads "(DOI in the paper record)" to keep the page count at one;
-  - record/README.md, record/ZENODO_DESCRIPTION.md and record/REFEREE_GUIDE.md.
-- **The paper record (preprint v3) carries the filled DOI.** Its version lines ("Version 3 (DRAFT)") and
-  SHA256SUMS.txt are finalised there too.
+## Placeholders: filled (2026-12-01)
+- **Software release:** vestigium v2026.12.01 (GitHub tag at d51c4f0; Zenodo doi:10.5281/zenodo.24706058; concept
+  10.5281/zenodo.24602463).
+- **Where its DOI is now filled:** the paper's Software bibitem, SUMMARY, record/README.md, record/REFEREE_GUIDE.md and
+  record/ZENODO_DESCRIPTION.md.
+- **Version lines:** "Version 3, 1 December 2026".
+- **Where v3 now lives:** in paper/ and paper/record/, replacing v2's files there. v2 stays in git history and on
+  Zenodo. record/SHA256SUMS.txt is recomputed. This file was paper/v3_draft/REVISION_NOTES.md.
 
 ## Packet status
 - **(b) REFEREE_GUIDE:** a §1b "Theorem 3" section, with the measured pass timings (fp 6.5–7.8 min, cone 4.7–5.8 min,

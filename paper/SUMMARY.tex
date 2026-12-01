@@ -1,6 +1,5 @@
-% Version 2 (2026-11-29), published on Zenodo; all versions: doi:10.5281/zenodo.24623275.
 \documentclass[11pt]{article}
-\usepackage[margin=1.1in]{geometry}
+\usepackage[margin=1.1in,top=0.85in,bottom=0.85in]{geometry}
 \usepackage{amsmath,graphicx,xcolor}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black}
@@ -8,7 +7,7 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries Chaos around a ``bumpy'' black hole: a plain summary}\\[0.4em]
-Sumit Pal (AI-assisted) \quad$\cdot$\quad Version 2, 29 November 2026 \quad$\cdot$\quad all versions: \href{https://doi.org/10.5281/zenodo.24623275}{doi:10.5281/zenodo.24623275}
+Sumit Pal (AI-assisted) \quad$\cdot$\quad Version 3, 1 December 2026 \quad$\cdot$\quad all versions: \href{https://doi.org/10.5281/zenodo.24623275}{doi:10.5281/zenodo.24623275}
 \end{center}
 
 \textbf{The question.} Einstein's theory predicts that a spinning black hole is described by one exact solution, the
@@ -22,12 +21,13 @@ that does exactly this: a number $\beta$ measures the bump, and $\beta=0$ is ord
 particular unstable orbit are \emph{chaotic} in the precise mathematical sense: there is a ``horseshoe''---a tangle
 in which orbits can follow any prescribed sequence of two kinds of loops---and the system has positive
 \emph{topological entropy}, a standard measure of how fast orbits become unpredictable. We prove this
-\begin{itemize}
-\item for a specific bump $\beta=3/100$, by a \textbf{computer-assisted proof}, and
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item for a specific bump $\beta=3/100$, by a \textbf{computer-assisted proof},
+\item by the same method at eight bumps, $\beta=\pm1/1000,\pm3/1000,\pm1/100,\pm3/100$ (those values only), and
 \item for \emph{every} sufficiently small bump of either sign, by a pencil-and-paper argument (the Melnikov method)
 whose one key number was computed rigorously.
 \end{itemize}
-The same computer code, run on the ordinary Kerr black hole, correctly finds \emph{no} chaos there.
+The same computer code, run on the ordinary Kerr black hole, correctly finds \emph{no} certified transversality there.
 
 \textbf{What ``computer-assisted proof'' means here.} The computer never trusts a rounded number. Every quantity is
 carried as an interval guaranteed to contain the true value (``interval arithmetic''), so the final inequalities are
@@ -43,12 +43,12 @@ orderly motion, which matters for gravitational-wave tests of black holes; we pr
 
 \textbf{What we do \emph{not} claim.} We give no number for how chaotic the motion is (no entropy value). We treat one
 black hole (mass 5, spin 3 in our units), one family of orbits and one energy. For the ``every small bump'' result we
-do not know how small ``small'' is. The orbit calculations rely on one validated-integration library (CAPD); a second
+do not know how small ``small'' is; the eight-value result covers only those values. The orbit calculations rely on one validated-integration library (CAPD); a second
 one has not been run.
 
 \textbf{How this was done.} The work was carried out with substantial help from AI systems (Claude by Anthropic and
 Gemini by Google), under the author's direction. All the ``independent'' checks above were done by separate AI sessions
 or systems, \emph{not} by human experts; no external expert has yet read the proofs. The full paper, the code, and a
-guide for checking every claim are in the record; the software is archived at
-\href{https://doi.org/10.5281/zenodo.24602464}{doi:10.5281/zenodo.24602464}.
+guide for checking every claim are in the record; the software is archived as
+vestigium v2026.12.01, \href{https://doi.org/10.5281/zenodo.24706058}{doi:10.5281/zenodo.24706058}.
 \end{document}

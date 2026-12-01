@@ -6,11 +6,14 @@ version: "v2026.12.01"
 date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/sumit7194/vestigium"
-doi: "10.5281/zenodo.24602463"
+doi: "10.5281/zenodo.24706058"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24706058"
+    description: "Zenodo DOI of this version (v2026.12.01)"
+  - type: doi
     value: "10.5281/zenodo.24602464"
-    description: "Zenodo DOI of the previous version (v2026.11.28); this version's DOI is on its Zenodo record"
+    description: "Zenodo DOI of the previous version (v2026.11.28)"
   - type: doi
     value: "10.5281/zenodo.24602463"
     description: "Zenodo concept DOI (all versions)"
