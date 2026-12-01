@@ -267,3 +267,57 @@ On the Bridge's rulings of 2026-12-01; this file's text above is unchanged.
   Then pause-and-ask: no fix is coded and no Stage A run starts without the Bridge's word.
 - **What does NOT change:** every measured quantity, gate, control expectation, reading, Stage B branch, the 12 core-h
   pause-and-ask and the stop date (2026-12-12, pause-only). The diag pass's core-hours count toward D0's spend.
+
+## Amendment A2a (2026-12-01, the Bridge's ruling, ≈ 21:00 IST): the K7 compare fault, corrected K7p plants, a compare self-test
+Committed BEFORE any of the runs below. Append-only; A2's other text, every gate and every expectation stand.
+- **What happened (controls v3, outputs at 3ccd4ee).** Everything behaved as registered except K7 and K7p, both through
+  the harness written for A2, not through d0_main:
+  - the compare kept the harness's own timestamped header line ("== K7a <time>"), so K7 could never pass and K7p could
+    never fail. K7 printed FAIL; K7p printed PASS on the header alone;
+  - K7p's plant (the first "C 1 0 1" line) sat on the x-direction of jet row 1, a column with zero weight in K1's
+    reading (Kepler's lift has no x-deviation: ca's and cb's order ≥ 1 coefficients are 0). After the strip below,
+    d0_k7b.out and d0_k7p.out are identical: the plant changed nothing.
+  - Not caught before the run because the compare was never run on a known pair.
+- **Dump format (dumpJet in d0_main.cpp).** "JET dim 5 degree n", then one line per coefficient,
+  `C k idx row lo hi`: k = the order; idx = the derivative's directions, one digit per direction in the jet's
+  variables (u-coordinates; 2 = β, so "2" = ∂/∂β, "22" = ∂²/∂β²; order 0 has "-"); row = the output component, 0–4;
+  lo, hi = the exact MPFR bounds in %Ra hex. For Kepler, K1's rows 0 and 1 are jet rows 1 and 3 (pb.rows = {1, 3}).
+- **Why C 1 2 3 is K1's row-1 order-1 β coefficient (from the d0v3 dump).** k7a_thin3.jet line 20:
+  `C 1 2 3 -0xd.55555558d79051ddda1f27508910d97p-4 -0xd.55555551d31dabb69d620ad3acab28fp-4`, midpoint −0.8333333.
+  K1's Taylor reading is T(β) = Σ c_α y^α over u-directions; only y₂ = h·s (h = w/2 = 5e−3) is nonzero for Kepler. So
+  T₁ = c₍₂₎·h = −4.1666667e−3, which is d0_k7a.out's `TCOEF q 1 row 1 k 1 -4.16666666666666851179e-03`.
+- **Why C 2 22 3 is a set-pass coefficient K1's reading uses.** k7a_set2.jet line 80:
+  `C 2 22 3 -0xa.402d762cd0e831eb3060e3a52c6c452p-4 0xa.6d2a45f2fd495692a1ae9f684fc2643p-4`, mag 0.65165.
+  The q = 1 remainder is part2 = Σ mag(JS(α)) Π ymax; only α = (2, 2) has nonzero weight, so R = 0.65165·h² =
+  1.6291e−5 (rounded up), which is d0_k7a.out's `REM q 1 row 1 R 1.6292e-05`.
+- **The harness, d0_controls_v3a.sh (committed with this amendment).**
+  1. **Compare self-test, run first, every time (the mechanism).** On known pairs: d0_k7b.out against itself must be
+     IDENTICAL; against a copy with ONE d0_main line altered by one character (the first K1COEF line, "meets" →
+     "meetS") it must DIFFER. The reading-line check is self-tested the same way. Any wrong answer stops the harness
+     before any compare or run (exit 9). Every future compare in this line copies these functions and runs the
+     self-test first.
+  2. **The strip.** It removes the harness's own lines ("== <name> <time>", "rc <n>", written by its run() wrapper)
+     and A2's registered d0_main progress lines (RUN, PASS, LOADED, DUMPED). It is mechanical: d0_main prints no line
+     starting with "== " or "rc " (checked in d0_main.cpp), so no d0_main line is removed beyond A2's list.
+  3. **K7, re-read.** The stripped compare of the existing d0v3 d0_k7a.out and d0_k7b.out, plus 4 LOADED lines in
+     K7b. **This is a reading made AFTER the outputs were seen** (the Bridge and I had both diffed them). It reruns
+     nothing; must be IDENTICAL.
+  4. **K7p-thin (must change the reading).** The thin dump with C 1 2 3 set to [1, 1] (one line changed, checked),
+     loaded with K7a's set dumps. Against K7b (same load path, unplanted): the stripped outputs must differ AND these
+     reading lines must differ: `TCOEF q 1 row 1 k 1` and `K1COEF q 1 row 1 k 1`.
+  5. **K7p-set (must change the reading).** K7a's thin dump with the set order-2 dump's C 2 22 3 set to [1024, 1024]
+     (one line changed, checked), set3 and set4 unplanted. Against K7b: the stripped outputs must differ AND these
+     lines must differ: `REM q 1 row 1` and `K1 q 1 row 1`.
+  - Outputs: capd/dev_out/d0v3a/. Seconds of compute, 1 core, through tools/guarded_launch.sh.
+- **Then.** If K7 (stripped), K7p-thin and K7p-set all behave, the diag pass launches as A2 registered (node 8,
+  w = 1e−2, order 2), within Sumit's B′ go, with the Bridge told at launch. The office rule at launch is summed niced
+  fleet CPU plus the new job's 1 core ≤ 8 (not the load average), computed and logged. If it does not fit, the pass is
+  held and the Bridge told. If any of the three misbehaves: stop and report.
+- **The hand commit 3ccd4ee (controls v3 outputs), checked after the fact for what tools/commit_report.sh checks.**
+  - only the intended paths: `git show --stat 3ccd4ee` lists 23 files, all under capd/dev_out/d0v3/ plus
+    d0_controls_v3.log;
+  - the commit gate ran: "gate green (75 assertions)";
+  - pushed, and HEAD = origin/main after a fetch: both 3ccd4ee (read from git);
+  - 3ccd4ee is an ancestor of origin/main (git merge-base --is-ancestor, re-checked at this amendment);
+  - the Co-Authored-By trailer is present.
+  - The slip itself: the report line was not produced by the tool. From here on, every commit goes through it.
