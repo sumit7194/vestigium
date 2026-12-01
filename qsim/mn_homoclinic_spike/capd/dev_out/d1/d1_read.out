@@ -1,0 +1,30 @@
+K-det: replay lines compared 12 (+ start), reached diagT True: PASS
+K-start C0: PASS (C0/N1: start hull, aff, exc equal BASE's to every printed digit; ZS: aff equal)
+K-start N1: PASS (C0/N1: start hull, aff, exc equal BASE's to every printed digit; ZS: aff equal)
+K-start W3: PASS (C0/N1: start hull, aff, exc equal BASE's to every printed digit; ZS: aff equal)
+K-start W4: PASS (C0/N1: start hull, aff, exc equal BASE's to every printed digit; ZS: aff equal)
+K-start ZS: PASS (C0/N1: start hull, aff, exc equal BASE's to every printed digit; ZS: aff equal)
+K-float: sigma0 1.000000000000000 (True), symplectic 2.00e-13 (True), aff at t_ref dev ['2.500e-06', '3.401e-07', '1.033e-06', '5.785e-08'] tol ['1.491e-02', '1.490e-02', '1.490e-02', '1.492e-02'] (True): PASS
+reached t >= 30 and diagT: C0 True, N1 True, W3 True, W4 True, ZS True
+A: t_ref 5.0625; excess rate (slope of ln E) W 0.1551 (n 34), W1 0.2208 (n 13), W2 0.1308 (n 21)
+A: float ln sigma_max(Phi_t Phi_tref^-1) rate W 0.1145, W1 0.1780, W2 0.0784; band [0.0784, 0.1780]
+A READING: TRACKS
+D: p(component 0, t 5) = 2.010; pairwise ['2.017', '2.003']
+D: p(component 0, t 30) = 1.995; pairwise ['1.960', '2.031']
+D: p(component 1, t 5) = 2.040; pairwise ['2.073', '2.007']
+D: p(component 1, t 30) = 1.717; pairwise ['1.669', '1.765']
+D: p(component 2, t 5) = 2.022; pairwise ['2.040', '2.003']
+D: p(component 2, t 30) = 2.093; pairwise ['2.374', '1.811']
+D: p(component 3, t 5) = 2.044; pairwise ['2.080', '2.008']
+D: p(component 3, t 30) = 2.204; pairwise ['2.256', '2.153']
+D: p of the start excess in p_y (the lift seed, t = 0) = 2.045 (registered prediction: 2)
+D: p_hat (median) 2.031; delta_p (largest deviation of any component/time/pairwise estimate) 0.362
+D READING: p ~ 2
+B: Lambda_full 2.7529; exc_x(t_ref) 9.240e-04; genuine x-width at T_stop (float aff_f) 1.512e-02; ln S = -0.0425 (S = predicted x-excess at T_stop / genuine width)
+B READING: REACHABLE at w = 1e-2 (S <= 1)
+C: C0 excess rate W 0.1730, sub-windows [0.1369, 0.1978]; BASE W 0.1551 [0.1308, 0.2208]
+C: N1 excess rate W 0.1551, sub-windows [0.1308, 0.2208]; BASE W 0.1551 [0.1308, 0.2208]
+C READING: NOT READ (A is not EXCEEDS); descriptive: NOT THE JETS: the sub-window ranges overlap
+E: rho = max_i exc_i(zero seed, t 30) / exc_i(BASE, t 30) = 0.8175; seed share at t 30 = 1 - rho = 0.1825
+E READING: PER-STEP INJECTION DOMINATES: rho >= 0.5
+D1 READINGS {"A": "TRACKS", "D": "p ~ 2", "B": "REACHABLE at w = 1e-2 (S <= 1)", "C": "NOT READ (A is not EXCEEDS); descriptive: NOT THE JETS: the sub-window ranges overlap", "E": "PER-STEP INJECTION DOMINATES: rho >= 0.5"}

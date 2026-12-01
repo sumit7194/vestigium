@@ -132,3 +132,51 @@ Output: capd/dev_out/d0_probe.json and d0_probe.log. Float, diagnostic only.
     to fare differently from node 8 at this w.
   - Node 1's τ-sum (3.6e8) is large where the configuration velocity nearly vanishes. A = τ·f stays bounded there
     (it is the projection onto the velocity), so the reading is unaffected.
+
+## D1 result (run 2026-12-02 00:12:56–00:31:30 IST at 604f12f, harness PID 32644, 0.31 core-h; D0 + D1 ≈ 13.1 core-h)
+Outputs: capd/dev_out/d1/. The readings, verbatim from d1_read.out:
+- **Controls: all PASS.**
+  - K-det: 12 lines + start identical to ffcfaff, and the replay reached diagT.
+  - K-start: C0, N1, W3, W4 and ZS all PASS.
+  - K-float: σ₀ = 1, symplectic 2.0e−13, C-aff PASS.
+  - C-aff passes on U, not on the stated slack. |aff_f − aff| = (2.5e−6, 3.4e−7, 1.0e−6, 5.8e−8) against
+    U = 1.49e−2 in every component. U is loose (≈ 1.25× aff_x, from J1's width 0.69 at t_ref). The float and CAPD aff
+    actually agree to 2e−4 relative in x.
+- **A: TRACKS.**
+  - Excess rate: W 0.1551, W1 0.2208, W2 0.1308.
+  - Float σ_max rate: W 0.1145, W1 0.1780, W2 0.0784. Band [0.0784, 0.1780].
+- **D: p ≈ 2.** p̂ 2.031, δp 0.362. The seed's p (p_y at t = 0) is 2.045, against the registered prediction of 2.
+- **B: REACHABLE at w = 1e−2 (S ≤ 1).** Λ_full 2.7529, exc_x(t_ref) 9.24e−4, genuine x-width at T_stop 1.512e−2,
+  ln S = −0.0425.
+- **C: NOT READ (A is not EXCEEDS).** Descriptive: NOT THE JETS (the ranges overlap). C0 W 0.1730 [0.1369, 0.1978]
+  against the base's W 0.1551 [0.1308, 0.2208].
+- **E: PER-STEP INJECTION DOMINATES.** ρ = 0.8175, so the seed share at t 30 is 0.18.
+
+**Post-hoc remarks (descriptive; NOT regrades — every reading above stands as registered):**
+1. **B's premise fails past the window.** B extrapolates TRACKS from t 5–30 to the whole return. The base's own data
+   (ffcfaff) contradicts that past t ≈ 30:
+   - From t 30.3 to 41.08 (step 69, hull_x = 1), ln E_x rises 4.28 → 6.98 (+2.70). Over the same span the float's
+     ln σ_max(Φ_t Φ_tref⁻¹) rises 2.93 → 3.05 (+0.12).
+   - Over the whole return Λ never exceeds ≈ 3.7. The genuine stretch is mild (O(e³)), and the excess decouples from
+     it once the set is O(0.1).
+   - So "REACHABLE at w = 1e−2" is what the rule gives, and the base's failure at t 41 shows it does not hold at
+     w = 1e−2.
+2. **A by window pairs.** The excess rate exceeds the float's in every window: W1 +0.043, W2 +0.052, W +0.041. A read
+   TRACKS because the band (σ's spread across windows, 0.08–0.18) is wider than that gap.
+3. **Not the jets.**
+   - N1 (set order 1): all 47 WID lines before its diagT landing are identical to the base's (order 2) in every printed
+     field: hull, aff and exc. CAPD's C⁰ part does not depend on the order-2 jets here.
+   - C0 (C⁰-only Lohner): hull_x 0.169 at t 35, against the base's 0.152 at t 35.06, i.e. 11% wider. The same growth
+     without any jets.
+4. **C0's aff measure breaks at t ≈ 20.**
+   - CAPD's C0Rect2Set reorganises (aff_x jumps 1.08e−2 → 1.47e−1 at step 19, t 20.44, while the hull is continuous;
+     Cw = 0 throughout: C is kept as a point matrix).
+   - So mid(C) is no longer the genuine affine part, and exc goes negative.
+   - C0's W2 rate therefore uses only the 5 lines before t 20.44. Reading C's numbers for C0 are early-window only.
+     The reader enforces 4 lines in A's windows but not in C's.
+5. **The w scan at t 35.**
+   - W3 (1e−3): hull_x 1.98e−3, exc_x 1.05e−3.
+   - W4 (1e−4): hull_x 1.06e−4, exc_x 1.36e−5. The set is mostly affine at t 35.
+   - Consistent with p ≈ 2: the excess/genuine ratio falls ×10 per decade of w.
+6. **Cost** came in far under the estimate (≈ 6 s/step, not 31). A-1's 3.24 h was dominated by the ≈ 300 steps of the
+   blow-up tail.

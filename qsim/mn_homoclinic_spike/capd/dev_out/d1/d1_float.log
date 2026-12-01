@@ -1,0 +1,3 @@
+FLOAT controls: sigma0 1.000000000000000 (True) symp 2.00e-13 (True) aff dev ['2.500e-06', '3.401e-07', '1.033e-06', '5.785e-08'] tol ['1.491e-02', '1.490e-02', '1.490e-02', '1.492e-02'] (True) -> PASS
+FLOAT full return: Lambda_full (ln sigma_max from t_ref 5.0625 to T_stop 375.6345) = 2.7529; ln sigma_max(Phi_T) = 2.1346; max_t ln sigma_max(Phi_t) = 3.6777; aff_f(T_stop) ['1.512e-02', '3.221e-04', '1.704e-04', '1.451e-02']
+FLOAT secs 29.5
