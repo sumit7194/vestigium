@@ -23,7 +23,8 @@ That record supplements this one.
   coefficient.
 - By the same computer-assisted proof, the same holds at each of the eight values β = ±1/1000, ±3/1000, ±1/100 and
   ±3/100. This is a statement at these eight values only. It does not imply anything for other β, or for an interval.
-- No entropy value is claimed, and nothing is claimed between the eight values. The flow enclosures rest on one
+- No entropy value is claimed, and nothing is claimed between or beyond the eight values: away from them only the
+  small-β theorem applies, on its non-explicit range 0 < |β| < β₀. The flow enclosures rest on one
   validated integrator (CAPD).
 
 ## AI assistance

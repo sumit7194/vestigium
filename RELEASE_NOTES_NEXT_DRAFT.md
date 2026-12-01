@@ -9,7 +9,7 @@ v2026.11.28, doi:10.5281/zenodo.24602464; its notes are in RELEASE_NOTES_v2026.1
   orbit to the r ≈ 16 periodic orbit is transversal at each of β = ±1/1000, ±3/1000, ±1/100 and ±3/100. Hence there
   is a horseshoe and positive topological entropy at each of these β.
   - **This is a statement at these eight values only.** It does not imply chaos for other β, or for every β in an
-    interval. Between the values, only the small-β theorem (ii), with its non-explicit β₀, applies.
+    interval. Away from the values only the small-β theorem (ii) applies, on its non-explicit range 0 < |β| < β₀.
 - **The program is the β = 3/100 proof's**, from the identical source, rebuilt. Before any new value was run, it
   reproduced the β = 3/100 enclosures byte for byte.
 - **The transversality signal**, relative width of the slope t = v_x/v_px:
@@ -17,10 +17,11 @@ v2026.11.28, doi:10.5281/zenodo.24602464; its notes are in RELEASE_NOTES_v2026.1
   - 4.1% at ±3/1000;
   - 1.3% at ±1/100;
   - 0.48% at −3/100.
-  - The widths were predicted before the runs. Three of seven landed inside their predicted bands and four slightly
-    below them; none was wider.
+  - The widths were predicted before the runs. Two of seven landed inside their predicted bands and five slightly
+    below them (narrower); none was wider.
 - **Checks:**
-  - every decision was re-evaluated in Arb from exact dumps, with the same verdicts;
+  - every decision made after integration was re-evaluated in Arb from exact dumps, with the same verdicts (the
+    integration itself rests on CAPD);
   - four planted errors were rejected;
   - Kerr, run through the new checker, is not certified;
   - the independent field agrees at all eight values (worst 5.4e−46 relative).

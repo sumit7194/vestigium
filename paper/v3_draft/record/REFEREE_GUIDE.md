@@ -46,7 +46,8 @@ review.
   - Expected: `RESULT fp CERTIFIED`, then `RESULT cone CERTIFIED L … deltastar …`, then
     `RESULT bvp krawczyk CERTIFIED v_x excludes0 v_px excludes0`.
   - The `v[0]` lines (v_x) are given below. The full outputs are in `S/o0/ℓ/*.out`.
-  - Time: ≈ 1.5 h per value on one core for the three certifying passes (fp ~8 min, cone ~5–6 min, bvp ~75–80 min).
+  - Time: 1.34–1.52 h per value on one core for the three certifying passes (fp 6.5–7.8 min, cone 4.7–5.8 min, bvp
+    68.7–80.1 min).
     The original runs took 1.7–1.9 h, including the float set-up and the point passes.
 
 | ℓ | β | cone L | v_x (`v[0]` line, leading digits) |

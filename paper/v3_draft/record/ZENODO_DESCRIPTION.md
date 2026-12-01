@@ -34,7 +34,8 @@
 - The same code applied to Kerr (β = 0) correctly finds no transversality.
 - A field with one β² term removed gives a different certificate.
 - The validator reproduces a published computer-assisted homoclinic proof in the restricted three-body problem.
-- Every decision, including Theorem 3's, was re-evaluated from exact dumps in a second arithmetic library (Arb).
+- Every decision of Theorems 1 and 3 and of controls (i)–(iii) was re-evaluated from exact dumps in a second arithmetic
+  library (Arb). This covers the decisions made after integration; the integration itself rests on CAPD.
   Planted errors were rejected.
 - The field was re-derived from the published metric by a separate implementation, and agrees to about 6×10⁻⁴⁶
   relative (at the 160-bit working precision) at β = 0 and at all eight values of Theorem 3.
@@ -42,7 +43,8 @@
 
 **Limits.**
 - No entropy value is claimed. One level, one spin and one orbit family are treated, and β₀ is not explicit.
-  Theorem 3 says nothing between its eight values.
+  Theorem 3 says nothing between or beyond its eight values, where only the small-β theorem applies, on its
+  non-explicit range.
 - The flow enclosures rest on one validated integrator.
 
 **AI assistance.**
