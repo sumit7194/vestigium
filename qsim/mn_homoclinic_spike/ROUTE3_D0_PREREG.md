@@ -477,3 +477,34 @@ Committed BEFORE any of the runs below. Append-only; A2's other text, every gate
   the K-float gates run once.
 - **After D1:** the readings and the per-run series go to the Bridge, then to Neon for the fix choice (a design fork).
   Pause: no fix is coded and no Stage A run starts without the Bridge's word.
+
+## Amendment D2 (2026-12-02, ≈ 00:50 IST, the Bridge's ruling on D1): the w = 1e−3 pass to the full T_stop. Registered before any D2 run
+- **Why.** D1 found the excess to be a set-size-squared per-step injection (p = 2.03, 82% injection) in CAPD's C⁰
+  Lohner part, with orders 0/1/2 alike. It self-feeds once the carried set is O(0.1). The Bridge retired D1's reading B:
+  the base's own data past t ≈ 30 refute its TRACKS extrapolation. D2 decides between β-subdivision (Neon's fix 1, at a
+  cost of about the number of pieces) and segmenting (fix 3). A full return at 1e−3 means 10 pieces per current
+  interval would work.
+- **Passes.** Harness d2_run.sh, 1 core, nice 10, launched through tools/guarded_launch.sh with the same binary as D1
+  (d0_main, stamped at 604f12f; the code is unchanged).
+  - **W3:** capd/d0_specs/d2_w1e-3.spec. It is D1's W3 spec without diagT: w = 1/1000 about the same β̄ = 1/200 and
+    centre polynomial, diag mode, set order 2, run to the spec's T_stop 375.6345…
+  - **W4:** d2_w1e-4.spec, the same with w = 1/10000. It runs next, automatically, ONLY if W3 reads FAILS. It does not
+    start if the running tally is ≥ 16.0 core-h; then it waits for the Bridge's word.
+  - Before each pass the load gate WAITS (summed niced + 100 ≤ 900%) and never kills. No watchdog, no caps: a pass ends
+    only at T_stop or by its own error.
+- **Readings (code d2_read.py, fixed now; self-test d2_read_test.py, "D2 READER SELFTEST PASS").**
+  - **COMPLETES:** a WID step line at T_stop (|t − T_stop| < 1e−5) and a WIDEND line. Reported: max over t of
+    exc_x/hull_x (with its t), and exc_x/hull_x at T_stop.
+  - **FAILS at t_f:** no T_stop line, and a RESULT … REFUSED_OR_ERROR line. Reported: t_f = the last WID step t, and the
+    error text.
+  - **UNREADABLE:** anything else.
+  - Diag mode's Poincaré step after T_stop, and its RESULT line, are reported descriptively. A failed section check after
+    T_stop does not change COMPLETES.
+- **Spend.** D0 + D1 = 13.11 core-h before D2. The harness prints a running tally at each pass end, from the pass's own
+  timestamps (the Bridge's mechanism).
+  - Estimates (not limits): W3 to T_stop ≈ 0.6–1.2 h if the set stays small. D1's W3 took ≈ 6.7 s per step, and a
+    full return is ≈ 500 steps. If it fails with a blow-up tail like the base's, up to ≈ 3 h.
+  - W4: the same.
+  - The Bridge's spend line is "about 16 core-h total".
+- **After D2:** the reading(s) go to the Bridge, which takes D1 + D2 to Neon as one consult on the fix. No fix is coded
+  and no Stage A run starts until the Neon consult and the Bridge's word.
