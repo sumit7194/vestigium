@@ -1,0 +1,17 @@
+# control K6 (ROUTE3_D0_PREREG, coverage fix 2026-12-01): the same set with a PLANTED quadratic centre term 1e8 delta^2 (2.5e-9 at
+# |delta| = w/2, about 13 x the x-ball 1.93e-10) must still be REFUSED by coverage (d0_main covercheck)
+field mn
+Tstop 105.61627228580812
+torder 15
+tol 1e-14
+w 1/100000000
+bbar 1/200000000
+rball 1/1000000000000000
+qcentre 2
+ca 2.750000005834765003009371196627251771942 1.1592483987410418 100000000
+cb 0.00000000004615730865521480790741555172093987166959 0.0000000008978164796398356 0
+r3override 1.934320138943347676e-10 2.317652730055544601903e-10 5.0000001e-9
+nsub 4
+qthin 2
+nset 3
+printjet 1

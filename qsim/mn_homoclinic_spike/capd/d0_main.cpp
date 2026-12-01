@@ -17,6 +17,7 @@
 //   Coverage (gate): S = um + C3 [-r3, r3] must contain u0 + y(s) +- ball for all s (checked with s subdivided, outward).
 // Modes: d0_main {mn|kepler} SPEC   (kepler = control K1, closed-form beta-dependence; the same code path)
 //        d0_main coverplant SPEC   (control K2: the set's beta radius shrunk to 1/8 must be REFUSED by coverage)
+//        d0_main covercheck SPEC   (the coverage gate alone: K5 a linear centre must be ACCEPTED; K6 a planted nonlinear term must be REFUSED)
 //        d0_main nanplant SPEC     (control K3p: a NaN planted in the Poincare jet must be REFUSED by the finiteness rule)
 //        d0_main k4 SPEC           (control K4: the order-2/3 thin and set derivatives of Phi, printed for comparison with r1_dev)
 // No watchdog, no caps (no-hard-caps rule).
@@ -134,7 +135,7 @@ static MpInterval peval(const Poly& p, const MpInterval& s) { MpInterval r(0); f
 
 int main(int argc, char** argv) {
   capd::multiPrec::MpReal::setDefaultPrecision(128);
-  if (argc < 3) { std::cerr << "usage: d0_main {mn|kepler|coverplant|nanplant|k4} SPEC\n"; return 2; }
+  if (argc < 3) { std::cerr << "usage: d0_main {mn|kepler|coverplant|covercheck|nanplant|k4} SPEC\n"; return 2; }
   std::string mode = argv[1]; Spec S(argv[2]);
   try {
     bool kep = S.v("field")[0] == "kepler";
@@ -150,11 +151,16 @@ int main(int argc, char** argv) {
     IV u0(3); u0[0] = S.q("ca", 0); u0[1] = S.q("cb", 0); u0[2] = bbar;
     // the set S: um = u0, C3 = [[1,0,sa],[0,1,sb],[0,0,1]] with sa, sb the centre's beta-slopes, r3 from the coverage bound
     IM C3(3, 3); C3[0][0] = C3[1][1] = C3[2][2] = MpInterval(1); C3[0][2] = S.q("ca", 1); C3[1][2] = S.q("cb", 1);
+    // t_j(s) = y_j(s) - slope_j (w/2) s, built COEFFICIENTWISE (2026-12-01 fix after K4): the slope term is subtracted from
+    // the linear coefficient in interval arithmetic BEFORE any evaluation over s, so there is no dependency wrapping (the
+    // earlier form evaluated y_j(sk) and slope_j (w/2) sk separately over each subinterval and subtracted them). The slope
+    // C3[j][2] is the outward-rounded MPFR enclosure of the spec's exact decimal (Q), the same enclosure that defines the set.
+    Poly tp[2]; for (int j = 0; j < 2; ++j) { tp[j] = yv[j]; if (tp[j].size() < 2) tp[j].resize(2, MpInterval(0)); tp[j][1] = tp[j][1] - C3[j][2] * h; }
     int nsub = S.i("nsub"); MpInterval tb[2] = {MpInterval(0), MpInterval(0)};
-    for (int k = 0; k < nsub; ++k) {                                         // sup |t_j(s)|, t_j = y_j(s) - slope_j (w/2) s
+    for (int k = 0; k < nsub; ++k) {                                         // sup |t_j(s)| over [-1, 1]: interval Horner on each subinterval
       MpInterval lo = MpInterval(-1) + MpInterval(2 * k) / MpInterval(nsub), hi = MpInterval(-1) + MpInterval(2 * (k + 1)) / MpInterval(nsub);
       MpInterval sk(lo.leftBound(), hi.rightBound());
-      for (int j = 0; j < 2; ++j) { MpInterval t = peval(yv[j], sk) - C3[j][2] * h * sk; t = mag(t); if (t.rightBound() > tb[j].rightBound()) tb[j] = t; }
+      for (int j = 0; j < 2; ++j) { MpInterval t = peval(tp[j], sk); t = mag(t); if (t.rightBound() > tb[j].rightBound()) tb[j] = t; }
     }
     IV r3(3); MpInterval marg = Q("1.000001");
     r3[0] = (tb[0] + rball) * marg; r3[1] = (tb[1] + rball) * marg; r3[2] = h * marg;
@@ -164,6 +170,7 @@ int main(int argc, char** argv) {
     bool cover = (tb[0] + rball).rightBound() <= r3[0].leftBound() && (tb[1] + rball).rightBound() <= r3[1].leftBound() && h.rightBound() <= r3[2].leftBound();
     std::printf("COVERAGE %s ; sup|t_a| %s sup|t_b| %s ball %s ; r3 %s %s %s\n", cover ? "OK" : "REFUSED", up(tb[0]).c_str(), up(tb[1]).c_str(), up(rball).c_str(), up(r3[0]).c_str(), up(r3[1]).c_str(), up(r3[2]).c_str());
     if (mode == "coverplant") { std::printf("RESULT coverplant %s\n", cover ? "NOT_FIRED" : "FIRED"); return 0; }
+    if (mode == "covercheck") { std::printf("RESULT covercheck %s\n", cover ? "ACCEPTED" : "REFUSED"); return 0; }   // K5 / K6 and the Stage A re-measure
     if (!cover) { std::printf("RESULT d0 REFUSED (coverage)\n"); return 3; }
 
     int qthin = S.i("qthin"); std::vector<int> nset; for (auto& s_ : S.v("nset")) if (s_ != "none") nset.push_back(std::stoi(s_));

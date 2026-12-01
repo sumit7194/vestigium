@@ -6,7 +6,8 @@ each 'D2 a b c' line, which is D3[a][b][c][0], against d0_main's 'SETDER n 3 row
 import os, re, sys
 from decimal import Decimal, getcontext
 getcontext().prec = 60
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "capd", "dev_out")
+D0 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "capd", "dev_out")
+D = os.path.join(D0, sys.argv[1]) if len(sys.argv) > 1 else D0      # optional subdirectory of the outputs (e.g. d0v2)
 
 
 def iv(mid, w): m, h = Decimal(mid), Decimal(w) * Decimal("0.505"); return m - h, m + h
@@ -36,7 +37,7 @@ def main():
         print("K4a %s row %d idx %s r1_dev [%.6e, %.6e] d0 %s -> %s" % (p[0], key[0], key[1], ref[0], ref[1],
               ("[%.6e, %.6e]" % a[key]) if key in a else "MISSING", "meets" if ok else "DISJOINT"))
     b = d0("d0_k4b_d0.out", "SETDER"); m = 0
-    for ln in open(os.path.join(D, "d5c_c3cmp_node1.out")):
+    for ln in open(os.path.join(D0, "d5c_c3cmp_node1.out")):   # the committed D5c reference
         if not ln.startswith("D2 "): continue
         p = ln.split()
         if not p[1].isdigit() or "D3" not in p: continue                  # skip the summary line

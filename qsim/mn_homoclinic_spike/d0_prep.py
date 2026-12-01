@@ -3,7 +3,7 @@ Claude Opus 5.5 (Quantum), 2026-12-01.
 The centre of node 8 (z_8 = X components 15, 16) as a Taylor polynomial in delta = beta - bbar, from the jet check's float
 Chebyshev series (jet_check_x.jsonl, a = 0.04; the significant part only, the same rule as jet_check_x.read). The centre
 is approximate by design: its quality changes R, never the rigour of R. Tstop = the Kerr spec's node-8 tstop.
-Usage: python -I d0_prep.py stageA | stageB1 | stageB2 QSTAR | stageB3 | k2 | k4"""
+Usage: python -I d0_prep.py stageA | stageA1 | stageA2 | stageB1 | stageB2 QSTAR | stageB3 | k2 | k4"""
 import sys, os, json, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np
@@ -49,6 +49,8 @@ def write(name, w, qc, qthin, nset, extra=()):
 if __name__ == "__main__":
     m = sys.argv[1]
     if m == "stageA": write("stageA_w1e-2.spec", "1/100", 3, 3, [2, 3, 4])
+    elif m == "stageA1": write("stageA1_w1e-2.spec", "1/100", 3, 3, [2, 3])     # amendment A1: Stage A split
+    elif m == "stageA2": write("stageA2_w1e-2.spec", "1/100", 3, 3, [4])        # only on the Bridge's word
     elif m == "stageB1": write("stageB1_w3e-2.spec", "3/100", 3, 3, [4])
     elif m == "stageB2": q = int(sys.argv[2]); write("stageB2_w1e-2_q%d.spec" % q, "1/100", q, q, [q + 1])
     elif m == "stageB3": write("stageB3_w1e-3.spec", "1/1000", 3, 3, [4])
