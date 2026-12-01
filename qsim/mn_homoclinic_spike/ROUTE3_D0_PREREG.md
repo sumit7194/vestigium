@@ -321,3 +321,43 @@ Committed BEFORE any of the runs below. Append-only; A2's other text, every gate
   - 3ccd4ee is an ancestor of origin/main (git merge-base --is-ancestor, re-checked at this amendment);
   - the Co-Authored-By trailer is present.
   - The slip itself: the report line was not produced by the tool. From here on, every commit goes through it.
+
+## Amendment A2b (2026-12-01, ≈ 20:55 IST, the Bridge's ruling): the grade of Neon's P1 hypothesis, fixed while the diag pass runs
+- **A registration slip, reported in those words.** A2's literal P1 test (exc_i ≥ aff_i for some i) fires at step 0 of
+  the diag pass, on p_y: hull 4.664e−2, aff 1.931e−2, exc 2.734e−2. That is the lifted START set: p_y comes from the
+  lift's energy sqrt, which is nonlinear over the set. So, as written, the test cannot fail. The Bridge approved A2
+  and missed it too. The literal P1–P4 reading is still reported first, as registered.
+- **What had been seen when this was written.** Of d0_stageA1_diag.out (PID 56779, launched 20:37:36 at 209b443), ONE read
+  (`head -c 1500`, ≈ 20:38 IST): the RUN and COVERAGE lines, `WID start step 0` and `WID step` lines 1, 2 and 3
+  (t ≤ 2.625). Nothing else has been read, and nothing more is read until this amendment is committed and pushed.
+- **The grade (code: d0_grade_p1.py; self-test d0_grade_p1_test.py; both committed with this amendment).** Inputs are
+  the `WID step` lines only (not `WID start`, not WIDPOINCARE). Components 0–3 = x, y, p_x, p_y; natural logs.
+  - **Reference.** t_ref = the first WID step with t ≥ 5 (the Bridge's number: past the start-set effect).
+    E(t) = max over components of exc_i(t) / exc_i(t_ref). A component with exc_i(t_ref) printed as 0.000e+00
+    (below the %.3e print) is dropped, and the drop is printed.
+  - **Collapse.** h_med = the median h over the first half (by count) of ALL WID step lines. Collapse = the first
+    step with h < 0.1·h_med. A final step that lands exactly on T_stop (375.6344…, shortened by construction of
+    tm(T)) is not a collapse.
+  - **Windows** (by count, over the WID step lines from t_ref on, n of them): the middle 50% = lines ⌊n/4⌋ …
+    ⌊3n/4⌋ − 1; slope = the least-squares slope of ln E against t there. The last 10% = the last max(2, ⌈0.1n⌉) lines;
+    their mean ln-growth rate = (ln E_end − ln E_start)/(t_end − t_start).
+  - **RIGHT** needs all of: (a) no collapse before the first line of the last-10% window; (b) slope > 0 and the
+    last-10% rate ≥ 2 × slope; (c) at the last WID step line, exc_x ≥ 0.5·hull_x or exc_y ≥ 0.5·hull_y.
+  - **WRONG** if either: (d) a collapse at whose step exc_x < aff_x and exc_y < aff_y (the jet / inside-a-step
+    signature, Neon's own alternative); (e) E at the last WID step line < 10 while some J_k width grew ≥ 10× from
+    t_ref (a J_k with width 0 at t_ref counts as grown).
+  - **CAN'T TELL:** anything else, with the reason printed. Also: if RIGHT and WRONG both hold (precedence fixed here,
+    not in the Bridge's text); fewer than 8 WID step lines; or no step with t ≥ 5.
+  - "The last WID line": the last printed WID step line, whether the pass completes or errors.
+  - **Where the numbers come from.** 5, 0.1, 2×, 0.5, 10, the middle-50% and last-10% windows: the Bridge's ruling
+    (typed). Least squares, the median over the first half, ⌊·⌋/⌈·⌉, min 2 lines, the T_stop exemption and the
+    precedence: my implementation choices, made here before the data, none from the output.
+  - Neon's p = 2 scaling is not graded from this pass; it needs the smaller-w passes.
+- **Grader checks (before the data).** d0_grade_p1_test.py on synthetic series with known answers: RIGHT, WRONG (d),
+  WRONG (e) and CAN'T TELL all come out as built (GRADER SELFTEST PASS). As a smoke test on a committed real output, the
+  grader on K8's diag output (dev_out/d0v3/d0_k8_diag.out, MN node 1, w = 1e−8, order 3, which completed) reads
+  CAN'T TELL (b, c fail): 148 lines, no collapse, E_last 3.0e4, exc ≪ hull. This is a smoke test, not a control with
+  an expectation.
+- **The report** gives: first the literal P1–P4 reading (P1 at t = 0 on p_y, from the start set); then the full
+  per-component time series, with t and h at each crossing, J2's full series included, all DESCRIPTIVE; then this
+  grade. Then pause-and-ask, as A2.
