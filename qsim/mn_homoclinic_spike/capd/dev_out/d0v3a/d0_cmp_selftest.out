@@ -1,0 +1,10 @@
+selftest altered copy: 1 line(s) changed, 1 byte(s)
+  9c9
+  < K1COEF q 1 row 0 k 0 exact 1.43283582089552238806e+00 w 3.53e-38 T 1.43283582089552243099e+00 w 3.44e-13 meets
+  ---
+  > K1COEF q 1 row 0 k 0 exact 1.43283582089552238806e+00 w 3.53e-38 T 1.43283582089552243099e+00 w 3.44e-13 meetS
+selftest same(self) IDENTICAL (must be IDENTICAL): ok
+selftest same(altered) DIFFER (must DIFFER): ok
+selftest lines(self) not differ (must not): ok
+selftest lines(altered) differ (must differ): ok
+SELFTEST PASS

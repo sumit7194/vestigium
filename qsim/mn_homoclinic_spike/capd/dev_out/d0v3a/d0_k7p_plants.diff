@@ -1,0 +1,10 @@
+thin plant:
+20c20
+< C 1 2 3 -0xd.55555558d79051ddda1f27508910d97p-4 -0xd.55555551d31dabb69d620ad3acab28fp-4
+---
+> C 1 2 3 0x1p+0 0x1p+0
+set plant:
+80c80
+< C 2 22 3 -0xa.402d762cd0e831eb3060e3a52c6c452p-4 0xa.6d2a45f2fd495692a1ae9f684fc2643p-4
+---
+> C 2 22 3 0x4p+8 0x4p+8

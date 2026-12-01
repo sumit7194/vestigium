@@ -1,0 +1,10 @@
+K7p-thin PASS (output differs; TCOEF q 1 row 1 k 1 and K1COEF q 1 row 1 k 1 differ)
+K7p-set PASS (output differs; REM q 1 row 1 and K1 q 1 row 1 differ)
+thin  K7b : TCOEF q 1 row 1 k 1 -4.16666666666666851179e-03 w 5.11e-13
+thin  K7p : TCOEF q 1 row 1 k 1 5.00000000000000000000e-03 w 2.30e-41
+thin  K7b : K1COEF q 1 row 1 k 1 exact -4.16666666666666666667e-03 w 6.89e-41 T -4.16666666666666851179e-03 w 5.11e-13 meets
+thin  K7p : K1COEF q 1 row 1 k 1 exact -4.16666666666666666667e-03 w 6.89e-41 T 5.00000000000000000000e-03 w 2.30e-41 DISJOINT
+set   K7b : REM q 1 row 1 R 1.6292e-05 part1 0.0000e+00 part2 1.6292e-05 ball 6.7170e-10
+set   K7p : REM q 1 row 1 R 2.5601e-02 part1 0.0000e+00 part2 2.5601e-02 ball 6.7170e-10
+set   K7b : K1 q 1 row 1 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 0.0000e+00 vs R 1.6292e-05 : CONTAINED
+set   K7p : K1 q 1 row 1 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 0.0000e+00 vs R 2.5601e-02 : CONTAINED
