@@ -6,7 +6,8 @@ estimated ≈ 16.
 - **Launch:** tools/load_gate.sh and tools/guarded_launch.sh at b38c6c3. LAUNCH_GUARD OK; it verified o0_run.sh and
   the build stamp of capd/o0_main.
 - **Outputs:** o0/ (9a5081b).
-- **Tier-1 verdicts:** o0_tier1_run.json and o0_tier1_mustfail.json, from the guarded rerun at 9a5081b.
+- **Tier-1 verdicts:** qsim/mn_homoclinic_spike/o0_tier1_run.json and qsim/mn_homoclinic_spike/o0_tier1_mustfail.json,
+  from the guarded rerun at 9a5081b.
 - Written by Claude Opus 5.5 (office "Quantum").
 
 > **Note on reviewers.** As for S2: the "non-author reads" here were done by separate AI sessions (the Bridge), not by
@@ -32,26 +33,26 @@ estimated ≈ 16.
 
 ## Results (all rigorous; MPFR-128, Taylor order 20, step tolerance 1e−24, m = 9)
 - **What the columns are:**
-  - v_x is the rigorous enclosure. Tier 1 reaches the same verdict as o0_main on every point.
+  - v_x is the rigorous enclosure, rounded outward; the relative width is rounded up. Tier 1 reaches the same verdict as o0_main on every point.
   - "rel width" = width(v_x)/|mid v_x|, i.e. the relative width of [t] = [v_x/v_px], since v_px is thin.
   - The predicted bands were fixed before any Option 0 compute (OPTION0_PREREG.md).
-- **Every row:** fixed point CERTIFIED (ρ 1e−19); cone lemma CERTIFIED (L 1.04–1.11e−2, δ\* 3.71–3.73e−11); BVP
-  Krawczyk CERTIFIED (Y 6.6–7.0e−16, Z 2.97–3.18e−4); v_x EXCLUDES 0; v_px EXCLUDES 0.
+- **Every row:** fixed point CERTIFIED (ρ 1e−19); cone lemma CERTIFIED (L 1.03–1.11e−2, δ\* 3.70–3.73e−11); BVP
+  Krawczyk CERTIFIED (Y 6.6–7.1e−16, Z 2.96–3.18e−4); v_x EXCLUDES 0; v_px EXCLUDES 0.
 
 | β | v_x enclosure | t = v_x/v_px (mid) | rel width | predicted | \|mid\|/half-width | core-h |
 |---|---|---|---|---|---|---|
-| +1/1000 | [3.5108e5, 3.9627e5] | −1.0048e−6 | 12.09% | 12.5–15.5% | 16.5 | 1.89 |
-| −1/1000 | [−3.9577e5, −3.5069e5] | +1.0013e−6 | 12.08% | 12.5–15.5% | 16.6 | 1.73 |
-| +3/1000 | [1.0993e6, 1.1451e6] | −3.0247e−6 | 4.08% | 4.1–5.1% | 49.0 | 1.70 |
-| −3/1000 | [−1.1411e6, −1.0954e6] | +2.9932e−6 | 4.08% | 4.2–5.2% | 49.0 | 1.71 |
-| +1/100 | [3.7275e6, 3.7757e6] | −1.0196e−5 | 1.28% | 1.2–1.5% | 156 | 1.75 |
-| −1/100 | [−3.7308e6, −3.6837e6] | +9.8453e−6 | 1.27% | 1.3–1.6% | 157 | 1.75 |
-| −3/100 | [−1.0881e7, −1.0830e7] | +2.8230e−5 | 0.475% | 0.43–0.54% | 421 | 1.90 |
-| +3/100 (c0, = S2) | [1.1245e7, 1.1300e7] | −3.1416e−5 | 0.493% | 0.50% (S2) | 406 | 1.36 |
+| +1/1000 | [3.5107e5, 3.9627e5]  | −1.0048e−6 |  12.10%  | 12.5–15.5% | 16.5 | 1.89 |
+| −1/1000 | [−3.9578e5, −3.5069e5]  | +1.0013e−6 |  12.08%  | 12.5–15.5% | 16.6 | 1.73 |
+| +3/1000 | [1.0993e6, 1.1452e6]  | −3.0247e−6 |  4.09%  | 4.1–5.1% | 49.0 | 1.70 |
+| −3/1000 | [−1.1411e6, −1.0954e6]  | +2.9932e−6 |  4.09%  | 4.2–5.2% | 49.0 | 1.71 |
+| +1/100 | [3.7274e6, 3.7757e6]  | −1.0196e−5 |  1.29%  | 1.2–1.5% | 156 | 1.75 |
+| −1/100 | [−3.7309e6, −3.6837e6]  | +9.8453e−6 |  1.28%  | 1.3–1.6% | 157 | 1.75 |
+| −3/100 | [−1.0882e7, −1.0829e7]  | +2.8230e−5 |  0.48%  | 0.43–0.54% | 421 | 1.90 |
+| +3/100 (c0, = S2) | [1.1244e7, 1.1301e7]  | −3.1416e−5 |  0.50%  | 0.50% (S2) | 406 | 1.36 |
 
 - **Against the predictions:**
-  - Three rows fall inside their predicted band. Four are slightly narrower (better) than the band's lower edge.
-    None is wider.
+  - Two rows fall inside their predicted band (+1/100 and −3/100). Five are slightly narrower (better) than the band's
+    lower edge. None is wider. (Corrected 2026-12-01: this line first said three and four.)
   - The width of [t] is 1.21–1.34e−7 for the new points. The prediction used S2's two measured widths, 1.25e−7
     (Kerr) and 1.55e−7 (3/100), as the band.
 - **Signs and symmetry:**
