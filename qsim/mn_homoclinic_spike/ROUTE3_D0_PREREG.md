@@ -478,7 +478,7 @@ Committed BEFORE any of the runs below. Append-only; A2's other text, every gate
 - **After D1:** the readings and the per-run series go to the Bridge, then to Neon for the fix choice (a design fork).
   Pause: no fix is coded and no Stage A run starts without the Bridge's word.
 
-## Amendment D2 (2026-12-02, ≈ 00:50 IST, the Bridge's ruling on D1): the w = 1e−3 pass to the full T_stop. Registered before any D2 run
+## Amendment D2 (2026-12-02, ≈ 00:35 IST, the Bridge's ruling on D1): the w = 1e−3 pass to the full T_stop. Registered before any D2 run
 - **Why.** D1 found the excess to be a set-size-squared per-step injection (p = 2.03, 82% injection) in CAPD's C⁰
   Lohner part, with orders 0/1/2 alike. It self-feeds once the carried set is O(0.1). The Bridge retired D1's reading B:
   the base's own data past t ≈ 30 refute its TRACKS extrapolation. D2 decides between β-subdivision (Neon's fix 1, at a
