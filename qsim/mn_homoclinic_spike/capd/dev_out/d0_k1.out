@@ -1,0 +1,56 @@
+2026-12-01 09:18:52 LAUNCH_GUARD OK repo /Users/sumit/Github/quantum HEAD f4061fa622d9 launch-hash f4061fa cwd qsim/mn_homoclinic_spike/capd files ['qsim/mn_homoclinic_spike/capd/d0_main', 'qsim/mn_homoclinic_spike/capd/d0_specs/k1_kepler_w1e-2.spec'] dirs ['tools'] cmd /usr/bin/nice -n 10 ./d0_main kepler d0_specs/k1_kepler_w1e-2.spec
+RUN kepler spec d0_specs/k1_kepler_w1e-2.spec field kepler prec 128 torder 15 tol 1.0e-14
+COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 2.3001e-10 ; r3 2.3001e-10 2.3001e-10 5.0001e-03
+PASS thin order 3 wall 25.2 s
+PASS set order 2 wall 5.6 s
+REM q 1 row 0 R 4.7021e-05 part1 0.0000e+00 part2 4.7021e-05 ball 1.2845e-09
+TCOEF q 1 row 0 k 0 1.43283582089552243099e+00 w 3.44e-13
+TCOEF q 1 row 0 k 1 -7.12853642236579026617e-03 w 4.26e-13
+K1COEF q 1 row 0 k 0 exact 1.43283582089552238806e+00 w 3.53e-38 T 1.43283582089552243099e+00 w 3.44e-13 meets
+K1COEF q 1 row 0 k 1 exact -7.12853642236578302517e-03 w 3.44e-40 T -7.12853642236579026617e-03 w 4.26e-13 meets
+K1 q 1 row 0 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 3.5643e-05 vs R 4.7021e-05 : CONTAINED
+REM q 1 row 1 R 1.6292e-05 part1 0.0000e+00 part2 1.6292e-05 ball 6.7170e-10
+TCOEF q 1 row 1 k 0 3.62500000000000014122e-01 w 4.92e-13
+TCOEF q 1 row 1 k 1 -4.16666666666666851179e-03 w 5.11e-13
+K1COEF q 1 row 1 k 0 exact 3.62500000000000000000e-01 w 1.76e-38 T 3.62500000000000014122e-01 w 4.92e-13 meets
+K1COEF q 1 row 1 k 1 exact -4.16666666666666666667e-03 w 6.89e-41 T -4.16666666666666851179e-03 w 5.11e-13 meets
+K1 q 1 row 1 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 0.0000e+00 vs R 1.6292e-05 : CONTAINED
+PASS set order 3 wall 25.1 s
+REM q 2 row 0 R 4.2916e-07 part1 0.0000e+00 part2 4.2916e-07 ball 1.2849e-09
+TCOEF q 2 row 0 k 0 1.43283582089552243099e+00 w 3.44e-13
+TCOEF q 2 row 0 k 1 -7.12853642236579026617e-03 w 4.26e-13
+TCOEF q 2 row 0 k 2 3.54653553351536224180e-05 w 1.83e-13
+K1COEF q 2 row 0 k 0 exact 1.43283582089552238806e+00 w 3.53e-38 T 1.43283582089552243099e+00 w 3.44e-13 meets
+K1COEF q 2 row 0 k 1 exact -7.12853642236578302517e-03 w 3.44e-40 T -7.12853642236579026617e-03 w 4.26e-13 meets
+K1COEF q 2 row 0 k 2 exact 3.54653553351531493790e-05 w 2.33e-42 T 3.54653553351536224180e-05 w 1.83e-13 meets
+K1 q 2 row 0 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 1.7733e-07 vs R 4.2916e-07 : CONTAINED
+REM q 2 row 1 R 4.6026e-07 part1 0.0000e+00 part2 4.6026e-07 ball 6.7230e-10
+TCOEF q 2 row 1 k 0 3.62500000000000014122e-01 w 4.92e-13
+TCOEF q 2 row 1 k 1 -4.16666666666666851179e-03 w 5.11e-13
+TCOEF q 2 row 1 k 2 1.29852264498400911532e-19 w 2.17e-13
+K1COEF q 2 row 1 k 0 exact 3.62500000000000000000e-01 w 1.76e-38 T 3.62500000000000014122e-01 w 4.92e-13 meets
+K1COEF q 2 row 1 k 1 exact -4.16666666666666666667e-03 w 6.89e-41 T -4.16666666666666851179e-03 w 5.11e-13 meets
+K1COEF q 2 row 1 k 2 exact 0.00000000000000000000e+00 w 0.00e+00 T 1.29852264498400911532e-19 w 2.17e-13 meets
+K1 q 2 row 1 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 0.0000e+00 vs R 4.6026e-07 : CONTAINED
+PASS set order 4 wall 105.2 s
+REM q 3 row 0 R 5.8400e-09 part1 0.0000e+00 part2 5.8400e-09 ball 1.2810e-09
+TCOEF q 3 row 0 k 0 1.43283582089552243099e+00 w 3.44e-13
+TCOEF q 3 row 0 k 1 -7.12853642236579026617e-03 w 4.26e-13
+TCOEF q 3 row 0 k 2 3.54653553351536224180e-05 w 1.83e-13
+TCOEF q 3 row 0 k 3 -1.76444553906254278152e-07 w 5.86e-14
+K1COEF q 3 row 0 k 0 exact 1.43283582089552238806e+00 w 3.53e-38 T 1.43283582089552243099e+00 w 3.44e-13 meets
+K1COEF q 3 row 0 k 1 exact -7.12853642236578302517e-03 w 3.44e-40 T -7.12853642236579026617e-03 w 4.26e-13 meets
+K1COEF q 3 row 0 k 2 exact 3.54653553351531493790e-05 w 2.33e-42 T 3.54653553351536224180e-05 w 1.83e-13 meets
+K1COEF q 3 row 0 k 3 exact -1.76444553906234574025e-07 w 1.61e-44 T -1.76444553906254278152e-07 w 5.86e-14 meets
+K1 q 3 row 0 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 8.8223e-10 vs R 5.8400e-09 : CONTAINED
+REM q 3 row 1 R 1.1568e-08 part1 0.0000e+00 part2 1.1568e-08 ball 6.6718e-10
+TCOEF q 3 row 1 k 0 3.62500000000000014122e-01 w 4.92e-13
+TCOEF q 3 row 1 k 1 -4.16666666666666851179e-03 w 5.11e-13
+TCOEF q 3 row 1 k 2 1.29852264498400911532e-19 w 2.17e-13
+TCOEF q 3 row 1 k 3 -2.21350546678685674214e-21 w 6.93e-14
+K1COEF q 3 row 1 k 0 exact 3.62500000000000000000e-01 w 1.76e-38 T 3.62500000000000014122e-01 w 4.92e-13 meets
+K1COEF q 3 row 1 k 1 exact -4.16666666666666666667e-03 w 6.89e-41 T -4.16666666666666851179e-03 w 5.11e-13 meets
+K1COEF q 3 row 1 k 2 exact 0.00000000000000000000e+00 w 0.00e+00 T 1.29852264498400911532e-19 w 2.17e-13 meets
+K1COEF q 3 row 1 k 3 exact 0.00000000000000000000e+00 w 0.00e+00 T -2.21350546678685674214e-21 w 6.93e-14 meets
+K1 q 3 row 1 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 0.0000e+00 vs R 1.1568e-08 : CONTAINED
+RESULT d0 kepler DONE

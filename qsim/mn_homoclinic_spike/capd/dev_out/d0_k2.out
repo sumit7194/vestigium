@@ -1,0 +1,4 @@
+2026-12-01 09:22:32 LAUNCH_GUARD OK repo /Users/sumit/Github/quantum HEAD f4061fa622d9 launch-hash f4061fa cwd qsim/mn_homoclinic_spike/capd files ['qsim/mn_homoclinic_spike/capd/d0_main', 'qsim/mn_homoclinic_spike/capd/d0_specs/k2_coverplant_w1e-2.spec'] dirs ['tools'] cmd /usr/bin/nice -n 10 ./d0_main coverplant d0_specs/k2_coverplant_w1e-2.spec
+RUN coverplant spec d0_specs/k2_coverplant_w1e-2.spec field mn prec 128 torder 15 tol 1.0e-14
+COVERAGE REFUSED ; sup|t_a| 6.2893e-05 sup|t_b| 1.3525e-05 ball 2.3001e-10 ; r3 6.2893e-05 1.3525e-05 6.2501e-04
+RESULT coverplant FIRED

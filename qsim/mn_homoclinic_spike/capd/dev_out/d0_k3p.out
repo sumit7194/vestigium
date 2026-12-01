@@ -1,0 +1,4 @@
+2026-12-01 09:22:06 LAUNCH_GUARD OK repo /Users/sumit/Github/quantum HEAD f4061fa622d9 launch-hash f4061fa cwd qsim/mn_homoclinic_spike/capd files ['qsim/mn_homoclinic_spike/capd/d0_main', 'qsim/mn_homoclinic_spike/capd/d0_specs/k1_kepler_w1e-2.spec'] dirs ['tools'] cmd /usr/bin/nice -n 10 ./d0_main nanplant d0_specs/k1_kepler_w1e-2.spec
+RUN nanplant spec d0_specs/k1_kepler_w1e-2.spec field kepler prec 128 torder 15 tol 1.0e-14
+COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 2.3001e-10 ; r3 2.3001e-10 2.3001e-10 5.0001e-03
+RESULT d0 nanplant REFUSED_OR_ERROR capd_proof: non-finite or inverted P jet in a certificate decision (fail closed)
