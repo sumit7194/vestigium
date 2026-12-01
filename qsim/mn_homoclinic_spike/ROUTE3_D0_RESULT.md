@@ -32,7 +32,7 @@ Output: capd/dev_out/d0_stageA1.out (committed at 8b9d5bd, unchanged).
   for w = 1e−3, q = 1 used node 1's ratio c(3)/c(2) ≈ 2.3 as a stand-in. It is an estimate, not a reading.
 
 ## Status
-Nothing runs. Stage A-2 and every next step wait for the Bridge (Sumit's continue-or-close choice).
+Nothing runs. Stage A-2, any dev on legs and every next step wait for Sumit's choice, through the Bridge.
 
 ## Probe (float, diagnostic only): would splitting node 8's return into legs help? Rule fixed BEFORE any run
 - **What it is.** The Bridge's go, 2026-12-01: a float probe of minutes on 1 core, under the office rule. It is not a
@@ -81,3 +81,36 @@ Nothing runs. Stage A-2 and every next step wait for the Bridge (Sumit's continu
     finely.
 - **Final reading.** C1 fails → INVALID. Otherwise, either C2 case reads U or L → NOT DECIDED. Otherwise the target's
   U, L or N stands.
+
+## Probe result (run 2026-12-01 16:53:52–16:55:44 IST at 7ca59a7, PID 26136, 1 core, nice 10)
+Output: capd/dev_out/d0_probe.json and d0_probe.log. Float, diagnostic only.
+
+| case | T_ret | dT/dβ | max_t A | max_t Tr | W_end | F | Q | N_max | reading |
+|---|---|---|---|---|---|---|---|---|---|
+| target: node 8, w = 1e−2 | 379.666 | 6.34 | 7.10e−3 | 7.55e−3 | 7.55e−3 | 0.94 | 1.00 | 1.90e−5 | N |
+| C2: Kepler, w = 1e−2 | 1.712 | −1.30 | 2.86e−3 | 6.00e−3 | 7.13e−3 | 0.40 | 0.84 | 1.33e−5 | N |
+| C2: node 8, w = 1e−8 | 379.634 | 6.39 | 7.44e−9 | 7.76e−9 | 7.76e−9 | 0.96 | 1.00 | 6.3e−12 | N |
+| descriptive: node 1, w = 1e−2 | 107.821 | 40.9 | 6.10e−3 | 6.00e−3 | 6.00e−3 | 1.02 | 1.00 | 3.19e−5 | N |
+
+- **C1: PASS.** Tangent h = 1e−6 against 1e−7: 1.6e−5 relative. Variational against FD: 1.2e−6 relative.
+- **C2: both cases read N.**
+- **READING: NO SIGNATURE (legs not indicated).**
+- **What it says.**
+  - Node 8's genuine image of S(1e−2) stays small and nearly affine along the whole return:
+    - carried width ≤ 7.6e−3 at every t, with no transient above the end width (Q = 1.00, its max is at the end);
+    - along-flow spread ≤ 7.1e−3 (the extremes' return times differ by 0.063);
+    - second-order defect ≤ 1.9e−5, i.e. 0.3% of the linear width.
+  - On the centre orbit min_t (x² − 1 + y²) = 8.95. Over the true set that quantity varies by about 2·x·W ≈ 0.05. The
+    CAPD enclosure [−0.66, 50.59] is therefore about 1000× the genuine variation.
+  - So the error is CAPD's own overestimation, not the geometry. Neither along-flow spread nor transient growth
+    explains it, and that is the case in which legs would help.
+- **What it does not measure.**
+  - It probes the C⁰ image and its linear and second-order geometry. It does not probe the flow's higher jets
+    (D², D³) along the return over the set, which an order-2 set pass also carries.
+  - It does not say which part of the CAPD set (the C⁰ remainder or the jet enclosures) overestimated. Finding that
+    needs width prints inside d0_main. That is dev, and it waits for Sumit's choice.
+- **Descriptive notes.**
+  - Node 1 at w = 1e−2 looks like node 8 (N, F ≈ Q ≈ 1). On geometry alone, there is no reason to expect node 1
+    to fare differently from node 8 at this w.
+  - Node 1's τ-sum (3.6e8) is large where the configuration velocity nearly vanishes. A = τ·f stays bounded there
+    (it is the projection onto the velocity), so the reading is unaffected.
