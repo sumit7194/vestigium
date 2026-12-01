@@ -1,0 +1,19 @@
+== K1p 2026-12-01 10:01:34
+RUN kepler spec d0_specs/k1p_kepler_w1e-2.spec field kepler prec 128 torder 15 tol 1.0e-14
+COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 2.3001e-10 ; r3 2.3001e-10 2.3001e-10 5.0001e-03
+PASS thin order 3 wall 23.5 s
+PASS set order 2 wall 5.5 s
+REM q 1 row 0 R 4.7021e-05 part1 0.0000e+00 part2 4.7021e-05 ball 1.2845e-09
+TCOEF q 1 row 0 k 0 1.43283582089552243099e+00 w 3.44e-13
+TCOEF q 1 row 0 k 1 -7.12853642236579026617e-03 w 4.26e-13
+K1COEF q 1 row 0 k 0 exact 1.43330602254682480945e+00 w 4.11e-38 T 1.43283582089552243099e+00 w 3.44e-13 DISJOINT
+K1COEF q 1 row 0 k 1 exact -7.12853642236578302517e-03 w 3.44e-40 T -7.12853642236579026617e-03 w 4.26e-13 meets
+K1 q 1 row 0 SHIFTED (must be EXCLUDED) : coefficients DISJOINT ; exact truncation 3.5643e-05 vs R 4.7021e-05 : EXCLUDED
+REM q 1 row 1 R 1.6292e-05 part1 0.0000e+00 part2 1.6292e-05 ball 6.7170e-10
+TCOEF q 1 row 1 k 0 3.62500000000000014122e-01 w 4.92e-13
+TCOEF q 1 row 1 k 1 -4.16666666666666851179e-03 w 5.11e-13
+K1COEF q 1 row 1 k 0 exact 3.62662912920780577408e-01 w 1.91e-38 T 3.62500000000000014122e-01 w 4.92e-13 DISJOINT
+K1COEF q 1 row 1 k 1 exact -4.16666666666666666667e-03 w 6.89e-41 T -4.16666666666666851179e-03 w 5.11e-13 meets
+K1 q 1 row 1 SHIFTED (must be EXCLUDED) : coefficients DISJOINT ; exact truncation 0.0000e+00 vs R 1.6292e-05 : EXCLUDED
+RESULT d0 kepler DONE
+rc 0

@@ -1,0 +1,12 @@
+dev_out/d0v2/d0_k1.out: COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 2.3001e-10 ; r3 2.3001e-10 2.3001e-10 5.0001e-03 K1 q 1 row 0 EXACT (must be CONTAINED) : coefficients meet ; exact truncation 3.5643e-05 vs R 4.7021e-05 : CONTAINED K1 q 1 row 1 EXACT (must be CONTAINED) : coefficients meet ; exact truncati
+dev_out/d0v2/d0_k1p.out: COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 2.3001e-10 ; r3 2.3001e-10 2.3001e-10 5.0001e-03 K1 q 1 row 0 SHIFTED (must be EXCLUDED) : coefficients DISJOINT ; exact truncation 3.5643e-05 vs R 4.7021e-05 : EXCLUDED K1 q 1 row 1 SHIFTED (must be EXCLUDED) : coefficients DISJOINT ; exact
+dev_out/d0v2/d0_k2.out: COVERAGE REFUSED ; sup|t_a| 1.5861e-05 sup|t_b| 5.7936e-06 ball 2.3001e-10 ; r3 1.5862e-05 5.7938e-06 6.2501e-04 RESULT coverplant FIRED 
+dev_out/d0v2/d0_k3p.out: COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 2.3001e-10 ; r3 2.3001e-10 2.3001e-10 5.0001e-03 RESULT d0 nanplant REFUSED_OR_ERROR capd_proof: non-finite or inverted P jet in a certificate decision (fail closed) 
+dev_out/d0v2/d0_k4_compare.out: K4 PASS 
+dev_out/d0v2/d0_k4a_d0.out: COVERAGE OK ; sup|t_a| 0.0000e+00 sup|t_b| 0.0000e+00 ball 1.0001e-15 ; r3 1.0001e-15 1.0001e-15 5.0001e-13 RESULT d0 k4 DONE 
+dev_out/d0v2/d0_k4a_r1dev.out: 
+dev_out/d0v2/d0_k4b_d0.out: COVERAGE OK ; sup|t_a| 6.5686e-47 sup|t_b| 6.1175e-56 ball 1.0001e-15 ; r3 1.9344e-10 2.3177e-10 5.0001e-09 RESULT d0 k4 DONE 
+dev_out/d0v2/d0_k5.out: COVERAGE OK ; sup|t_a| 6.5686e-47 sup|t_b| 6.1175e-56 ball 1.0001e-15 ; r3 1.9344e-10 2.3177e-10 5.0001e-09 RESULT covercheck ACCEPTED 
+dev_out/d0v2/d0_k6.out: COVERAGE REFUSED ; sup|t_a| 2.5001e-09 sup|t_b| 6.1175e-56 ball 1.0001e-15 ; r3 1.9344e-10 2.3177e-10 5.0001e-09 RESULT covercheck REFUSED 
+dev_out/d0v2/d0_stageA1_cover.out: COVERAGE OK ; sup|t_a| 1.5861e-05 sup|t_b| 5.7936e-06 ball 2.3001e-10 ; r3 1.5862e-05 5.7938e-06 5.0001e-03 RESULT covercheck ACCEPTED 
+CONTROLS v2 DONE 2026-12-01 11:41:26

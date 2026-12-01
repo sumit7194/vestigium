@@ -1,0 +1,6 @@
+== K5 2026-12-01 10:02:26
+RUN covercheck spec d0_specs/k5_cover_linear.spec field mn prec 128 torder 15 tol 1.0e-14
+R3 OVERRIDE (K4 only)
+COVERAGE OK ; sup|t_a| 6.5686e-47 sup|t_b| 6.1175e-56 ball 1.0001e-15 ; r3 1.9344e-10 2.3177e-10 5.0001e-09
+RESULT covercheck ACCEPTED
+rc 0

@@ -138,3 +138,69 @@ the Bridge before any run.
 3. The build (stamped) → the hash of the code commit to the Bridge.
 4. Stage A → check-in.
 5. Stage B → the result note → Sumit, via the Bridge.
+
+## Amendment A1 (2026-12-01): the coverage gate's fix, the Stage A split, and a cost correction (committed after the
+## controls' rerun and BEFORE any Stage A run)
+On the Bridge's rulings of 2026-12-01; this file's text above is unchanged.
+- **The coverage gate changed (the Bridge's approval and conditions, 2026-12-01).**
+  - **What K4 found.** K4b's set was REFUSED by coverage although its centre is exactly linear (t ≡ 0), with
+    sup|t_a| 2.9e−9 against r 1.93e−10 (capd/dev_out/d0_k4b_d0.out, e5b2a7b).
+  - **The cause was dependency wrapping.** The gate evaluated y_j(s) and the slope term over each s-subinterval
+    separately and then subtracted them.
+  - **The fix (8438fb0).** t_j(s) is built coefficientwise: the slope is subtracted from the linear coefficient in
+    interval arithmetic before any evaluation, and the slope is the outward-rounded MPFR enclosure of the spec's exact
+    decimal, which also defines the set. Then t_j is bounded over [−1, 1] by the same interval-Horner subdivision.
+  - **The old gate was conservative.** It could only refuse, never pass falsely.
+  - **Two controls added:** K5 (K4b's linear set) must be ACCEPTED, and K6 (a planted quadratic centre term, about
+    13× the ball) must be REFUSED.
+  - **All controls reran on the rebuilt, stamped binary** (capd/dev_out/d0v2/; results under "Controls on the fixed
+    build" below).
+  - **The old Stage A coverage figure was mostly this artefact.** It was sup|t_a| 6.29e−5 and sup|t_b| 1.35e−5. On the
+    fixed gate, the Stage A-1 set needs sup|t_a| 1.586e−5 and sup|t_b| 5.79e−6, so about 3/4 of the x-figure was
+    wrapping. The set S is now correspondingly smaller.
+- **Controls on the fixed build** (d0_controls_v2.sh at 8438fb0 through the guard, stamped d0_main and r1_dev;
+  outputs capd/dev_out/d0v2/, finished 2026-12-01 11:41). **All behaved as registered:**
+  - **K1 (Kepler):** at q = 1, 2, 3, both rows, every coefficient meets and R ≥ the exact truncation.
+  - **K1p:** EXCLUDED.
+  - **K3p:** REFUSED, fail closed.
+  - **K2:** coverage REFUSED, so it fired.
+  - **K5 (linear centre):** ACCEPTED, sup|t_a| 6.6e−47.
+  - **K6 (planted quadratic):** REFUSED, 2.5e−9 > 1.93e−10.
+  - **K4: PASS.**
+    - K4a: 18/18 entries of D and D² at the D1 point meet r1_dev ret.
+    - K4b: 12/12 entries of D³ over D5c node 1's set meet c3cmp. The enclosures agree to every printed digit, although
+      the two programs compose the lift independently (CAPD's substitutionPowerSeries against r1_dev's hand
+      Faà di Bruno).
+    - Measured at node 1: thin order 2, 840 s; set order 3, 3491 s.
+  - **The first build's K4 failure** (e5b2a7b) stays on record. K4a passed there too.
+- **The cost correction.**
+  - The 4–9 h Stage A estimate above came from node-1 costs, and it is wrong for node 8.
+  - Node 8 is the long return: T_stop 375.6, against node 1's 105.6 (s2/kerr_i/bvp.spec). So a pass costs about 3.5×
+    as much.
+- **The measured scaling it now rests on:**
+  - MN node 1, set passes: order 2, 28 min; order 3, 65 min (×2.3; D5c).
+  - Kepler control K1 on the stamped d0_main (capd/dev_out/d0_k1.out, 69d5e78): thin order 3, 22 s; set order 2, 5 s;
+    order 3, 22.5 s; order 4, 89 s (×4.5, then ×4).
+  - The revised Stage A estimate is: thin order 3 ≈ 3.8 h, set 2 ≈ 1.6 h, set 3 ≈ 3.8 h, set 4 ≈ 9.5–15 h, so
+    ≈ 19–24 core-h in all. That crosses the 12 core-h pause-and-ask.
+  - It remains an estimate. Node 8's measured c(2) and c(3) replace it after A-1.
+- **The split:**
+  - **A-1:** one guarded run of d0_main on capd/d0_specs/stageA1_w1e-2.spec (thin order 3, set orders 2 and 3, w = 1e−2;
+    ≈ 9 h estimated). It gives R(1, 1e−2), R(2, 1e−2) and node 8's measured c(2), c(3).
+  - **Then pause-and-ask:** those four numbers go to the Bridge.
+  - **A-2:** set order 4 (capd/d0_specs/stageA2_w1e-2.spec; the thin pass is recomputed; ≈ 13–19 h estimated), only on
+    the Bridge's word.
+- **What does NOT change:**
+  - every measured quantity (R(q, w), c(n));
+  - every gate (coverage, finiteness, the bar R ≤ 1e−10);
+  - every control and its gate-control table;
+  - every reading (q(w), the projection formula, TAMED / PARTIAL / BLOCKED / UNRESOLVED and the lower-bound caveat);
+  - Stage B's branches;
+  - the 12 core-h pause-and-ask and the stop date (2026-12-12, pause-only).
+  - **Only the execution order and the pause point move.**
+- **The 25% check-in** (after Stage A's first set pass) is unchanged: it falls inside A-1.
+- **Launch:**
+  - tools/guarded_launch.sh with the stamped capd/d0_main named, detached, 1 core, nice 10;
+  - load checked at launch (uptime + ps). The office rule is ON (since 10:17), so A-1 launches only if the fleet stays at
+    ≤ 8 of 10 busy cores with it; otherwise it is held and the Bridge told. Once running, it continues if the rule
+    changes.
