@@ -361,3 +361,119 @@ Committed BEFORE any of the runs below. Append-only; A2's other text, every gate
 - **The report** gives: first the literal P1–P4 reading (P1 at t = 0 on p_y, from the start set); then the full
   per-component time series, with t and h at each crossing, J2's full series included, all DESCRIPTIVE; then this
   grade. Then pause-and-ask, as A2.
+
+## Amendment D1 (2026-12-02, ≈ 00:45 IST, the Bridge's ruling on the diag pass): a DIAGNOSIS, not a fix. Registered before any D1 run
+- **Why.** The A2 diag pass (ffcfaff) errored at t = 41.479 of 375.63. Its affine part stayed at the genuine width,
+  and its non-affine excess grew from step 1 at a ln-rate of 0.12–0.17 per unit t. In a Lohner set the remainder is
+  carried by the flow's Jacobian. So even with no wrapping at all, a C⁰ remainder grows like σ_max(DΦ) along the orbit.
+  If the true stretching TRACKS the excess, no seed fix (H-a) and no jet fix (H-b) can reach T_stop. The fix class would
+  then be segmenting (multiple shooting with a Krawczyk closure, or phase-space subdivision), which is a different design
+  branch. D1 settles which branch applies. No fix is coded and no Stage A run starts without the Bridge's word.
+- **SPEND — a correction, and a pause-and-ask.** In my diag report I gave D0's spend as "≈ 8.2 core-h + the controls'
+  minutes". That was wrong. The controls' own wall lines (dev_out/d0_k1*.out, d0_k4a_d0.out, d0v2/, d0v3/) add up to
+  16 578 s = 4.61 core-h. K4b alone is 1.2 + 1.4 h and K8 is 1.1 h.
+  - D0's spend is therefore A-1 4.95 + controls 4.61 + probe 0.03 + diag 3.23 ≈ **12.8 core-h**, past the 12 core-h
+    pause-and-ask. The point was crossed during the diag pass.
+  - D1's ≈ 1.3–1.9 core-h would take D0 to ≈ 14–15 core-h. D1 therefore runs only on the Bridge's explicit word on spend,
+    in addition to its check of this registration.
+- **What has been seen.** The whole of ffcfaff's output has been read: the report quoted its series and ln-rates, and the
+  Bridge quoted J1's magnitude rate of ≈ 0.19 over t 0.94–5.06. So the BASE side of reading A is known data. The float
+  side (σ_max) has NOT been computed. No D1 pass has run.
+- **Code (diagnostic only; one rebuild of capd/d0_main at this commit, new build stamp).** d0_main.cpp gains:
+  - spec key `diagT T`, diag modes only: the time map stops at T, prints WIDEND, WIDWALL and
+    `RESULT d0 diag TIMEMAP_DONE`, and exits. No Poincaré step and no reading. The registered stop is what ends a pass;
+    nothing kills it.
+  - mode `diag0`: the SAME start set (c, B5, r0, rem; the lift built at degree nset[0] = 2, as the base) moved as a
+    C⁰-only Lohner set, MpC0Rect2Set with the C¹ Taylor solver (same torder 15 and tol 1e−14). Its WID line has
+    aff = Σ_j |mid(C)_ij| 2 r0_j (C = CAPD's matrix on r0; at t = 0, C = B5, so its start line must equal the base's),
+    exc = hull − aff, Cw = the max width of C, and Br = the widths of CAPD's own remainder B r.
+  - spec key `zeroseed 1`: the lift remainder rem is dropped from the start set. This is **NON-RIGOROUS**: the set no
+    longer encloses the lifted set. It is for pass (v) only.
+  - The base diag path is otherwise unchanged. The determinism control below re-checks it on the new binary.
+- **Passes** (specs capd/d0_specs/d1_*.spec; each differs from A-1's spec only in the lines shown by `diff`). They run
+  SEQUENTIALLY on 1 core at nice 10, in one detached harness (d1_run.sh), launched through tools/guarded_launch.sh. Before
+  each pass the harness WAITS (it never kills) until summed niced CPU + 100 ≤ 900%.
+  1. **DET:** the base spec, diag, diagT 10 (a control).
+  2. **(i) C0:** diag0, diagT 35.
+  3. **(ii) N1:** set order 1, diag, diagT 35.
+  4. **(iii) W3:** w = 1/1000 about the SAME β̄ = 1/200 and the same centre polynomial (ca, cb are Taylor coefficients in
+     β − β̄, valid for any w ≤ 1e−2 about β̄). The coverage gate recomputes r3. diag, diagT 35. "Everything else fixed"
+     is read as holding the reference orbit fixed. D0's own w convention (β ∈ [0, w]) would move β̄ and the orbit.
+  5. **(v) ZS (optional; my addition, only on the Bridge's word):** the base with zeroseed 1, diag, diagT 35.
+  6. **(iii) W4 (optional, last, only on the Bridge's word):** w = 1/10000, as W3.
+  7. **(iv) float:** d1_float.py (sims/.venv python), then the reader d1_read.py.
+  - **Estimates** (not limits; no watchdog, no time, memory or disk cap; a pass ends only at its diagT or its own error).
+    A-1's set pass cost ≈ 31 s per step (3.24 h / 373 steps), and t = 35 is ≈ 48 steps:
+    - DET ≈ 7 min; C0 ≈ 2–5 min; N1 ≈ 8–15 min; W3 ≈ 25 min; ZS ≈ 25 min; W4 ≈ 25 min; float ≈ 2–5 min.
+    - In all: ≈ 1.3 core-h without the optional passes, ≈ 1.9 core-h with both.
+- **My derivation, which differs from the ruling's p mapping (field terms; for the Bridge's check).**
+  - The lift seed is CAPD's mean-value remainder rem = (DL(U) − DL(ū))·C5·r0. DL(U)'s width is O(|U|) = O(w), and
+    r0 = O(w), so **the seed is O(w²), not O(w)**.
+  - A per-step injection driven by the set's size is also O(w²): the width of the Jacobian enclosure over the set, times
+    the carried affine part.
+  - An O(w) excess needs a w-INDEPENDENT width in the step's Jacobian enclosure (e.g. its Taylor-remainder part) times the
+    O(w) affine part. Such an excess is a fixed fraction of the genuine image, so shrinking w cannot help.
+  - So (iii)'s exponent separates "set-size-driven" (p ≈ 2: the seed or a nonlinear/dependency injection) from
+    "w-independent" (p ≈ 1). It does NOT separate H-a from injection. Pass (v) does that directly.
+- **Predicted ratios per decade of w (written before running).**
+  - aff: ÷10 (p = 1; the β column dominates).
+  - The start excess in p_y (the lift seed, t = 0): ÷100 (p = 2). A failure of this prediction would show my
+    derivation wrong.
+  - exc at t = 5 and t = 30: ÷100 if set-size-driven (H-a or a nonlinear injection); ÷10 if w-independent; in between
+    for mixtures.
+  - Under the ruling's own mapping, H-a would give ÷10 and Neon's injection ÷100. Both mappings are recorded. The reader
+    reports p̂ and leaves the mapping to the Bridge and Neon.
+- **Controls (each can fail).**
+  - **K-det:** every DET `WID step` line before its last (which lands on diagT 10 by construction), and its `WID start`
+    line, must be byte-identical to ffcfaff's line of the same step. At least 5 lines, and DET must reach diagT.
+    A failure makes D1 INVALID; nothing else is read.
+  - **K-start:** C0's and N1's start hull, aff and exc fields must equal the base's to every printed digit. ZS's start
+    aff must equal the base's. A failure makes that pass UNREADABLE.
+  - **K-float:**
+    - |σ_max(Φ_0) − 1| ≤ 1e−12.
+    - Symplecticity over the whole return: max_t ‖Φᵀ J Φ − J‖_max / σ_max(t)² ≤ 1e−6. This one can fail: a broken
+      variational matrix breaks it.
+    - The float aff at the base t_ref (2 Σ |Φ DL e_x| r3x + |Φ DL e_px| r3p + |dz/dβ| w/2, the float twin of d0_main's
+      aff, β column included) must satisfy |aff_f,i − aff_i| ≤ U_i + 1e−3 aff_f,i for every component. Here
+      U_i = (w(J1)/2) Σ_j 2 r0_j Σ_k |B5_kj| is d0_main aff's own uncertainty from the set Jacobian's width. This checks
+      that the float orbit is CAPD's orbit.
+    - A K-float failure makes readings A and B UNREADABLE.
+- **Readings (code: d1_read.py; self-test d1_read_test.py on synthetic series: TRACKS, EXCEEDS+JETS, EXCEEDS+NOT JETS,
+  DET FAIL all come out as built, "D1 READER SELFTEST PASS").** E(t) is as A2b (t_ref = the first WID step with t ≥ 5).
+  The windows are W = [t_ref, 30], W1 = [t_ref, 15] and W2 = (15, 30]. A rate is the least-squares slope of ln E (or of
+  ln σ_max(Φ_t Φ_tref⁻¹)) against t over a window's lines (at least 4, else UNREADABLE).
+  - **A, TRACKS / EXCEEDS (base).** The band is [min, max] of the float rate over W, W1 and W2: its own spread, no picked
+    number.
+    - TRACKS if the base excess rate over W is inside the band.
+    - EXCEEDS if min(excess rate over W1, over W2) > the band's max, i.e. the excess's slowest sub-window beats the
+      float's fastest.
+    - Both, or neither (below the band, or above it with a sub-window not above), reads UNREADABLE, with the case named.
+  - **B, the full return (read only under TRACKS; the numbers are always printed).**
+    - Λ_full = ln σ_max(Φ_{T_stop ← t_ref}), float.
+    - S = exc_x(t_ref)·e^{Λ_full} / (the float genuine x-width at T_stop). S is the predicted end excess over the
+      genuine width at w = 1e−2.
+    - With p_hi = p̂ + δp from D, the w-shrink needed is k = S^{1/(p_hi − 1)} (∞ if p_hi ≤ 1).
+    - SEGMENT if k > 10, i.e. no w ≥ 1e−3 (D0's smallest registered w) reaches T_stop with the excess under the
+      genuine width. Otherwise REACHABLE, with k named. If S ≤ 1, it is REACHABLE at w = 1e−2.
+    - The criterion "excess under the genuine width" is the set staying meaningful. D0's bar R ≤ 1e−10 is stricter and
+      separate.
+  - **C, jets against C⁰ (read under EXCEEDS; descriptive otherwise).** Compare the range of each pass's W1 and W2 rates
+    with the base's.
+    - JETS DRIVE (H-b) if C0's fastest sub-window is below the base's slowest.
+    - NOT THE JETS if the ranges overlap.
+    - UNREADABLE if C0 grows clearly faster.
+    - N1 is reported the same way, descriptively.
+  - **D, the exponent p ((iii)).** ln exc_i is interpolated linearly in t at t = 5 and at t = 30, for each component
+    and each width (base, W3, W4 if run). p_{i,t} = the least-squares slope against ln w, with pairwise slopes alongside.
+    - p̂ = the median of the p_{i,t}. δp = the largest deviation of any p_{i,t} or pairwise slope from p̂: the fit's own
+      spread.
+    - "p ≈ 1" if |p̂ − 1| ≤ δp < |p̂ − 2|. "p ≈ 2" if |p̂ − 2| ≤ δp < |p̂ − 1|.
+    - UNRESOLVED otherwise, or if δp ≥ 0.5.
+    - The p of the start excess in p_y (the seed) is printed against its prediction of 2.
+  - **E, the seed against injection ((v), if run).** ρ = max_i exc_i(ZS, t 30) / exc_i(base, t 30).
+    - SEED DOMINATES (H-a) if ρ < 0.5 (the seed is more than half of the excess at t = 30).
+    - PER-STEP INJECTION DOMINATES if ρ ≥ 0.5. 0.5 is the majority split, not a tuned number.
+- **Gates in the controls:** K-det is target-only by nature. The K-start gates run on every pass that has a start line;
+  the K-float gates run once.
+- **After D1:** the readings and the per-run series go to the Bridge, then to Neon for the fix choice (a design fork).
+  Pause: no fix is coded and no Stage A run starts without the Bridge's word.

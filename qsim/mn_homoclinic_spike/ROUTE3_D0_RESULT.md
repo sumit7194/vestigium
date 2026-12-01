@@ -32,7 +32,25 @@ Output: capd/dev_out/d0_stageA1.out (committed at 8b9d5bd, unchanged).
   for w = 1e−3, q = 1 used node 1's ratio c(3)/c(2) ≈ 2.3 as a stand-in. It is an estimate, not a reading.
 
 ## Status
-Nothing runs. Stage A-2, any dev on legs and every next step wait for Sumit's choice, through the Bridge.
+Superseded 17:05 IST: Sumit chose B′ (instrument d0_main; A2 at 2a1dd01). Controls v3 at 3ccd4ee, A2a at 735f988 with its controls at 209b443 (all PASS), A2b (the grade of Neon's P1) at 6baa09c. The diag pass ran and errored (below; output ffcfaff). PAUSED for the Bridge's word. D1 (a diagnosis, not a fix) is registered in the prereg (amendment D1) and waits for the Bridge's check AND its word on spend.
+- **Spend correction (2026-12-02):** D0 is at ≈ 12.8 core-h (A-1 4.95, controls 4.61, probe 0.03, diag 3.23), past the 12 core-h pause-and-ask. The diag report's "≈ 8.2 + the controls' minutes" was wrong: the controls cost 4.61 core-h.
+
+## Diag pass (A2; PID 56779, 20:37:36–23:51:31 IST at 209b443, 3.23 core-h, 1 core, nice 10)
+- **Result:** REFUSED_OR_ERROR, the same sqrt domain error as A-1 (left −6.60433e−1, right 5.05859e1, identical digits).
+  A-1 reproduces. It happens at **t = 41.479 of T_stop 375.63**, after 373 WID step lines.
+- **Literal P1–P4:** P1 fires at t = 0 on p_y from the lifted start set (A2b's registration slip). On step lines, y and
+  p_y cross at step 1 (t 0.94), p_x at step 2 (t 1.81), x at step 21 (t 16.88). P2: J2 at step 11 (t 9.13), J1 at step 21.
+  P3 only at step 371 (an end artefact; aff ≤ 1.2e−2 in x up to step 368). P4 does not hold. hull_x ≥ 1 at step 69,
+  t 41.081, h 6.3e−2.
+- **Descriptive:** the affine part stays at the genuine width. The C⁰ excess grows at ln-rate 0.12–0.17 per unit t
+  (t 5–30); J1 at 0.33, J2 at 0.57 and accelerating. J2 jumps ×2.3e12 at step 67 (t 40.94) and is inf from step 367.
+  The steps shrink from h ≈ 0.8 (t < 30) to 2e−7; 305 of 373 lines are after t 41.08.
+- **A2b grade:** CAN'T TELL (RIGHT fails at (a): collapse at step 140, t 41.469; neither (d) nor (e)). A post-hoc
+  check with an early h reference (threshold 0.075) gives the first collapse at step 69, still before the last-10%
+  window, so the verdict does not hang on h_med.
+- **Candidate fixes sent to the Bridge (hypotheses):** H-a C⁰ wrapping seeded by the lift's sqrt box (start p_y 59%
+  non-affine) → affine-in-β lift. H-b jets drive the C⁰ growth → test with set order 1 and C⁰-only, at a registered
+  T_stop of about 35.
 
 ## Probe (float, diagnostic only): would splitting node 8's return into legs help? Rule fixed BEFORE any run
 - **What it is.** The Bridge's go, 2026-12-01: a float probe of minutes on 1 core, under the office rule. It is not a
