@@ -31,13 +31,22 @@ energy level (M = 5, a = 3), we prove:
   - The decisions were re-evaluated in a second arithmetic library (Arb).
   - The field was re-derived from the published metric by a separate AI agent instance.
   - The same code applied to Kerr (β = 0) correctly finds *no* transversality.
+- **Eight explicit β: chaos at each value, by the same computer-assisted proof.** At β = ±1/1000, ±3/1000, ±1/100 and
+  ±3/100 (β = 3/100 is the result above, reproduced exactly), the same homoclinic orbit is transversal, so there is a
+  horseshoe at each of these β.
+  - This is a statement at these eight β values only. It is weaker than, and does not imply, chaos for every β in an
+    interval.
+  - The decisions were re-evaluated in Arb, and the field was checked against the independent re-derivation at all
+    eight β. The flow enclosures rest on CAPD alone: a second validated integrator has not been run.
+  - The expected widths were committed before the computation.
 - **Every small β ≠ 0, both signs: chaos (a Melnikov-type theorem).** The key coefficient is certified with interval
   arithmetic. The bound β₀ is not explicit.
-- **Not claimed:** no entropy value, no other energy levels, and no explicit β₀. The flow enclosures rest on one
-  validated integrator (CAPD).
+- **Not claimed:** no entropy value, no other energy levels, no explicit β₀, and nothing between the eight β values.
+  The flow enclosures rest on one validated integrator (CAPD).
 
 Details:
 - [result at β = 3/100](qsim/mn_homoclinic_spike/S2_RESULT.md)
+- [eight explicit β](qsim/mn_homoclinic_spike/OPTION0_RESULT.md)
 - [all small β](qsim/mn_homoclinic_spike/STEP_A_MELNIKOV_GLUE.md)
 - [field re-derivation](qsim/mn_homoclinic_spike/tier2a/TIER2A_RESULT.md)
 - [referee checklist](qsim/mn_homoclinic_spike/FIELD_CHECKLIST_MN_CHAOS.md)
