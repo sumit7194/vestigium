@@ -1,0 +1,140 @@
+# Route 3, step D0: measuring q(w) at the worst return: registration (a measurement; no claims)
+
+Registered 2026-12-01 by Claude Opus 5.5 (office "Quantum"), on Sumit's word relayed by the Bridge ("Route 3: GO to
+write the D0 measurement of q(w) as a registration first"). This is written before any D0 code exists. Its hash goes to
+the Bridge before any run.
+
+## Why D0, and what it decides
+- **The open question.** Route 3 (ROUTE3_TM_PREREG_DRAFT.md, still a draft) carries every quantity as a Taylor model
+  of degree q in s, with β = β̄ + (w/2)s on a piece of width w. Its cost turns on q(w): the least degree whose
+  Taylor-model remainder stays below the BVP node ball.
+  - The comparison's projection (ROUTES_COMPARISON §2) rested on a guessed radius, now contradicted.
+  - The jet check was UNRESOLVED by its rule (JET_CHECK_X_RESULT.md).
+  - So q(w) is OPEN, and the Bridge ruled that it is measured here.
+- **What D0 measures, rigorously, at ONE return:**
+  - (M1) the Taylor-model remainder R(q, w) of that return's map, composed with the β-dependent centre;
+  - (M2) the measured cost of the jet passes at that return, as a function of jet order n.
+- **What it decides:** a route-3 projection (TAMED / PARTIAL / BLOCKED), which goes back to Sumit. It decides nothing
+  about chaos, and nothing is built beyond D0 until Sumit's word.
+
+## The quantity
+- **The return: node 8**, the last return into Fix R (F_m = p_x(P(z₈))), whose term (TTERM 8) carried 96% of D5d's
+  [t′] width.
+  - This follows Neon's point: "D0 must test the worst return with the ball".
+  - It is at the Kerr end, on the piece β ∈ [0, w], β̄ = w/2, as in route 1.
+- **The composite.** Let Φ(z, β) = P∘L(z, β), node 8's return map with the lift, as in r1_dev (MN field
+  gen/mn_field.h; T_stop from S2's Kerr spec). The centre is X̄₈(s) = Σ_{k≤q} ξ_k s^k: the float Taylor polynomial of
+  node 8's z(β) about β̄.
+  - The ξ_k come from the jet check's descriptive Chebyshev series (jet_check_x.jsonl, a = 0.04, significant part
+    only). They are approximate by design: the centre's quality affects R, not rigour.
+  - With y(s) = (X̄₈(s) − X̄₈(0), (w/2)s), which has no constant term, and the ball B(r), r = 2.3e−10 (D5d's node r_max):
+
+        Φ(X̄₈(0) + y(s) + b, β̄ + (w/2)s) = T_q(s) + R,   s ∈ [−1, 1], b ∈ B(r).
+
+  - **T_q:** the degree-q part of Σ_{|α|≤q} c_α y(s)^α. The c_α = ∂^αΦ/α! come from a THIN order-q jet at
+    (X̄₈(0), β̄).
+  - **R** (interval, componentwise for x and p_x) is the sum of three parts:
+    1. the s-degree > q part of Σ_{|α|≤q} c_α y^α, bounded over s ∈ [−1, 1];
+    2. Σ_{|α|=q+1} |∂^αΦ|_S/α! · |y|^α, where |∂^αΦ|_S comes from an order-(q + 1) jet over the set
+       S = {X̄₈(0) + y(s)} hull;
+    3. the ball term (DΦ over S + B(r))·B(r). It is reported separately, because in the Krawczyk it enters Z, not Y.
+- **Engine: (3b) CAPD C^n jets**, generalising r1_dev's ret3p (MpICnTimeMap, MpCnRect2Set, MpICnPoincareMap; β as the
+  5th variable; the lift's jets composed by the chain rule).
+  - It is guard-built (trust rule 1, MPFR-128) and build-stamped.
+  - The settings are those of route-1 A2: Taylor order 15, step tolerance 1e−14.
+- **q(w) := the least q with |R_x|, |R_px| (parts 1 + 2) ≤ 1e−10.** That is the node ball scale.
+  - It is also reported against 1e−11, the u-ball scale.
+
+## Ladder (fixed now, with its stop rules)
+- **Stage A** (w = 1e−2):
+  - a THIN pass at order 3, and SET passes at orders 2, 3 and 4 over S(w = 1e−2);
+  - these give R(q, 1e−2) for q = 1, 2, 3, and the cost c(n) for n = 2, 3, 4.
+- **Stage B** (exactly one branch, chosen by Stage A's numbers):
+  - **B1.** If R(3, 1e−2) ≤ 1e−10: q(1e−2) ≤ 3 is found. Run w = 3e−2 with thin order 3 and set order 4, giving
+    R(q ≤ 3, 3e−2).
+  - **B2.** Otherwise, fit log R(q, 1e−2) linearly in q over q = 1–3 and predict q\*. If q\* ≤ 5: run thin order q\*
+    and set order q\* + 1 at w = 1e−2, which confirms or refutes q\*.
+  - **B3.** Otherwise (q\* > 5): BLOCKED at 1e−2. Run w = 1e−3 with thin order 3 and set order 4, giving q(1e−3).
+- Nothing beyond Stage B without a new registration.
+
+## Readings
+- **q(w)** for each measured w, or "> q_max measured".
+- **Projection** (core-h, both signs):
+  - The formula is 2.97 h (D5d's measured full C² pass) × c₈(q + 2)/c₈(2) × (0.06/w).
+  - c₈(n) is node 8's measured set-pass time at order n. For n beyond the measured orders, a log-linear fit of c₈ in
+    C(n + 5, 5) is used, labelled EXTRAPOLATED.
+- **The reading** is the best over the measured w:
+  - TAMED: ≤ 120 core-h;
+  - PARTIAL: 120–1200;
+  - BLOCKED: > 1200 (ROUTE3 draft §4 with the comparison's fix);
+  - UNRESOLVED if no w reaches q(w).
+- **Caveat on every reading:** it is a LOWER bound on route 3's cost. D0 covers one return and the centre's remainder.
+  It does not cover the D_k and D′_k models, the Taylor-model Krawczyk or the other 8 returns. So TAMED is necessary,
+  not sufficient, and BLOCKED is robust.
+
+## Controls (each can fail; the gate-control rule of 2026-12-01 applies)
+- **K1, known answer (Kepler, μ = 1 + β).**
+  - Planar Kepler, starting at periapsis (1, 0) with velocity (0, 1.2), β′ = 0, to the first crossing of x = 0.
+  - Exact: y = h²/μ, v_x = −μ/h, v_y = μe/h, with h = 1.2 and e = 1.44/μ − 1. This is analytic and non-trivial in β.
+  - It runs through THE SAME d0 code: composite, remainder, coverage and finiteness gates, at the same (q, w) as each
+    MN stage.
+  - PASS iff T_q + R contains the exact map's Taylor model, i.e. its Taylor coefficients to degree q plus its own
+    truncation, at every s.
+  - Its bar R ≤ 1e−10 is evaluated and reported with the same code and the same threshold (gate-control rule).
+  - **K1p (must FIRE):** the exact answer shifted by 10 × max(|R|, coefficient radius) must be EXCLUDED.
+- **K2, coverage must FIRE.** The MN set at Stage A with its β-range shrunk to 1/8 must be REFUSED by the coverage
+  check. The check uses exact rationals: S must contain X̄₈(0) + y(s) for all s ∈ [−1, 1], plus the ball.
+- **K3, finiteness (fail closed).** Every jet entry must be finite (require_finite_all), as in v4.
+  - A NaN-planted copy (K3p) must be REFUSED. It runs on Kepler.
+- **Descriptive only (not a gate):** the p_x component of T_q should have near-zero coefficients for k ≥ 1, because
+  the BVP's last equation holds for all β. Reported, with no threshold.
+- **Gate-control table:**
+
+  | gate | MN target | K1 Kepler |
+  |---|---|---|
+  | coverage | yes | yes |
+  | finiteness | yes | yes |
+  | R ≤ 1e−10 | yes | yes (reported) |
+  | containment of the exact answer | n/a: MN has no closed form (target-only by nature) | yes |
+
+## Value gate (the compute may exceed 12 h)
+- **Why.** Sumit has opened route 3 conditionally. D0 is the cheapest measurement that turns its unknown cost into a
+  number, before any 1–2 months of building. A BLOCKED reading saves that work. A TAMED one makes the build a priced
+  decision.
+- **Outside view.**
+  - Cost per set pass at node 1 is measured: order 2, 28 min; order 3, 65 min (D5c). Isotropic orders 4–7 are
+    extrapolated at roughly linear in C(n + 5, 5): about 2.8, 5.6, 10 and 18 h.
+  - Node 8's cost is unknown; it is part of (M2).
+  - Stage A ≈ 4–9 h. Stage B ≤ ≈ 16 h. Worst case ≈ 25 core-h.
+  - Development, before any run: ≈ 3–5 days (GUESS) to generalise ret3p to order n with the lift's chain rule and add
+    the s-composition, the remainder and Kepler.
+- **Premortem.**
+  1. The node-8 set jets are too wide (wrapping), so R is dominated by part 2 at every q. This is reported as
+     BLOCKED or UNRESOLVED, which is itself the finding (route 3 via isotropic CAPD jets fails).
+  2. A chain-rule bug in the lift's jets → K1 fails (Kepler uses no lift, so K1 does not catch a lift bug). Mitigation:
+     the order-2 and order-3 jets of Φ must agree with r1_dev's measured C² and C³ (D1, D5c), within their enclosures,
+     at the same point. That is a must-agree consistency check (K4). A disagreement makes D0 INVALID.
+  3. A jet order beyond what CAPD's Cn handles in reasonable memory → reported, with no rescue.
+  4. Over-reading → every reading carries the lower-bound caveat above.
+- **Spend.**
+  - A 12 core-h pause-and-ask point: pause my PIDs and ask the Bridge. Never kill.
+  - A 25% check-in after Stage A's first set pass.
+  - Stop date (pause-only): 2026-12-12 18:00 IST.
+- **Machine.**
+  - Mac mini, 1 core, nice 10, detached, through tools/guarded_launch.sh with the binary named (build-stamp check).
+  - Load checked at launch (uptime + ps). While the Bridge says Sumit's office rule is ON, a launch leaves 2 cores
+    free. Otherwise all cores are available.
+  - No watchdog and no caps; checkpointed per pass.
+
+## Setup correspondence
+- **The condition the published result runs at:** route 3's object, the BVP at the Kerr end on [0, w], in the same MN
+  condition as Step A, S2 and Option 0.
+- **The setting:** the same field header (Tier-2a-checked), the same Kerr spec (T_stop, nodes) and route 1's A2
+  settings. Only the jet order and w vary.
+
+## Order
+1. This registration → its hash to the Bridge.
+2. Development: d0_main.cpp, with K4 against r1_dev first.
+3. The build (stamped) → the hash of the code commit to the Bridge.
+4. Stage A → check-in.
+5. Stage B → the result note → Sumit, via the Bridge.
