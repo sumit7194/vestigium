@@ -12,7 +12,7 @@
 
 ## The code and certificates
 The code, specifications, outputs, the second-library checker and the independent field implementation are in the
-software record **vestigium [NEW VERSION]**, doi:[TO BE ASSIGNED] (all versions: doi:10.5281/zenodo.24602463).
+software record **vestigium v2026.12.01**, [software DOI: filled in the paper record] (all versions: doi:10.5281/zenodo.24602463).
 That record supplements this one.
 
 ## The claims in one paragraph

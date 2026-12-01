@@ -1,6 +1,7 @@
-# vestigium [NEW VERSION, DRAFT]: release notes (NOT released; for the Bridge's read and Sumit's decision)
+# vestigium v2026.12.01: chaotic geodesics in the Manko–Novikov spacetime, now at eight explicit β (computer-assisted proofs; AI-assisted)
 
-**DOI:** [to be assigned at release]. Concept DOI, all versions: 10.5281/zenodo.24602463. The previous version is
+**DOI:** this version's DOI is shown on its Zenodo record (a release cannot contain its own DOI). Concept DOI, all
+versions: [10.5281/zenodo.24602463](https://doi.org/10.5281/zenodo.24602463). The previous version is
 v2026.11.28, doi:10.5281/zenodo.24602464; its notes are in RELEASE_NOTES_v2026.11.28.md and still apply.
 
 ## New in this version
@@ -35,7 +36,8 @@ v2026.11.28, doi:10.5281/zenodo.24602464; its notes are in RELEASE_NOTES_v2026.1
 - **A paper comparison of routes** (ROUTES_COMPARISON_2026-11-30.md), and a float scan of t, t′, t″
   (FLOAT_SCAN_T_RESULT.md).
 - **A β-jet check** of the boundary-value solution: UNRESOLVED by its own fixed rule (JET_CHECK_X_RESULT.md).
-- **A registered, not yet run, measurement** for route 3 (ROUTE3_D0_PREREG.md).
+- **A registered measurement** for route 3 (ROUTE3_D0_PREREG.md). Its development code (capd/d0_main.cpp) and its
+  development-build controls are on record; no stage has run.
 - **Launch tooling:** tools/launch_guard.py and tools/guarded_launch.sh. No launch proceeds unless HEAD is the named
   commit and every file run is committed, with compiled programs admitted only by a build stamp. There is also
   tools/load_gate.sh.

@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 type: software
 title: "vestigium: computer-assisted proofs of chaotic geodesics in the Manko–Novikov spacetime (AI-assisted)"
-version: "v2026.11.28"
-date-released: "2026-11-28"
+version: "v2026.12.01"
+date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/sumit7194/vestigium"
-doi: "10.5281/zenodo.24602464"
+doi: "10.5281/zenodo.24602463"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24602464"
-    description: "Zenodo DOI of this version (v2026.11.28)"
+    description: "Zenodo DOI of the previous version (v2026.11.28); this version's DOI is on its Zenodo record"
   - type: doi
     value: "10.5281/zenodo.24602463"
     description: "Zenodo concept DOI (all versions)"

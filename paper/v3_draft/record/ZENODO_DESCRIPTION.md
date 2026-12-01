@@ -55,7 +55,7 @@
 - All checks described as independent were done by separate AI sessions or systems, not by human peer review. No
   external expert has yet read the proofs.
 
-**Code and certificates:** vestigium [NEW VERSION], doi:[TO BE ASSIGNED] (all versions 10.5281/zenodo.24602463).
+**Code and certificates:** vestigium v2026.12.01, [software DOI: filled in the paper record] (all versions 10.5281/zenodo.24602463).
 Version 2's runs are in v2026.11.28, doi:10.5281/zenodo.24602464.
 
 ## Keywords
@@ -65,7 +65,7 @@ homoclinic orbit; Smale horseshoe; topological entropy; Melnikov method; AI-assi
 ## Related identifiers
 | Relation | Identifier | Resource |
 |---|---|---|
-| isSupplementedBy | [NEW software DOI] | Software (vestigium, new version) |
+| isSupplementedBy | [software DOI: filled in the paper record] | Software (vestigium v2026.12.01) |
 | isNewVersionOf | 10.5281/zenodo.24659743 | This preprint, version 2 |
 | cites | 10.1103/PhysRevD.77.024035 | Gair, Li & Mandel 2008 (MN metric form) |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 (the Carter constant) |

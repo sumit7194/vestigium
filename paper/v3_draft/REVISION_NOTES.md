@@ -114,14 +114,14 @@ Bridge. Both read MINOR FIXES.
   - **GMP 6.3.0:** gmplib.org was unreachable (HTTP 000) on 2026-12-01, as on 2026-11-29, so its citation request could
     not be checked. The version stays listed without a citation, as in v2.
 
-## Placeholders, filled only at publication
-- The new software version tag, its DOI and its date:
-  - mn_chaos.tex's Software bibitem ("NEW RELEASE TAG AND DOI TO BE ASSIGNED");
-  - SUMMARY.tex ("doi:10.5281/zenodo.NEW");
-  - record/README.md and record/ZENODO_DESCRIPTION.md ("[NEW VERSION]", "[TO BE ASSIGNED]");
-  - CITATION.cff (version, doi, date-released);
-  - the release-notes filename.
-- The version lines ("Version 3 (DRAFT)") get the real date. The record's SHA256SUMS.txt is recomputed.
+## Placeholders (state at the software release v2026.12.01)
+- **Merged to main and tagged v2026.12.01** (Sumit's go, 2026-12-01). A release cannot contain its own DOI, so inside
+  this folder the software DOI reads "[software DOI: filled in the paper record]" in these places:
+  - mn_chaos.tex (the Software bibitem);
+  - SUMMARY.tex, where it reads "(DOI in the paper record)" to keep the page count at one;
+  - record/README.md, record/ZENODO_DESCRIPTION.md and record/REFEREE_GUIDE.md.
+- **The paper record (preprint v3) carries the filled DOI.** Its version lines ("Version 3 (DRAFT)") and
+  SHA256SUMS.txt are finalised there too.
 
 ## Packet status
 - **(b) REFEREE_GUIDE:** a §1b "Theorem 3" section, with the measured pass timings (fp 6.5–7.8 min, cone 4.7–5.8 min,

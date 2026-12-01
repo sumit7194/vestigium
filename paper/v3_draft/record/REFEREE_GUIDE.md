@@ -3,8 +3,7 @@
 **Version 3 (DRAFT, not published).** For: S. Pal, "Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and
 a Melnikov theorem (AI-assisted)".
 
-All paths are relative to the software record vestigium [NEW VERSION TAG; DOI to be assigned at release] (the GitHub tag of
-the same name). Theorems 1 and 2 are unchanged from version 2 (vestigium v2026.11.28, doi:10.5281/zenodo.24602464). Unless stated otherwise, they live under `qsim/mn_homoclinic_spike/` (written below as `S/`).
+All paths are relative to the software record vestigium v2026.12.01 ([software DOI: filled in the paper record]; the GitHub tag v2026.12.01). Theorems 1 and 2 are unchanged from version 2 (vestigium v2026.11.28, doi:10.5281/zenodo.24602464). Unless stated otherwise, they live under `qsim/mn_homoclinic_spike/` (written below as `S/`).
 
 **A reading note.** In these files, "registered" or "PREREG" means *decision rules and expected outcomes written and
 committed before the computation*. "Non-author read" means *a check by a separate AI session*, **not** human peer
