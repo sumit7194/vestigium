@@ -668,3 +668,22 @@ one core, so it needs the gate. Where A10 is stricter than A6/A8, A10 wins. Noth
   not been done)."
 - The PREREG:123 correction (≤ 17% at β = 1e-2, ≤ 6.8% at 3/100) is accepted as triaged.
 - **The spike closes** at ≈ 19.7 of ≈ 20 core-h. Nothing more runs. Tier 2 and the push are Sumit's.
+
+## Erratum to A11 step 4 and A12.3 step 4 (appended 2026-12-01; found by the preprint-v3 cold read; no result changes)
+- **The gap.** Step 4 of A11 takes Γ as the component of W ∩ A, with W the LOCAL unstable manifold, and then uses
+  "P maps the arc [p\*, e] onto an arc of W". But P maps W into the global W^u(p\*), not necessarily into W. So
+  "P([p\*, e]) ⊂ Γ" does not follow as written. A12.3's step 4 inherits the same gap ("As in A11, P(Γ_{t₀}) ⊂ Γ").
+- **The repair, checked step by step:**
+  - Let Γ be the connected component, in the intrinsic topology of the immersed manifold W^u(p\*), of W^u(p\*) ∩ A
+    containing p\*. It is non-trivial, because the local unstable manifold near p\* lies in A. By step 3 it is a graph
+    over u.
+  - If Γ ended (on one side) at e with t = |e_u − u\*| < δ\*, then every y = P(x), x ∈ [p\*, e], lies in B by the
+    choice of δ\*. Its preimage x is in A, so y ∈ A.
+  - So P([p\*, e]) is a connected subset of W^u(p\*) ∩ A containing p\*. Hence it lies in Γ.
+  - P(e) lies on the same side as e: on K, (MΔ)_u has the sign of Δu, because a_min > |b|_max L. And it is at
+    u-distance ≥ μt > t. That is a contradiction.
+  - In A12.3 the same holds with P(Γ_{t₀}) ⊂ W^u(p\*) ∩ A connected and containing p\*. No sign argument is needed
+    there, because the degree argument already gives the full disc of radius μt₀.
+- **No numerical hypothesis, constant or result changes.** S2, control (iv) and Option 0 use exactly the lemma's
+  stated hypotheses and conclusion.
+- The preprint v3 draft carries the repaired proof (branch preprint-v3-packet).

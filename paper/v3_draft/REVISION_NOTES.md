@@ -29,8 +29,14 @@ Bridge. Both read MINOR FIXES.
    - **Table 2 (new):** per β, x_w with |w_β − (x_w, 0)|∞ ≤ 1.1e−19, L_c, δ\*, and BVP Y, Z, r;
    - **Table 3:** per β, v_x, v_px, x_p and the relative width of t.
    - Every printed value is rounded in the safe direction: enclosures outward, upper bounds up, δ\* down.
-3. **The cone lemma's proof is now in the paper**, after Lemma 2. It is transcribed from PREREG.md A11, with the wording
-   fix adopted at its non-author read (A12): "the contrapositive of (1)" replaces "M⁻¹ maps K^c into K^c".
+3. **The cone lemma's proof is now in the paper**, with its step (3) repaired after the cold re-read.
+   - Γ is now the component of W^u(p\*) ∩ A in the intrinsic topology, not of the local W ∩ A. That is because P maps W
+     into W^u(p\*), not into W.
+   - The same-side clause is stated explicitly.
+   - The same gap is in the record (A11 and A12.3), now with an appended erratum in PREREG.md; no constant or result
+     changes.
+   - It sits after Lemma 2, transcribed from PREREG.md A11 with the wording fix adopted at A11's non-author read (A12):
+     "the contrapositive of (1)" replaces "M⁻¹ maps K^c into K^c".
 4. **Abstract:** one sentence on Theorem 3, and "the decision arithmetic of the first and third proofs".
 5. **Verification:**
    - The Arb re-check now covers Theorem 3. It is stated that it covers every decision made after integration on
@@ -66,6 +72,8 @@ Bridge. Both read MINOR FIXES.
 
   - The caption states the convention.
 - **Theorem 1's text:**
+  - the fixed-point radius is printed as the certified value 1.000…01e−19 (also in Theorem 3's proof), and the BVP radius
+    as the certified 1.197452…e−14, with uniqueness in that ball (it was "r = 1.20e−14: a unique solution");
   - Z = 3.42e−4 → 3.43e−4;
   - v_x ∈ [1.12449, 1.13004]e7 → [1.12448, 1.13004]e7;
   - v_px [−3.58821, −3.58821]e11 → [−3.58822, −3.58821]e11;
@@ -74,7 +82,8 @@ Bridge. Both read MINOR FIXES.
 - **The proof of Theorem 2:**
   - The float slopes t/β were printed without their minus signs (−1.0119e−3, −1.0419e−3).
   - The ~0.5% offset of the second from the rigorous enclosure is now explained: single float runs carry an absolute
-    noise of ≈ 4e−7 in t (measured by repeated runs, FLOAT_SCAN_T_RESULT.md), about 1% of |t| at β = 3e−2.
+    noise of ≈ 4e−7 in t (measured by repeated runs, FLOAT_SCAN_T_RESULT.md), about 1% of |t| at β = 3e−2. The second
+    value lies 0.26% beyond the edge of the rigorous enclosure (0.5% from its midpoint).
 - **SUMMARY:** Kerr "finds no chaos" → "finds no certified transversality".
 
 ## References added or completed (cite-everything rule): how each was verified

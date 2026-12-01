@@ -5,7 +5,7 @@
 ## Files in this record
 | File | What it is |
 |---|---|
-| `mn_chaos.pdf` | The paper (7 pages): the theorems, the method, the verification and the limits. |
+| `mn_chaos.pdf` | The paper (8 pages): the theorems, the method, the verification and the limits. |
 | `SUMMARY.pdf` | A one-page plain-language summary for non-specialists. |
 | `REFEREE_GUIDE.md` | Which file in the software record proves which claim, the order to check them, the expected output lines and the run times. |
 | `SHA256SUMS.txt` | SHA-256 checksums of the files above. |

@@ -1,5 +1,8 @@
 # Zenodo preprint record, version 3: DRAFT metadata (for the coordinator's read and Sumit's decision; NOT uploaded)
 
+> **Working file.** This heading and this note are NOT part of the upload. Upload only the fields below, from
+> "Resource type" through "Related identifiers".
+
 **Resource type:** Publication / Preprint
 **Title:** Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)
 **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
@@ -73,3 +76,9 @@ homoclinic orbit; Smale horseshoe; topological entropy; Melnikov method; AI-assi
 | cites | 10.1007/BF02096667 | Moeckel 1992 |
 | cites | 10.1088/0264-9381/9/12/004 | Bombelli & Calzetta 1992 |
 | cites | 10.1088/0951-7715/9/1/001 | Delshams & Ramírez-Ros 1996 |
+| cites | 10.1016/j.jde.2023.03.053 | Capiński, Kepley & Mireles James, J. Differential Equations 366 (2023) 132–191 (the journal version of arXiv:2205.03922) |
+| cites | 10.1103/PhysRevD.67.084027 | Mino 2003 (Mino time) |
+| cites | 10.1007/s102080010025 | Zgliczyński 2002 (the C¹-Lohner algorithm) |
+| cites | 10.1103/PhysRevD.81.124005 | Lukes-Gerakopoulos, Apostolatos & Contopoulos 2010 |
+| cites | 10.1142/S0218127411029768 | Contopoulos, Lukes-Gerakopoulos & Apostolatos 2011 |
+| cites | 10.1088/0264-9381/14/5/026 | Letelier & Vieira 1997 |

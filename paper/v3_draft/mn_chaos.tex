@@ -93,7 +93,7 @@ has positive topological entropy.
 Theorem~\ref{thm:3} is a statement at the eight listed values only. It does not imply transversality for any
 other $\beta$, nor for every $\beta$ in an interval. Away from the listed values only Theorem~\ref{thm:2} applies,
 and only on $0<|\beta|<\beta_0$ with $\beta_0$ not computed, so it need not reach between or beyond them. The values
-sample both signs over one and a half decades, down to $|\beta|=10^{-3}$, where the certified slope also checks
+sample both signs over one and a half decades, down to $|\beta|=10^{-3}$, where the certified slope is consistent with
 Theorem~\ref{thm:2}'s $t'(0)$ (Section~\ref{sec:thm3}); an interval of $\beta$ would need enclosures uniform in
 $\beta$, which we leave open.
 \end{remark}
@@ -105,7 +105,7 @@ $T_pW^s$ is spanned by $Rv=(v_x,-v_{p_x})$; hence $W^u\pitchfork W^s$ at $p$ if 
 \end{lemma}
 
 \section{Proof of Theorem~\ref{thm:1}: method}\label{sec:thm1}
-\emph{Fixed point.} A Newton--Krawczyk argument~\cite[Thm.~30]{CKMJ} for $P(w)-w$ on a ball of radius $10^{-19}$ gives
+\emph{Fixed point.} A Newton--Krawczyk argument~\cite[Thm.~30]{CKMJ} for $P(w)-w$ on a ball of radius $r=1.000\ldots01\cdot10^{-19}$ (certified value) gives
 $Y=1.55\cdot10^{-21}$, $Z=2.89\cdot10^{-8}$, $Zr-r+Y<0$. The enclosed derivative has trace $26.7986\ldots$ and
 determinant $1$, so the eigenvalues are $\lambda_u\approx26.76$ and $\lambda_u^{-1}$.
 
@@ -130,10 +130,13 @@ contrapositive of (1), $x_n-x'_n\notin K$ implies $x_{n+1}-x'_{n+1}\notin K$, an
 $|\Delta u|<|\Delta s|/L$, so $|\Delta s_n|\le\nu|\Delta s_{n+1}|$. If $x-x'\notin K$, then $|\Delta s|$ would grow by
 $1/\nu>1$ at every backward step, contradicting $|\Delta s|\le2\delta$; so $x-x'\in K$, and $A$ lies in an
 $L$-Lipschitz graph over $u$. (3) By (1)--(2), $p^*$ is hyperbolic ($|\lambda_u|\ge\mu>1$, $|\lambda_s|\le\nu<1$), and
-its local unstable manifold $W$ is a $C^1$ curve whose points near $p^*$ lie in $A$. Let $\Gamma$ be the component of
-$W\cap A$ containing $p^*$, and suppose it ended at $e$ with $t=|e_u-u^*|<\delta^*$. Each point $y=P(x)$, $x$ on the
-arc $[p^*,e]$, satisfies $|y_u-u^*|\le\kappa t$ and $|y_s-s^*|\le L\kappa t$, so $y\in B$ by the choice of
-$\delta^*$, and $y\in A$. Hence $P([p^*,e])\subset\Gamma$; but it reaches $u$-distance $\ge\mu t>t$, a contradiction.
+its local unstable manifold is a $C^1$ curve whose points near $p^*$ lie in $A$. Let $\Gamma$ be the connected component,
+in the intrinsic topology of the immersed curve $W^u(p^*)$, of $W^u(p^*)\cap A$ containing $p^*$; it is a non-trivial
+arc, and a graph over $u$ by (2). Suppose it ended on one side at $e$ with $t=|e_u-u^*|<\delta^*$. Each point
+$y=P(x)$, $x$ on the arc $[p^*,e]$, satisfies $|y_u-u^*|\le\kappa t$ and $|y_s-s^*|\le L\kappa t$, so $y\in B$ by the
+choice of $\delta^*$; its preimage $x$ lies in $A$, so $y\in A$. Thus $P([p^*,e])$ is a connected subset of
+$W^u(p^*)\cap A$ containing $p^*$, hence lies in $\Gamma$. But $P(e)$ is on the same side as $e$ (since
+$a_{\min}>|b|_{\max}L$, $(M\Delta)_u$ has the sign of $\Delta u$ on $K$) at $u$-distance $\ge\mu t>t$, a contradiction.
 So $\Gamma$ covers $|u-u^*|\le\delta^*$, and $h$ is $C^1$ with $|h'|\le L$ by (2).
 \end{proof}
 
@@ -163,8 +166,8 @@ bounds up, the reach $\delta^*$ down, enclosures outward); full enclosures are i
 \emph{Symmetric half boundary-value problem.} We solve for $(u,z_1,\dots,z_8)\in\R^{17}$ such that the point of
 $W^u_{\rm loc}$ with unstable coordinate $u$ is mapped by $P$ through the nodes $z_1,\dots,z_8$ to a point on
 $\{p_x=0\}$ ($m=9$ maps; the last includes a long excursion to the outer turning point). A Newton--Krawczyk argument
-uniform over the manifold's enclosure gives $Y=7.84\cdot10^{-16}$, $Z=3.43\cdot10^{-4}$, radius $r=1.20\cdot10^{-14}$:
-a unique solution, hence the point $p$ of Theorem~\ref{thm:1}.
+uniform over the manifold's enclosure gives $Y=7.84\cdot10^{-16}$, $Z=3.43\cdot10^{-4}$, and the certified
+radius $r=1.197452\ldots\cdot10^{-14}$: a unique solution in that ball, hence the point $p$ of Theorem~\ref{thm:1}.
 
 \emph{Transversality.} Pushing the unstable tangent (with its cone uncertainty) through the certified derivatives of the
 nine maps gives
@@ -187,7 +190,7 @@ Section~\ref{sec:thm1}, unchanged. Two things differ from Theorem~\ref{thm:1}'s 
 $m=9$ (it was chosen adaptively there, and was also $9$), and the floating-point starting data (approximate fixed
 point, frame and nodes) are recomputed at each $\beta$. The program was rebuilt from
 the same source and, before any new value was run, reproduced the dumped enclosures of Theorem~\ref{thm:1} bit for bit.
-At each $\beta\in B_8\setminus\{3/100\}$ the fixed point is certified with radius $10^{-19}$
+At each $\beta\in B_8\setminus\{3/100\}$ the fixed point is certified with radius $1.000\ldots01\cdot10^{-19}$
 ($Y\le1.3\cdot10^{-21}$, $Z\le1.8\cdot10^{-8}$), the cone lemma with $\mu\ge26.82$, $\nu\le0.83$,
 $L_c\in[1.03,1.11]\cdot10^{-2}$ and $\delta^*\in[3.70,3.73]\cdot10^{-11}$, and the symmetric half boundary-value
 problem with $Y\le7.1\cdot10^{-16}$, $Z\le3.2\cdot10^{-4}$ and $r\le1.1\cdot10^{-14}$ (per value in
@@ -215,7 +218,8 @@ $1/100$ & $2.76152038473547621958$ & $1.090\cdot10^{-2}$ & $3.725\cdot10^{-11}$ 
 \bottomrule
 \end{tabular}
 \caption{Theorem~\ref{thm:3}, the certificates: $|w_\beta-(x_w,0)|_\infty\le1.1\cdot10^{-19}$; constants rounded in the safe
-direction (upper bounds up, $\delta^*$ down). $\beta=3/100$ is Table~\ref{tab:cert}.}
+direction (upper bounds up, $\delta^*$ down; BVP $r$ is rounded up, so it bounds where the solution lies, while
+uniqueness is certified in the exact radius given in the record). $\beta=3/100$ is Table~\ref{tab:cert}.}
 \label{tab:thm3a}
 \end{table}
 
@@ -261,7 +265,8 @@ with $r_t$ the outer turning radius; numerically $t'(0)\approx-1.003\cdot10^{-3}
 $t(\beta)\neq0$ for small $\beta\neq0$, and Lemma~\ref{lem:A1} gives transversality. As checks: floating-point slopes
 $t/\beta=-1.0119\cdot10^{-3}$ ($\beta=10^{-2}$) and $-1.0419\cdot10^{-3}$ ($3\cdot10^{-2}$) extrapolate to within
 $0.6\%$ of $t'(0)$ (single float runs, with an absolute noise of about $4\cdot10^{-7}$ in $t$, about $1\%$ of $|t|$ at
-$\beta=3\cdot10^{-2}$, which is why the second lies $0.5\%$ outside the rigorous enclosure that follows), the rigorous slope at $\beta=3/100$ from Theorem~\ref{thm:1} is $t\in[-3.1494,-3.1338]\cdot10^{-5}$,
+$\beta=3\cdot10^{-2}$, which is why the second lies $0.26\%$ beyond the edge of the rigorous enclosure that follows,
+$0.5\%$ from its midpoint), the rigorous slope at $\beta=3/100$ from Theorem~\ref{thm:1} is $t\in[-3.1494,-3.1338]\cdot10^{-5}$,
 and a separate AI system derived the same constant independently from the discrete-map form of the Melnikov
 method~\cite{DRR}.
 
