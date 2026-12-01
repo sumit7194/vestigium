@@ -72,7 +72,7 @@ homoclinic orbit; Smale horseshoe; topological entropy; Melnikov method; AI-assi
 | cites | 10.1088/0264-9381/9/11/013 | Manko & Novikov 1992 (the MN metric) |
 | cites | 10.1090/conm/198/02519 | Robinson 1996 (Melnikov method for autonomous Hamiltonians) |
 | cites | arXiv:2205.03922 | Capiński, Kepley & Mireles James, "Computer assisted proofs for transverse collision and near collision orbits in the restricted three body problem" (the validator control) |
-| cites | arXiv:2010.07097 | Kapela, Mrozek, Wilczak & Zgliczyński (CAPD::DynSys) |
+| cites | 10.1016/j.cnsns.2020.105578 | Kapela, Mrozek, Wilczak & Zgliczyński, CAPD::DynSys, Commun. Nonlinear Sci. Numer. Simul. 101 (2021) 105578 (the journal DOI, as in the published record) |
 | cites | 10.1007/BF02096667 | Moeckel 1992 |
 | cites | 10.1088/0264-9381/9/12/004 | Bombelli & Calzetta 1992 |
 | cites | 10.1088/0951-7715/9/1/001 | Delshams & Ramírez-Ros 1996 |
