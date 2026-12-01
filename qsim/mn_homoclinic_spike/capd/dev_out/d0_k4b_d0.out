@@ -1,0 +1,4 @@
+RUN k4 spec d0_specs/k4b_set_D5cnode1.spec field mn prec 128 torder 15 tol 1.0e-14
+R3 OVERRIDE (K4 only)
+COVERAGE REFUSED ; sup|t_a| 2.8982e-09 sup|t_b| 2.2446e-18 ball 1.0001e-15 ; r3 1.9344e-10 2.3177e-10 5.0001e-09
+RESULT d0 REFUSED (coverage)

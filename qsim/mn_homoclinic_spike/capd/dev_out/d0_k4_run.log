@@ -1,0 +1,13 @@
+== K4a r1_dev 2026-12-01 09:25:13
+rc 0
+== K4a d0 2026-12-01 09:38:40
+rc 0
+== K4b d0 2026-12-01 09:52:40
+rc 3
+== compare 2026-12-01 09:52:40
+rc 0
+K4b D3 row 1 idx 012 c3cmp [-7.632347e+03, -4.238747e+03] d0 MISSING -> DISJOINT
+K4b D3 row 1 idx 022 c3cmp [3.415477e+03, 1.297008e+04] d0 MISSING -> DISJOINT
+K4 entries: K4a 18, K4b 12 ; disjoint or missing 12
+K4 FAIL
+K4 DONE 2026-12-01 09:52:40
