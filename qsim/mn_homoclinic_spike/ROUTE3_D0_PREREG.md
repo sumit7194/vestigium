@@ -362,7 +362,7 @@ Committed BEFORE any of the runs below. Append-only; A2's other text, every gate
   per-component time series, with t and h at each crossing, J2's full series included, all DESCRIPTIVE; then this
   grade. Then pause-and-ask, as A2.
 
-## Amendment D1 (2026-12-02, ≈ 00:45 IST, the Bridge's ruling on the diag pass): a DIAGNOSIS, not a fix. Registered before any D1 run
+## Amendment D1 (2026-12-02, ≈ 00:05 IST, the Bridge's ruling on the diag pass): a DIAGNOSIS, not a fix. Registered before any D1 run
 - **Why.** The A2 diag pass (ffcfaff) errored at t = 41.479 of 375.63. Its affine part stayed at the genuine width,
   and its non-affine excess grew from step 1 at a ln-rate of 0.12–0.17 per unit t. In a Lohner set the remainder is
   carried by the flow's Jacobian. So even with no wrapping at all, a C⁰ remainder grows like σ_max(DΦ) along the orbit.
