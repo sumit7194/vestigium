@@ -204,3 +204,66 @@ On the Bridge's rulings of 2026-12-01; this file's text above is unchanged.
   - load checked at launch (uptime + ps). The office rule is ON (since 10:17), so A-1 launches only if the fleet stays at
     ≤ 8 of 10 busy cores with it; otherwise it is held and the Bridge told. Once running, it continues if the rule
     changes.
+
+## Amendment A2 (2026-12-01, before any further run): instrument d0_main (option B′, Sumit's word via the Bridge, 17:05)
+- **Why.** A-1's order-2 set pass at node 8 stopped on "sqrt(x) – domain error" for x² − 1 + y² ∈ [−0.66, 50.59]
+  (ROUTE3_D0_RESULT.md, 8b9d5bd). The float probe (933d4bf) found the genuine image of S(1e−2) ≤ 7.6e−3 wide all
+  along the return: no transient, and nearly affine. So CAPD's enclosure is about 1000× the genuine variation. A2
+  finds which enclosure balloons, and when. It is DIAGNOSTIC ONLY.
+- **What is added to d0_main (no change to any computed quantity in the existing modes):**
+  1. **Mode `diag`:** one set pass at order nset[0] over the registered set S, the same as A-1's set pass, through
+     the same phiJet. The time map runs in CAPD's dense-output mode (stopAfterStep), which returns after each
+     accepted step and resumes with the SAME step sequence. After every step it prints a WID line:
+     - t and the step h;
+     - **hull:** the C⁰ hull width per component (x, y, p_x, p_y);
+     - **aff:** the width of the affine image of the initial parallelepiped, Σ_j |mid(D)·B₅|_ij · 2r0_j, where D is
+       the set's first-order jet;
+     - **exc = hull − aff:** the non-affine part, i.e. the C⁰ remainder plus wrapping. CAPD's own r and B are
+       private, so this is the accessible measure of the C⁰ remainder;
+     - **J1 … Jn:** for each jet order k, the max width over its coefficients (rows 0–3) and that order's max |mid|.
+     - After the time map: the Poincaré step's return-time width, P's widths and the Poincaré jet widths per order
+       (WIDPOINCARE).
+     - No R, no T_q and no cost reading is taken from a diag pass.
+  2. **Checkpoints (the fix of A-1's deviation):**
+     - With `dump PREFIX`, every pass's jet (thin and each set order) is written EXACTLY (MPFR %Ra hex bounds of
+       every coefficient) to PREFIX_thin<n>.jet / PREFIX_set<n>.jet.
+     - With `load thin<n> FILE set<n> FILE …`, a pass is read back instead of computed. Every coefficient is
+       checked: the shape, every index, and the count.
+- **Controls before the diagnostic pass.** Each can fail, and all must behave as registered.
+  - K1–K6 and K4a/K4b are rerun on the rebuilt, new-stamped binary (capd/dev_out/d0v3/), with the same gates and
+    expectations as in A1.
+  - **K7 (round-trip, must be IDENTICAL):** K1 is run with `dump`, then with `load` of all four passes. Every output
+    line except RUN, PASS, LOADED and DUMPED must be byte-identical.
+  - **K7p (must DIFFER):** the same load, with one coefficient of the thin dump planted (K1's row-1 order-1 coefficient
+    set to 1). The outputs must differ. This shows the loaded jet is the one used.
+  - **K8 (dense output changes nothing, must be IDENTICAL):** `diag` on K4b's spec (MN node 1, order-3 set, multi-step).
+    Its SETDER n 3 lines must be byte-identical to K4b's from the normal k4 mode.
+- **The diagnostic pass.** One guarded run: `d0_main diag d0_specs/stageA1_w1e-2.spec`, which is A-1's spec (node 8,
+  w = 1e−2, order 2), on 1 core at nice 10, detached. It runs while the office rule's margin holds (≤ 8 of 10 busy
+  with it); otherwise it is held and the Bridge told. Estimate: ≈ 3–4 h, which is not a limit.
+- **Pre-stated conclusions.** "First to balloon" is the first quantity, in step order, to cross its threshold.
+  - **P1, C⁰ remainder:** exc_i ≥ aff_i for some i.
+    - Meaning: the non-affine part of the C⁰ set exceeds the genuine linear image. This is the Lohner representation
+      wrapping: the remainder box carried and re-wrapped step by step.
+    - Candidate-fix class (a hypothesis only): the set's policy or reorganisation, a doubleton representation, or
+      handling β as an interval parameter instead of a state.
+  - **P2, a jet order k:** w(J_k) ≥ mag(J_k), i.e. that order's enclosure is as wide as its largest value.
+    - Meaning: the C^n jet enclosure wraps first. CnRect2Set feeds the jet into the C⁰ part (A = φ + rem), so the C⁰
+      set may follow.
+    - Candidate-fix class: the jet's set representation or the Taylor order.
+  - **P3, affine growth:** aff ≥ 7.6e−2 in x or y, i.e. 10× the probe's max genuine width.
+    - Meaning: the derivative midpoints disagree with the float probe, a model mismatch.
+    - That is reported as such, and nothing is concluded about wrapping.
+  - **P4, nothing balloons before the error:** hull, exc and the jets stay under their thresholds up to the last
+    printed step, and then the error occurs.
+    - Meaning: the failure is inside a step (the a priori enclosure, or the field evaluated over [t, t + h]), not in
+      the carried set.
+    - Candidate-fix class: step control or the enclosure method.
+  - **"When":** the t of the first crossing, and of the WID line where hull first reaches 1 in x.
+  - **If the pass COMPLETES:** that contradicts A-1's error under the same step sequence. It is reported as a
+    reproducibility discrepancy, and nothing else is concluded until it is understood.
+- **Stop rule.** If the diag pass errors again, the WID print up to the error IS the deliverable; there is no rerun.
+- **After the pass.** Report to the Bridge which enclosure balloons and where, plus a candidate fix as a hypothesis.
+  Then pause-and-ask: no fix is coded and no Stage A run starts without the Bridge's word.
+- **What does NOT change:** every measured quantity, gate, control expectation, reading, Stage B branch, the 12 core-h
+  pause-and-ask and the stop date (2026-12-12, pause-only). The diag pass's core-hours count toward D0's spend.

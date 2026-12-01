@@ -20,6 +20,10 @@
 //        d0_main covercheck SPEC   (the coverage gate alone: K5 a linear centre must be ACCEPTED; K6 a planted nonlinear term must be REFUSED)
 //        d0_main nanplant SPEC     (control K3p: a NaN planted in the Poincare jet must be REFUSED by the finiteness rule)
 //        d0_main k4 SPEC           (control K4: the order-2/3 thin and set derivatives of Phi, printed for comparison with r1_dev)
+//        d0_main diag SPEC         (amendment A2, DIAGNOSTIC ONLY: one set pass at order nset[0] with per-step width prints
+//                                   (WID lines) along the return; no R and no cost reading is taken from it)
+// Checkpoints (amendment A2): every pass's jet is written exactly (MPFR %Ra hex bounds) to <dump>_<thin|set><n>.jet when the
+// spec has 'dump PREFIX'; 'load thin<n> FILE set<n> FILE ...' reads a pass back instead of computing it (LOADED line).
 // No watchdog, no caps (no-hard-caps rule).
 #include "capd/capdlib.h"
 #include "capd/mpcapdlib.h"
@@ -56,6 +60,11 @@ static std::string ee(const MpInterval& x) { R m = x.mid().leftBound(); char* s 
 static std::string up(const MpInterval& x) { char* s = nullptr; R h = x.rightBound(); mpfr_asprintf(&s, "%.4RUe", h.*RepAccess::rep); std::string o(s); mpfr_free_str(s); return o; }
 static MpInterval mag(const MpInterval& a) { R l = a.leftBound(), h = a.rightBound(); if (l < 0) l = -l; if (h < 0) h = -h; return MpInterval(l > h ? l : h); }
 static MpInterval sym(const MpInterval& r) { return MpInterval(-r.rightBound(), r.rightBound()); }
+static double dU(const R& x) { return mpfr_get_d(x.*RepAccess::rep, MPFR_RNDU); }
+static double wid(const MpInterval& x) { R w = x.rightBound() - x.leftBound(); return dU(w); }
+static double amag(const MpInterval& x) { return dU(mag(x).rightBound()); }
+static std::string hexR(const R& x) { char* s = nullptr; mpfr_asprintf(&s, "%Ra", x.*RepAccess::rep); std::string o(s); mpfr_free_str(s); return o; }
+static R fromHex(const std::string& t) { R x; if (mpfr_set_str(x.*RepAccess::rep, t.c_str(), 0, MPFR_RNDN) != 0) throw std::runtime_error("bad hex in jet file: " + t); return x; }
 
 struct Spec { std::map<std::string, std::vector<std::string>> kv;
   Spec(const char* fn) { std::ifstream in(fn); if (!in) throw std::runtime_error("cannot open spec"); std::string ln;
@@ -94,6 +103,48 @@ struct Problem { bool kepler; int secCoord; capd::poincare::CrossingDirection di
 
 static std::vector<int> mpix(const capd::vectalg::Multipointer& m) { return std::vector<int>(m.begin(), m.end()); }
 
+// amendment A2 (diagnostic): per-step widths of the moving C^n set. hull = C0 hull width (x, y, px, py); aff = width of the
+// affine image of the initial parallelepiped, sum_j |mid(D) B5|_ij 2 r0_j (D = the set's first-order jet, mid); exc = hull - aff
+// (the non-affine part: C0 remainder plus wrapping; CAPD's own r, B are private, so this is the accessible measure);
+// J<k> = max width over the order-k jet coefficients (rows 0..3), with that order's max |mid| (mag).
+static bool g_diag = false;
+template <class SetT> static void widprint(const char* tag, long step, const MpInterval& t, double h, const SetT& s, const IM& B5, const IV& r0, int n) {
+  IV v = (IV)s; IM D = (IM)s; std::printf("WID %s step %ld t %.6f h %.3e hull", tag, step, dU(t.rightBound()), h);
+  double hull[4], aff[4];
+  for (int i = 0; i < 4; ++i) { hull[i] = wid(v[i]); std::printf(" %.3e", hull[i]); }
+  std::printf(" aff");
+  for (int i = 0; i < 4; ++i) { double a = 0; for (int j = 0; j < 5; ++j) { MpInterval c(0); for (int k = 0; k < 5; ++k) c += MpInterval(D[i][k].mid().leftBound()) * B5[k][j]; a += amag(c) * 2 * dU(r0[j].rightBound()); } aff[i] = a; std::printf(" %.3e", a); }
+  std::printf(" exc"); for (int i = 0; i < 4; ++i) std::printf(" %.3e", hull[i] - aff[i]);
+  const auto& J = s.currentSet();
+  for (int k = 1; k <= n; ++k) { double mw = 0, mm = 0; capd::vectalg::Multipointer m = J.first(k);
+    do { for (int i = 0; i < 4; ++i) { mw = std::max(mw, wid(J(m)[i])); mm = std::max(mm, amag(J(m)[i])); } } while (J.hasNext(m));
+    std::printf(" J%d w %.3e mag %.3e", k, mw, mm); }
+  std::printf("\n"); std::fflush(stdout);
+}
+// checkpoint: exact dump / load of a jet (all coefficients, value part included)
+static void dumpJet(const JetT& J, const std::string& fn) {
+  FILE* f = std::fopen(fn.c_str(), "w"); if (!f) throw std::runtime_error("cannot write " + fn);
+  std::fprintf(f, "JET dim %d degree %d\n", (int)J.dimension(), (int)J.degree());
+  for (int i = 0; i < (int)J.dimension(); ++i) std::fprintf(f, "C 0 - %d %s %s\n", i, hexR(J()[i].leftBound()).c_str(), hexR(J()[i].rightBound()).c_str());
+  for (int k = 1; k <= (int)J.degree(); ++k) { capd::vectalg::Multipointer m = J.first(k);
+    do { std::string t; for (int x : mpix(m)) t += std::to_string(x);
+      for (int i = 0; i < (int)J.dimension(); ++i) std::fprintf(f, "C %d %s %d %s %s\n", k, t.c_str(), i, hexR(J(m)[i].leftBound()).c_str(), hexR(J(m)[i].rightBound()).c_str()); } while (J.hasNext(m)); }
+  std::fprintf(f, "END\n"); std::fclose(f);
+}
+static JetT loadJet(const std::string& fn, int n) {
+  std::ifstream in(fn); if (!in) throw std::runtime_error("cannot open " + fn); std::string w; int dim, deg; in >> w >> w >> dim >> w >> deg;
+  if (dim != 5 || deg != n) throw std::runtime_error("jet file shape mismatch: " + fn);
+  JetT J(5, 5, n); long cnt = 0, want = 5;
+  for (int k = 1; k <= n; ++k) { capd::vectalg::Multipointer m = J.first(k); do { want += 5; } while (J.hasNext(m)); }
+  while (in >> w && w == "C") { int k, i; std::string t, lo, hi; in >> k >> t >> i >> lo >> hi; MpInterval v(fromHex(lo), fromHex(hi));
+    if (k == 0) J()[i] = v; else { capd::vectalg::Multipointer m = J.first(k); bool found = false;
+      do { std::string u; for (int x : mpix(m)) u += std::to_string(x); if (u == t) { J(m)[i] = v; found = true; break; } } while (J.hasNext(m));
+      if (!found) throw std::runtime_error("jet file index not found: " + t); }
+    ++cnt; }
+  if (w != "END" || cnt != want) throw std::runtime_error("jet file incomplete: " + fn);
+  return J;
+}
+
 // the jet of Phi = P o L over the parallelepiped S = {um + C3 t : |t_i| <= r3_i} (thin when r3 = 0), degree n
 static JetT phiJet(const Problem& pb, int n, const IV& um, const IM& C3, const IV& r3, bool plantNaN, double& secs) {
   auto t0 = std::chrono::steady_clock::now();
@@ -110,12 +161,21 @@ static JetT phiJet(const Problem& pb, int n, const IV& um, const IM& C3, const I
   IV rem = (xm - c) + (DLU * C5 - B5) * r0;                                // L(um + C3 t) - c - B t, for every t (mean value)
   capd_proof::require_finite_all(rem, "lifted set remainder");
   capd::MpICnOdeSolver solver(f, pb.torder); solver.setAbsoluteTolerance(pb.tol); solver.setRelativeTolerance(pb.tol);
-  capd::MpICnTimeMap tm(solver); capd::MpCnRect2Set s(c, B5, r0, rem, n); MpInterval T = pb.Tstop; tm(T, s);
+  capd::MpICnTimeMap tm(solver); capd::MpCnRect2Set s(c, B5, r0, rem, n); MpInterval T = pb.Tstop;
+  if (g_diag) {                                                              // A2: dense output, the SAME steps as tm(T, s)
+    widprint("start", 0, MpInterval(0), 0.0, s, B5, r0, n); tm.stopAfterStep(true); long st = 0; double tp = 0;
+    do { tm(T, s); ++st; double tc = dU(tm.getCurrentTime().rightBound()); widprint("step", st, tm.getCurrentTime(), tc - tp, s, B5, r0, n); tp = tc; } while (!tm.completed());
+    tm.stopAfterStep(false); std::printf("WIDEND timemap steps %ld\n", st); std::fflush(stdout);
+  } else tm(T, s);
   IV cS = (IV)s; MpInterval sc = cS[pb.secCoord];                         // must be strictly on the approach side at Tstop
   bool ok = pb.dir == capd::poincare::MinusPlus ? sc.rightBound() < 0 : sc.leftBound() > 0;
   if (!ok) throw std::runtime_error("section coordinate at Tstop not certified on the approach side");
   capd::MpICoordinateSection section(5, pb.secCoord); capd::MpICnPoincareMap pm(solver, section, pb.dir);
   JetT phi(5, n); MpInterval rtt; IV P = pm(s, phi, rtt); JetT JP = pm.computeDP(phi);
+  if (g_diag) { std::printf("WIDPOINCARE return time w %.3e P w", wid(rtt)); for (int i = 0; i < 4; ++i) std::printf(" %.3e", wid(P[i]));
+    for (int k = 1; k <= n; ++k) { double mw = 0, mm = 0; capd::vectalg::Multipointer m = JP.first(k);
+      do { for (int i = 0; i < 4; ++i) { mw = std::max(mw, wid(JP(m)[i])); mm = std::max(mm, amag(JP(m)[i])); } } while (JP.hasNext(m));
+      std::printf(" JP%d w %.3e mag %.3e", k, mw, mm); } std::printf("\n"); std::fflush(stdout); }
   if (plantNaN) { capd::vectalg::Multipointer m1 = JP.first(1); R nan; mpfr_set_nan(nan.*RepAccess::rep); JP(m1)[pb.rows[0]] = MpInterval(nan, nan); }
   capd_proof::require_finite_all(P, "P");
   for (int k = 1; k <= n; ++k) { capd::vectalg::Multipointer m = JP.first(k); do { for (int i = 0; i < 5; ++i) capd_proof::require_finite(JP(m)[i], "P jet"); } while (JP.hasNext(m)); }
@@ -135,7 +195,7 @@ static MpInterval peval(const Poly& p, const MpInterval& s) { MpInterval r(0); f
 
 int main(int argc, char** argv) {
   capd::multiPrec::MpReal::setDefaultPrecision(128);
-  if (argc < 3) { std::cerr << "usage: d0_main {mn|kepler|coverplant|covercheck|nanplant|k4} SPEC\n"; return 2; }
+  if (argc < 3) { std::cerr << "usage: d0_main {mn|kepler|coverplant|covercheck|nanplant|k4|diag} SPEC\n"; return 2; }
   std::string mode = argv[1]; Spec S(argv[2]);
   try {
     bool kep = S.v("field")[0] == "kepler";
@@ -176,8 +236,23 @@ int main(int argc, char** argv) {
     int qthin = S.i("qthin"); std::vector<int> nset; for (auto& s_ : S.v("nset")) if (s_ != "none") nset.push_back(std::stoi(s_));
     IV z3(3); for (int i = 0; i < 3; ++i) z3[i] = MpInterval(0);
     double sec; bool plant = mode == "nanplant";
-    JetT JT = phiJet(pb, qthin, u0, C3, z3, plant, sec);
-    std::printf("PASS thin order %d wall %.1f s\n", qthin, sec); std::fflush(stdout);
+    std::map<std::string, std::string> loads; if (S.kv.count("load")) { auto& L_ = S.v("load"); for (size_t i = 0; i + 1 < L_.size(); i += 2) loads[L_[i]] = L_[i + 1]; }
+    std::string dump = S.kv.count("dump") ? S.v("dump")[0] : "";
+    if (mode == "diag") {                                                    // A2: one set pass with width prints; no R, no cost reading
+      g_diag = true; int nn = nset.at(0); JetT JS = phiJet(pb, nn, u0, C3, r3, false, sec);
+      std::printf("PASS diag set order %d wall %.1f s\n", nn, sec);
+      if (S.kv.count("printjet")) for (int a = 0; a < 2; ++a) for (int k = 1; k <= nn; ++k) { capd::vectalg::Multipointer m = JS.first(k);
+        do { std::vector<int> ix = mpix(m); bool in3 = true; for (int x : ix) if (x > 2) in3 = false; if (!in3) continue;
+          std::string t; for (int x : ix) t += std::to_string(x);
+          std::printf("SETDER n %d row %d idx %s %s\n", nn, a, t.c_str(), ee(JS(m)[pb.rows[a]] * MpInterval((double)m.factorial())).c_str()); } while (JS.hasNext(m)); }
+      if (dump != "") dumpJet(JS, dump + "_set" + std::to_string(nn) + ".jet");
+      std::printf("RESULT d0 diag DONE (diagnostic only: no reading)\n"); return 0;
+    }
+    JetT JT(5, 5, qthin); std::string tk = "thin" + std::to_string(qthin);
+    if (loads.count(tk)) { JT = loadJet(loads[tk], qthin); std::printf("LOADED thin order %d from %s\n", qthin, loads[tk].c_str()); }
+    else { JT = phiJet(pb, qthin, u0, C3, z3, plant, sec); std::printf("PASS thin order %d wall %.1f s\n", qthin, sec); }
+    if (dump != "") { dumpJet(JT, dump + "_" + tk + ".jet"); std::printf("DUMPED %s_%s.jet\n", dump.c_str(), tk.c_str()); }
+    std::fflush(stdout);
     if (mode == "k4" || S.kv.count("printjet")) {                            // true derivatives of the two output rows (K4)
       for (int a = 0; a < 2; ++a) for (int k = 1; k <= qthin; ++k) { capd::vectalg::Multipointer m = JT.first(k);
         do { std::vector<int> ix = mpix(m); bool in3 = true; for (int x : ix) if (x > 2) in3 = false; if (!in3) continue;
@@ -188,8 +263,11 @@ int main(int argc, char** argv) {
     std::vector<Poly> Tsum(2);                                               // per q we rebuild (q small)
     for (int nn : nset) {
       int q = nn - 1; if (q > qthin) throw std::runtime_error("set order exceeds thin order + 1");
-      JetT JS = phiJet(pb, nn, u0, C3, r3, false, sec);
-      std::printf("PASS set order %d wall %.1f s\n", nn, sec); std::fflush(stdout);
+      JetT JS(5, 5, nn); std::string sk_ = "set" + std::to_string(nn);
+      if (loads.count(sk_)) { JS = loadJet(loads[sk_], nn); std::printf("LOADED set order %d from %s\n", nn, loads[sk_].c_str()); }
+      else { JS = phiJet(pb, nn, u0, C3, r3, false, sec); std::printf("PASS set order %d wall %.1f s\n", nn, sec); }
+      if (dump != "") { dumpJet(JS, dump + "_" + sk_ + ".jet"); std::printf("DUMPED %s_%s.jet\n", dump.c_str(), sk_.c_str()); }
+      std::fflush(stdout);
       if (mode == "k4" || S.kv.count("printjet")) {
         for (int a = 0; a < 2; ++a) for (int k = 1; k <= nn; ++k) { capd::vectalg::Multipointer m = JS.first(k);
           do { std::vector<int> ix = mpix(m); bool in3 = true; for (int x : ix) if (x > 2) in3 = false; if (!in3) continue;
