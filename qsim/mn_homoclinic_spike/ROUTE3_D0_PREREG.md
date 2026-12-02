@@ -508,3 +508,48 @@ Committed BEFORE any of the runs below. Append-only; A2's other text, every gate
   - The Bridge's spend line is "about 16 core-h total".
 - **After D2:** the reading(s) go to the Bridge, which takes D1 + D2 to Neon as one consult on the fix. No fix is coded
   and no Stage A run starts until the Neon consult and the Bridge's word.
+
+## Amendment D2-W4 (written ≈ 06:55 IST 2026-12-02, after D2-W3 at 67204c4, before any W4 run): the W4 pass and the LAW reading
+
+The Bridge's ruling on D2-W3 (FAILS at t_f 135.45): W4 runs, as its own guarded launch at a clean HEAD, with the same
+binary (stamped at 604f12f) and the same load gate. This amendment is append-only and is committed before the launch.
+
+- **Why (the Bridge's).** With a seed of O(w²), a decade of w is a factor 100 in the seed. At W3's measured slope of
+  ln exc_x (≈ 0.057 per unit t), that is ln 100 / 0.057 ≈ 81 time units of extra reach. Base: the set is O(0.1) near
+  t 30–41. W3: hull_x crosses 0.1 at t 113.6, about 75–80 units later. W4 tests this law at a third point, and measures
+  the growth slope over t ≈ 100–200, a stretch no run has seen; segment design for fix 3 needs that slope. It also tests
+  Neon's claim 4 (w 1e−4 to 1e−3 should succeed); W3 already refutes it at 1e−3.
+- **Pass.** `d0_main diag d0_specs/d2_w1e-4.spec` (committed at 63630b3; w = 1/10000, same β̄ 1/200, centre polynomial
+  and nsub as W3), to the full T_stop. Harness `d2w4_run.sh`, outputs capd/dev_out/d2/d2_w4.{out,rc,read}, log d2w4_run.log.
+- **Reading (`d2w4_read.py`, synthetic self-test d2w4_read_test.py PASS).** t_x = t of the first WID step line with
+  hull_x ≥ 0.1; t_f as in D2's FAILS.
+  - **LAW HOLDS:** t_x ∈ [170, 220] AND t_f ∈ [185, 250].
+  - **LAW FAILS-LATE:** t_f > 250, or COMPLETES. The slope fell on the later orbit; subdivision is more viable than the
+    law says.
+  - **LAW FAILS-EARLY:** t_f < 185. The slope rose; segments must be shorter there.
+  - Mine, to close gaps in the rule: **LAW SPLIT** if t_f ∈ [185, 250] but t_x is outside [170, 220] or never reached;
+    **LAW UNREADABLE** if D2's reading is UNREADABLE. Bounds are inclusive.
+  - Descriptive (not a reading): the least-squares slope of ln exc_x over each 25-unit window from t 100 to t_x.
+- **My prediction (differs from the Bridge's centre; written before the run).**
+  - t_x ≈ 180 (range 165–195); t_f ≈ 205 (range 185–230); reading LAW HOLDS, with FAILS-EARLY the likelier miss.
+  - Basis:
+    - D1's W4 at t 35 had exc_x 1.36e−5, a factor 77 below W3's 1.05e−3 (not 100), so W4 needs
+      ln(0.1/1.36e−5) = 8.90 of growth from t 35, against W3's 4.56 (W3 averaged 0.058 per unit t from t 35 to t_x).
+      At 0.058 throughout, t_x ≈ 188.
+    - Early on, the smaller set grew faster: the 25–50 window slope was 0.126 for W4 (to t 35) against 0.075 for W3. And
+      the float's genuine ln σ_max rises over t 100–150 (window slopes 0.044, 0.027) where it fell over 42–101 (−0.033).
+      Both point earlier than 188, hence ≈ 180.
+    - t_f − t_x was 8.7 for the base (t_x 32.74, t_f 41.48) and 21.9 for W3. I take ≈ 25 (range 20–35).
+- **Spend.** The tally is 18.96 core-h before W4.
+  - **Registered estimate for W4: 6.0 h** (1 core; range 4–9 h). W3 took 5.85 h, nearly all in its blow-up tail
+    (495 of its 647 step lines in the last 0.51 time units), and the pre-tail steps cost ≈ 7 s each. If W4 COMPLETES
+    instead, about 1 h.
+  - Inform only, never a stop (the Bridge's mechanism): the harness prints a TALLY line every 30 min, and when W4's
+    wall passes 2 × 6.0 = 12.0 h, one INFORM line, then it carries on. The harness cannot message the Bridge itself, so
+    a line watcher (tools/watch_new.sh on d2w4_run.log) in my session relays the INFORM line to the Bridge. If my
+    session is closed, the line is still in the log.
+  - The harness was dry-run on a copy (fake binary, short timers): TALLY, one INFORM, rc capture and the reading all
+    behaved as written.
+- **After W4:** the reading goes to the Bridge, which takes D1 + D2 (W3 and W4) to Neon as one consult on the fix
+  (β-subdivision vs segmenting with Krawczyk vs a higher-order Taylor model in β). No fix is coded and no Stage A
+  starts until then.
