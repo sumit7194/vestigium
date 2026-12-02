@@ -19,5 +19,14 @@ R untracked .py beside a launched script: rc 7 (required 7), command ran: no -> 
 S python script, clean: rc 0 (required 0), command ran: yes -> ok
 T detach, allowed: rc 0 (required 0), PID printed and job ran -> ok
 U detach, refused: rc 7 (required 7), job did not run -> ok
-guard log lines:       21
+V no nice prefix: rc 7 (required 7), command ran: no -> ok
+W nice -n 5 (below 10): rc 7 (required 7), command ran: no -> ok
+X nice -n 9 (just below): rc 7 (required 7), command ran: no -> ok
+Y nice without -n: rc 7 (required 7), command ran: no -> ok
+Z nice -n with a non-integer: rc 7 (required 7), command ran: no -> ok
+AA nice -n 10 and nothing to run: rc 7 (required 7), command ran: no -> ok
+AB nice -n 10, clean: accepted: rc 0 (required 0), command ran: yes -> ok
+AC nice -n 15, clean: accepted: rc 0 (required 0), command ran: yes -> ok
+AD nice -n 10 but the script is dirty: rc 7 (required 7), command ran: no -> ok
+guard log lines:       24
 LAUNCH GUARD TESTS: ALL AS REQUIRED

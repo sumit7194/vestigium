@@ -6,6 +6,7 @@
 #                                  [--log GUARDLOG] -- command ...
 #   On OK:  with --detach, the command starts via tools/detach.sh (its own session; output appended to LOG) and its
 #           PID is printed. Without --detach, the command is exec'ed in DIR (so its PID is this process's).
+#   The command must begin "nice -n N", N >= 10, or it is refused before the guard runs.
 #   On refusal: exit 7, nothing started. Either way the guard's one line is printed and logged.
 emulate -L zsh
 G=${0:A:h}
@@ -21,6 +22,9 @@ while (( $# )) && [[ $1 != -- ]]; do
 done
 [[ $1 == -- ]] && shift
 (( $# )) || { echo "guarded_launch.sh: no command" >&2; exit 7; }
+# Fleet rule (the Bridge, 2026-12-02, after the O1 relaunch ran at nice 0): the command must begin "nice -n N", N >= 10.
+[[ $1 == nice && $2 == -n && $3 == <-> ]] && (( $3 >= 10 )) && (( $# >= 4 )) || {
+  echo "guarded_launch.sh: REFUSED, nothing started: the command must begin 'nice -n N' with N >= 10 (got: $*)" >&2; exit 7; }
 /usr/bin/python3 -I $G/launch_guard.py check $opts --cwd $CWD -- "$@" || exit 7
 if [[ -n $DET ]]; then
   exec /bin/bash $G/detach.sh $DET $CWD "$@"
