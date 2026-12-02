@@ -553,3 +553,77 @@ binary (stamped at 604f12f) and the same load gate. This amendment is append-onl
 - **After W4:** the reading goes to the Bridge, which takes D1 + D2 (W3 and W4) to Neon as one consult on the fix
   (β-subdivision vs segmenting with Krawczyk vs a higher-order Taylor model in β). No fix is coded and no Stage A
   starts until then.
+
+## Amendment D3 (written ≈ 07:45 IST 2026-12-02, after D2-W4 at 42b7e68 and the Bridge's grading of Neon's fix-choice read; before any D3 run)
+
+The Bridge's ruling: route 3 as registered looks BLOCKED (D2 and Neon agree). D0's projection goes to Sumit, and nothing is
+built beyond D0 without his word. First, three in-scope checks, with readings fixed here; then a one-page projection
+memo for Sumit, relayed by the Bridge.
+
+### Check 1: FLOAT, genuine sub-interval stretch against W4's excess growth (`d3_float.py`; self-test d3_float_test.py PASS)
+- The reference orbit and integrator are D1's (d1_float.py). For t1 ∈ {35, 50, 75, 100}:
+  - t1a is the last W4 WID step line with t ≤ t1, and tT is W4's T_stop line;
+  - S = σ_max(Φ_tT Φ_t1a⁻¹), the genuine stretch over [t1a, T_stop], maximised over directions;
+  - G = exc_x(tT)/exc_x(t1a), the CAPD W4 excess growth.
+- **Reading (the Bridge's), per t1:**
+  - **GENUINE** if S/2 ≤ G ≤ 2S;
+  - **WRAPPING** if G ≥ 10S;
+  - **IN BETWEEN** otherwise.
+  - The headline is t1 = 100.
+  - My sub-label, not a separate reading: "IN BETWEEN (BELOW)" when G < S/2. Excess growing less than the top stretch is
+    consistent with genuine stretch.
+- **Descriptive:**
+  - exc_x(T)/P_x, where P_x = (|M| exc(t1a))_x: linear box transport of the whole excess vector, with no injection and
+    no wrapping;
+  - the max over [t1a, T] of ln σ_max(Φ_t Φ_t1a⁻¹).
+- **Controls:**
+  - K-rep: Λ_full (t_ref 5.0625 → T_stop) equals D1's committed value to rel 1e−9;
+  - C-id: the identity transition at t1a has σ = 1 within 1e−12;
+  - C-symp: ≤ 1e−6 over the grid.
+  - Any control failing makes check 1 INVALID.
+- **My prediction (written before the run, from already-committed data only).**
+  - For a symplectic flow, ln S ≤ ln σ_max(Φ_t1) + ln σ_max(Φ_T). From D1's float grid, that bound is 5.19, 4.91, 3.51
+    and 3.73 for t1 = 35, 50, 75, 100.
+  - W4's measured ln G is 7.40, 6.13, 4.87 and 4.05.
+  - So G/S ≥ 9.1, 3.4, 3.9 and 1.38 already, before the run. Even at t1 = 100, the excess outgrows the largest genuine
+    stretch the bound allows.
+  - GENUINE at t1 = 100 needs ln S ≥ 3.36, within 0.37 of its bound. I expect S to fall well short of the bound.
+  - Prediction: **t1 = 100 IN BETWEEN** (G/S ≈ 3–10); t1 = 35 WRAPPING; t1 = 50 and 75 IN BETWEEN or WRAPPING.
+- **Run:** float only, minutes, 1 core, nice 10, via tools/guarded_launch.sh. Output in capd/dev_out/d3/.
+
+### Check 2: what pins the 2.3e−10 node ball (no run; a reading of D5d's committed output, capd/dev_out/d5c_ppd_kerr_1e-8.out, and r1_dev.cpp's bvp5)
+- The answer goes in the memo and is reported to the Bridge.
+- It must say which of the following pins the ball: this node, another node's contraction, a lemma constraint, or only
+  the point-proof construction. It must quote the KV lines and the code that set the radii.
+
+### Check 3 (optional): the swap test at w = 1e−4, C0 only. Runs ONLY if check 1's headline reads WRAPPING or IN BETWEEN
+- **Variants**, all built with CAPD's public API (`d0_main diag0` with a spec key `set0`, and `diagT` = T_stop so the
+  C0 pass runs the full return):
+  - V0: MpC0Rect2Set as in D1 (the default reorganisation factor 20). This is the baseline. W4 has no C0-only figure:
+    W4 ran the Cⁿ set, so the baseline must be run.
+  - V1: MpC0Rect2Set with setFactor(1e300). Reorganisation then never fires (CAPD's FactorPolicy, since r0 ≠ 0), so it
+    acts as NoReorganization.
+  - V2: MpC0Pped2Set.
+  - V3: MpC0TripletonSet.
+  - A variant the public API cannot build is reported NOT AVAILABLE. There is no rescue.
+- **Measure:** E_v = hull_x(T_stop) − g_x, with g_x = 1.511e−4 (W4's Cⁿ aff_x at T_stop, which matches the float to
+  0.1%). C0's own aff measure breaks at a reorganisation (D1 remark 4), so it is not used.
+- **Reading per V1–V3:**
+  - **HELPS** if E_v ≤ E_V0/10;
+  - **SOME** if E_V0/10 < E_v ≤ E_V0/2;
+  - **NO HELP** if E_v > E_V0/2;
+  - **FAILS** if the variant does not reach T_stop.
+- **Descriptive:** each E_v against W4's Cⁿ E (2.211e−2 − 1.511e−4).
+- **Control K-start:** each variant's start-line hull equals W4's to every printed digit (the same start set).
+- **Build:** the d0_main change (a templated widprint0 and the set0 key) is guard-built and stamped. It is committed
+  before any run, and only if check 1 triggers check 3.
+- **Estimate:** ≈ 5–10 min per variant, ≈ 0.7 h for all four. The Bridge's inform mechanism applies: one INFORM line at
+  2 × 0.7 = 1.4 h, inform only, never a stop.
+
+### Projection memo
+- One page, plain words, for Sumit via the Bridge. It covers:
+  - what D0 measured;
+  - the BLOCKED / PARTIAL / TAMED call for route 3 as registered;
+  - the restructured option(s), with a rough build cost;
+  - my recommendation.
+- No fix is built until Sumit's word.
