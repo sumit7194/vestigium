@@ -28,6 +28,10 @@
 //   'zeroseed 1' drops the lift remainder from the start set (NON-RIGOROUS: the set no longer encloses the lifted set).
 //   D3 check 3 key (diag0 only): 'set0 rect2|norg|pped2|trip' picks the C0 set: MpC0Rect2Set (default), MpC0Rect2Set with
 //   setFactor(1e300) (reorganisation never fires: no reorganisation), MpC0Pped2Set, MpC0TripletonSet. A SET0 line names it.
+// Option 1 (amendment O1) keys: 'setcn rect2|pped2' picks the C^n set (MpCnRect2Set, or MpCnPped2Set = CnRect2Set with the
+//   inverse-QR policy of MpC0Pped2Set); 'dread 1' adds the D / D' Taylor-model readings (REMD, REMDP, BALLD lines, and
+//   K1D lines on Kepler). Mode 'v8' (K-v8): from a thin order-2 jet, v_8 = D_8^-1 v_9 and D'_8 v_8 against D5d's VTERM 8
+//   (spec keys xprime, v9 = mid width pairs, vt8 = mid width pairs).
 // Checkpoints (amendment A2): every pass's jet is written exactly (MPFR %Ra hex bounds) to <dump>_<thin|set><n>.jet when the
 // spec has 'dump PREFIX'; 'load thin<n> FILE set<n> FILE ...' reads a pass back instead of computing it (LOADED line).
 // No watchdog, no caps (no-hard-caps rule).
@@ -43,6 +47,12 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+// option 1 (ROUTE3_D0_PREREG.md, amendment O1): the C^n doubleton with the inverse-QR (parallelepiped) policy and factor
+// reorganisation, i.e. the same policy as MpC0Pped2Set (D3 check 3), in CAPD's C^n set. Declared BEFORE proof_guard.h,
+// which poisons the bare template names; its scalar is MPFR (capd::MpIMatrix), and check_proof_object.sh still checks
+// the object for any double scalar.
+#include "capd/dynset/CnRect2Set.hpp"                                    // the template bodies: the library ships only its own policy instances
+typedef capd::dynset::CnRect2Set<capd::MpIMatrix, capd::dynset::FactorReorganization<capd::dynset::InverseQRPolicy<>>> MpCnPped2Set;
 #include "proof_guard.h"
 using capd::MpInterval; using capd::autodiff::Node; typedef capd::MpFloat R; typedef capd::MpIVector IV; typedef capd::MpIMatrix IM;
 typedef capd::MpIMap::JetType JetT;
@@ -113,7 +123,7 @@ static std::vector<int> mpix(const capd::vectalg::Multipointer& m) { return std:
 // affine image of the initial parallelepiped, sum_j |mid(D) B5|_ij 2 r0_j (D = the set's first-order jet, mid); exc = hull - aff
 // (the non-affine part: C0 remainder plus wrapping; CAPD's own r, B are private, so this is the accessible measure);
 // J<k> = max width over the order-k jet coefficients (rows 0..3), with that order's max |mid| (mag).
-static bool g_diag = false, g_diag0 = false, g_zeroseed = false; static std::string g_set0 = "rect2"; static bool g_hasT = false; static MpInterval g_diagT(0);
+static bool g_diag = false, g_diag0 = false, g_zeroseed = false; static std::string g_set0 = "rect2"; static std::string g_setcn = "rect2"; static bool g_hasT = false; static MpInterval g_diagT(0);
 template <class SetT> static void widprint(const char* tag, long step, const MpInterval& t, double h, const SetT& s, const IM& B5, const IV& r0, int n) {
   IV v = (IV)s; IM D = (IM)s; std::printf("WID %s step %ld t %.6f h %.3e hull", tag, step, dU(t.rightBound()), h);
   double hull[4], aff[4];
@@ -201,7 +211,9 @@ static JetT phiJet(const Problem& pb, int n, const IV& um, const IM& C3, const I
     throw std::runtime_error("diag0 needs diagT");
   }
   capd::MpICnOdeSolver solver(f, pb.torder); solver.setAbsoluteTolerance(pb.tol); solver.setRelativeTolerance(pb.tol);
-  capd::MpICnTimeMap tm(solver); capd::MpCnRect2Set s(c, B5, r0, rem, n); MpInterval T = (g_diag && g_hasT) ? g_diagT : pb.Tstop;
+  capd::MpICnTimeMap tm(solver); MpInterval T = (g_diag && g_hasT) ? g_diagT : pb.Tstop;
+  std::printf("SETCN %s\n", g_setcn.c_str()); std::fflush(stdout);
+  auto cnpass = [&](auto& s) -> JetT {                                       // option 1: the same pass for either C^n set type
   if (g_diag) {                                                              // A2: dense output, the SAME steps as tm(T, s)
     widprint("start", 0, MpInterval(0), 0.0, s, B5, r0, n); tm.stopAfterStep(true); long st = 0; double tp = 0;
     do { tm(T, s); ++st; double tc = dU(tm.getCurrentTime().rightBound()); widprint("step", st, tm.getCurrentTime(), tc - tp, s, B5, r0, n); tp = tc; } while (!tm.completed());
@@ -226,6 +238,10 @@ static JetT phiJet(const Problem& pb, int n, const IV& um, const IM& C3, const I
   JR() = P;
   secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
   return JR;
+  };
+  if (g_setcn == "rect2") { capd::MpCnRect2Set s(c, B5, r0, rem, n); return cnpass(s); }
+  if (g_setcn == "pped2") { MpCnPped2Set s(c, B5, r0, rem, n); return cnpass(s); }
+  throw std::runtime_error("setcn must be rect2|pped2");
 }
 
 // polynomials in s with interval coefficients
@@ -234,9 +250,65 @@ static Poly pmul(const Poly& a, const Poly& b) { Poly r(a.size() + b.size() - 1,
 static MpInterval pbound(const Poly& p, size_t from = 0) { MpInterval s(0); for (size_t k = from; k < p.size(); ++k) s += mag(p[k]); return s; }   // sup over [-1,1] of |sum_{k>=from}|
 static MpInterval peval(const Poly& p, const MpInterval& s) { MpInterval r(0); for (size_t k = p.size(); k-- > 0;) r = r * s + p[k]; return r; }
 
+// ---------------- option 1 (ROUTE3_D0_PREREG.md, amendment O1): Taylor models in s of the DERIVATIVES along the centre
+// D[r][j] = d Phi_r / d u_j (r in the two output rows, j in {a, b}) and D'[r][j] = d/dbeta D[r][j] along u(s) = u0 + y(s),
+// i.e. sum_c (d_c d_j Phi_r)(u(s)) u'_c(s) with u'(s) = (a'(beta), b'(beta), 1). For g = d^extra Phi_r:
+//   g(u(s)) = sum_{|alpha|<=q} d^alpha g(u0)/alpha! y(s)^alpha + sum_{|alpha|=q+1} d^alpha g(xi)/alpha! y(s)^alpha,
+// coefficients from the THIN jet, the Lagrange term from the SET jet over S (xi on the segment u0 -> u(s), inside S by
+// the coverage gate); part1 = the s-degree > q part of the first sum (bounded on [-1, 1]). D' = sum_c h_c u'_c with
+// h_c = d_c d_j Phi_r: the product with the exact polynomial u'_c is truncated at degree q, its tail bounded and added.
+typedef std::map<std::vector<int>, MpInterval> CMap;
+static double ifac(int n) { double r = 1; for (int i = 2; i <= n; ++i) r *= i; return r; }
+static CMap cmap(const JetT& J, int row) { CMap M; M[std::vector<int>()] = J()[row];
+  for (int k = 1; k <= (int)J.degree(); ++k) { capd::vectalg::Multipointer m = J.first(k);
+    do { std::vector<int> ix = mpix(m); bool in3 = true; for (int x : ix) if (x > 2) in3 = false; if (in3) M[ix] = J(m)[row]; } while (J.hasNext(m)); }
+  return M; }
+static std::vector<int> ins(std::vector<int> v, int j) { v.push_back(j); std::sort(v.begin(), v.end()); return v; }
+static MpInterval multfac(const std::vector<int>& v) { MpInterval r(1); for (int i = 0; i < 3; ++i) r = r * MpInterval(ifac((int)std::count(v.begin(), v.end(), i))); return r; }
+static MpInterval deriv(const CMap& M, const std::vector<int>& m) {   // the true partial derivative d^m Phi (CAPD stores d^m Phi / m!)
+  auto it = M.find(m); if (it == M.end()) throw std::runtime_error("jet order too low for a D/D' reading"); return it->second * multfac(m); }
+static void tupl(int k, int lo, std::vector<int>& cur, std::vector<std::vector<int>>& out) {
+  if ((int)cur.size() == k) { out.push_back(cur); return; } for (int x = lo; x < 3; ++x) { cur.push_back(x); tupl(k, x, cur, out); cur.pop_back(); } }
+static std::vector<std::vector<int>> tuples(int k) { std::vector<std::vector<int>> out; std::vector<int> cur; tupl(k, 0, cur, out); return out; }
+struct TMR { Poly T; MpInterval part1, part2; };
+static TMR tmOf(const CMap& Mt, const CMap& Ms, const std::vector<int>& extra, int q, const Poly yv[3]) {
+  auto coef = [&](const CMap& M, const std::vector<int>& ix) { std::vector<int> m = ix; for (int e : extra) m = ins(m, e); return deriv(M, m) / multfac(ix); };
+  Poly full(1, coef(Mt, std::vector<int>()));
+  for (int k = 1; k <= q; ++k) for (auto& ix : tuples(k)) { Poly term(1, coef(Mt, ix)); for (int x : ix) term = pmul(term, yv[x]);
+    if (term.size() > full.size()) full.resize(term.size(), MpInterval(0)); for (size_t i = 0; i < term.size(); ++i) full[i] += term[i]; }
+  TMR r; r.part1 = full.size() > (size_t)(q + 1) ? pbound(full, q + 1) : MpInterval(0); full.resize(q + 1, MpInterval(0)); r.T = full;
+  MpInterval ymax[3] = {pbound(yv[0]), pbound(yv[1]), pbound(yv[2])}; r.part2 = MpInterval(0);
+  for (auto& ix : tuples(q + 1)) { MpInterval t = mag(coef(Ms, ix)); for (int x : ix) t = t * ymax[x]; r.part2 += t; }
+  return r; }
+struct DTM { Poly T; MpInterval R, part1, part2, trunc; };
+static DTM tmD(const CMap& Mt, const CMap& Ms, int j, int q, const Poly yv[3]) {
+  TMR t = tmOf(Mt, Ms, std::vector<int>(1, j), q, yv); DTM d; d.T = t.T; d.part1 = t.part1; d.part2 = t.part2; d.trunc = MpInterval(0); d.R = t.part1 + t.part2; return d; }
+static DTM tmDP(const CMap& Mt, const CMap& Ms, int j, int q, const Poly yv[3], const Poly up_[3]) {
+  DTM d; d.T = Poly(q + 1, MpInterval(0)); d.part1 = d.part2 = d.trunc = d.R = MpInterval(0);
+  for (int c = 0; c < 3; ++c) { std::vector<int> ex(1, j); ex = ins(ex, c); TMR h = tmOf(Mt, Ms, ex, q, yv);
+    Poly P = pmul(h.T, up_[c]); for (int k = 0; k <= q && k < (int)P.size(); ++k) d.T[k] += P[k];
+    MpInterval tr = P.size() > (size_t)(q + 1) ? pbound(P, q + 1) : MpInterval(0), su = pbound(up_[c]);
+    d.part1 += h.part1 * su; d.part2 += h.part2 * su; d.trunc += tr; d.R += (h.part1 + h.part2) * su + tr; }
+  return d; }
+// Kepler (K1-D): the exact Taylor coefficients in s of D and D' (rows y, v_y; inputs x0, v0; mu = mu0 + h s), with a
+// rigorous tail; kind 0 = D, 1 = D'. E has K + 1 entries; tail bounds sum_{k > K} |E_k|.
+static void kepExact(int kind, int a, int j, const MpInterval& x0, const MpInterval& v0, const MpInterval& mu0, const MpInterval& h, int K, Poly& E, MpInterval& tail) {
+  E.assign(K + 1, MpInterval(0)); tail = MpInterval(0); MpInterval rho = -h / mu0, ar = mag(rho), one(1);
+  if (a == 0) {                                     // y = (x0 v0)^2 / mu
+    MpInterval A = j == 0 ? MpInterval(2) * x0 * v0 * v0 : MpInterval(2) * x0 * x0 * v0;
+    if (kind == 0) { MpInterval c0 = A / mu0, rk(1); for (int k = 0; k <= K; ++k) { E[k] = c0 * rk; rk = rk * rho; } tail = mag(c0) * mag(rk) / (one - ar); }
+    else { MpInterval c0 = -A / (mu0 * mu0), rk(1); for (int k = 0; k <= K; ++k) { E[k] = c0 * MpInterval(k + 1) * rk; rk = rk * rho; }
+      tail = mag(c0) * mag(rk) * (MpInterval(K + 2) - MpInterval(K + 1) * ar) / ((one - ar) * (one - ar)); }
+  } else {                                          // v_y = v0 - mu / (x0 v0)
+    MpInterval Bc = j == 0 ? one / (x0 * x0 * v0) : one / (x0 * v0 * v0);
+    if (kind == 0) { E[0] = (j == 0 ? MpInterval(0) : one) + mu0 * Bc; if (K >= 1) E[1] = h * Bc; }
+    else E[0] = Bc;
+  }
+}
+
 int main(int argc, char** argv) {
   capd::multiPrec::MpReal::setDefaultPrecision(128);
-  if (argc < 3) { std::cerr << "usage: d0_main {mn|kepler|coverplant|covercheck|nanplant|k4|diag|diag0} SPEC\n"; return 2; }
+  if (argc < 3) { std::cerr << "usage: d0_main {mn|kepler|coverplant|covercheck|nanplant|k4|diag|diag0|v8} SPEC\n"; return 2; }
   std::string mode = argv[1]; Spec S(argv[2]);
   try {
     bool kep = S.v("field")[0] == "kepler";
@@ -282,6 +354,7 @@ int main(int argc, char** argv) {
     if (S.kv.count("diagT")) { if (mode != "diag" && mode != "diag0") throw std::runtime_error("diagT is for diag modes only"); g_hasT = true; g_diagT = S.q("diagT"); std::printf("DIAGT %s\n", S.v("diagT")[0].c_str()); }
     if (S.kv.count("zeroseed")) { if (mode != "diag" && mode != "diag0") throw std::runtime_error("zeroseed is for diag modes only"); g_zeroseed = true; }
     if (S.kv.count("set0")) { if (mode != "diag0") throw std::runtime_error("set0 is for diag0 only"); g_set0 = S.v("set0")[0]; }
+    if (S.kv.count("setcn")) { if (mode == "diag0") throw std::runtime_error("setcn is for C^n modes"); g_setcn = S.v("setcn")[0]; }
     if (mode == "diag0") { g_diag0 = true; phiJet(pb, nset.at(0), u0, C3, r3, false, sec); return 0; }
     if (mode == "diag") {                                                    // A2: one set pass with width prints; no R, no cost reading
       g_diag = true; int nn = nset.at(0); JetT JS = phiJet(pb, nn, u0, C3, r3, false, sec);
@@ -304,8 +377,26 @@ int main(int argc, char** argv) {
           std::string t; for (int x : ix) t += std::to_string(x);
           std::printf("THINDER row %d idx %s %s\n", a, t.c_str(), ee(JT(m)[pb.rows[a]] * MpInterval((double)m.factorial())).c_str()); } while (JT.hasNext(m)); }
     }
+    if (mode == "v8") {                                                        // option 1, K-v8: v_8 = D_8^-1 v_9 and D'_8 v_8 vs D5d's VTERM 8
+      if (qthin < 2) throw std::runtime_error("v8 needs qthin >= 2");
+      CMap Mr[2] = {cmap(JT, pb.rows[0]), cmap(JT, pb.rows[1])}; MpInterval xp[3] = {S.q("xprime", 0), S.q("xprime", 1), MpInterval(1)};
+      IM D(2, 2), DP(2, 2);
+      for (int r = 0; r < 2; ++r) for (int j = 0; j < 2; ++j) { D[r][j] = deriv(Mr[r], std::vector<int>(1, j)); MpInterval t(0);
+        for (int c = 0; c < 3; ++c) t += deriv(Mr[r], ins(std::vector<int>(1, j), c)) * xp[c]; DP[r][j] = t; }
+      IV v9(2), vt(2); for (int i = 0; i < 2; ++i) { v9[i] = S.q("v9", 2 * i) + sym(S.q("v9", 2 * i + 1) / MpInterval(2)); vt[i] = S.q("vt8", 2 * i) + sym(S.q("vt8", 2 * i + 1) / MpInterval(2)); }
+      MpInterval det = D[0][0] * D[1][1] - D[0][1] * D[1][0];
+      IV v8(2); v8[0] = (D[1][1] * v9[0] - D[0][1] * v9[1]) / det; v8[1] = (-D[1][0] * v9[0] + D[0][0] * v9[1]) / det;
+      IV a(2); for (int r = 0; r < 2; ++r) a[r] = DP[r][0] * v8[0] + DP[r][1] * v8[1];
+      for (int r = 0; r < 2; ++r) for (int j = 0; j < 2; ++j) std::printf("KV8 D %d %d %s w %s ; DP %d %d %s w %s\n", r, j, ee(D[r][j]).c_str(), up(MpInterval(D[r][j].rightBound() - D[r][j].leftBound())).c_str(), r, j, ee(DP[r][j]).c_str(), up(MpInterval(DP[r][j].rightBound() - DP[r][j].leftBound())).c_str());
+      std::printf("KV8 det %s\nKV8 v8 %s %s w %s %s ; L1 %s\n", ee(det).c_str(), ee(v8[0]).c_str(), ee(v8[1]).c_str(), up(MpInterval(v8[0].rightBound() - v8[0].leftBound())).c_str(), up(MpInterval(v8[1].rightBound() - v8[1].leftBound())).c_str(), up(mag(v8[0]) + mag(v8[1])).c_str());
+      bool pass = true; for (int r = 0; r < 2; ++r) { MpInterval m(a[r].mid().leftBound()); bool in = vt[r].leftBound() <= m.leftBound() && m.rightBound() <= vt[r].rightBound(); if (!in) pass = false;
+        std::printf("KV8 a %d %s w %s ; D5d VTERM8 [%s] : %s\n", r, ee(a[r]).c_str(), up(MpInterval(a[r].rightBound() - a[r].leftBound())).c_str(), (ee(MpInterval(vt[r].leftBound())) + " , " + ee(MpInterval(vt[r].rightBound()))).c_str(), in ? "inside" : "OUTSIDE"); }
+      std::printf("KV8 READING %s (mid of D'_8 v_8 inside D5d's VTERM 8 enclosure in both components)\n", pass ? "PASS" : "FAIL");
+      std::printf("RESULT d0 v8 DONE\n"); return 0;
+    }
     // T_q and part1 for every q <= qthin, from the thin jet
     std::vector<Poly> Tsum(2);                                               // per q we rebuild (q small)
+    std::vector<JetT> setJets; std::vector<int> setOrd;
     for (int nn : nset) {
       int q = nn - 1; if (q > qthin) throw std::runtime_error("set order exceeds thin order + 1");
       JetT JS(5, 5, nn); std::string sk_ = "set" + std::to_string(nn);
@@ -313,6 +404,7 @@ int main(int argc, char** argv) {
       else { JS = phiJet(pb, nn, u0, C3, r3, false, sec); std::printf("PASS set order %d wall %.1f s\n", nn, sec); }
       if (dump != "") { dumpJet(JS, dump + "_" + sk_ + ".jet"); std::printf("DUMPED %s_%s.jet\n", dump.c_str(), sk_.c_str()); }
       std::fflush(stdout);
+      setJets.push_back(JS); setOrd.push_back(nn);
       if (mode == "k4" || S.kv.count("printjet")) {
         for (int a = 0; a < 2; ++a) for (int k = 1; k <= nn; ++k) { capd::vectalg::Multipointer m = JS.first(k);
           do { std::vector<int> ix = mpix(m); bool in3 = true; for (int x : ix) if (x > 2) in3 = false; if (!in3) continue;
@@ -357,6 +449,34 @@ int main(int argc, char** argv) {
                       up(trunc).c_str(), up(Rq).c_str(), pass ? "CONTAINED" : "EXCLUDED");
         }
       }
+    }
+    if (S.kv.count("dread") && !setJets.empty()) {                            // option 1: D and D' Taylor models (amendment O1)
+      size_t im = 0; for (size_t i = 1; i < setOrd.size(); ++i) if (setOrd[i] > setOrd[im]) im = i;
+      const JetT& JSm = setJets[im]; int ns = setOrd[im];
+      Poly up_[3]; for (int j = 0; j < 2; ++j) { up_[j] = Poly(std::max(qc, 1), MpInterval(0)); MpInterval hk(1);
+        for (int k = 1; k <= qc; ++k) { up_[j][k - 1] = MpInterval(k) * S.q(j == 0 ? "ca" : "cb", k) * hk; hk = hk * h; } }
+      up_[2] = Poly(1, MpInterval(1));
+      int qD = std::min(qthin - 1, ns - 2), qP = std::min(qthin - 2, ns - 3);
+      std::printf("DREAD set order %d thin order %d : D degrees 1..%d, D' degrees 1..%d\n", ns, qthin, qD, qP);
+      bool kshift = S.kv.count("k1shift") > 0;
+      for (int a = 0; a < 2; ++a) { CMap Mt = cmap(JT, pb.rows[a]), Ms = cmap(JSm, pb.rows[a]);
+        for (int j = 0; j < 2; ++j) {
+          for (int kind = 0; kind < 2; ++kind) for (int q = 1; q <= (kind == 0 ? qD : qP); ++q) {
+            DTM d = kind == 0 ? tmD(Mt, Ms, j, q, yv) : tmDP(Mt, Ms, j, q, yv, up_);
+            std::printf("%s q %d row %d j %d R %s part1 %s part2 %s trunc %s T", kind == 0 ? "REMD" : "REMDP", q, a, j, up(d.R).c_str(), up(d.part1).c_str(), up(d.part2).c_str(), up(d.trunc).c_str());
+            for (int k = 0; k <= q; ++k) std::printf(" %s", ee(d.T[k]).c_str()); std::printf("\n");
+            if (kep) { Poly E; MpInterval tail; int K = q + 40; kepExact(kind, a, j, u0[0], u0[1], MpInterval(1) + bbar, h, K, E, tail);
+              if (kshift) E[0] = E[0] + MpInterval(10) * (d.R + Q("1e-30"));
+              bool cm = true; for (int k = 0; k <= q; ++k) { bool meets = !(E[k].rightBound() < d.T[k].leftBound() || E[k].leftBound() > d.T[k].rightBound()); if (!meets) cm = false; }
+              MpInterval trunc = pbound(E, q + 1) + tail; bool rok = trunc.leftBound() <= d.R.rightBound();
+              std::printf("K1D %s q %d row %d j %d %s : coefficients %s ; exact truncation %s vs R %s : %s\n", kind == 0 ? "D" : "DP", q, a, j,
+                          kshift ? "SHIFTED (must be EXCLUDED)" : "EXACT (must be CONTAINED)", cm ? "meet" : "DISJOINT", up(trunc).c_str(), up(d.R).c_str(), (cm && rok) ? "CONTAINED" : "EXCLUDED"); }
+          }
+          MpInterval bD(0), bP(0);                                             // descriptive: sensitivity to the node ball (rball)
+          for (int jp = 0; jp < 2; ++jp) { bD += mag(deriv(Ms, ins(std::vector<int>(1, j), jp))) * rball;
+            if (ns >= 3) for (int c = 0; c < 3; ++c) bP += mag(deriv(Ms, ins(ins(std::vector<int>(1, j), jp), c))) * pbound(up_[c]) * rball; }
+          std::printf("BALLD row %d j %d D %s DP %s (at rball)\n", a, j, up(bD).c_str(), up(bP).c_str());
+        } }
     }
     std::printf("RESULT d0 %s DONE\n", mode.c_str());
   } catch (std::exception& ex) { std::printf("RESULT d0 %s REFUSED_OR_ERROR %s\n", mode.c_str(), ex.what()); return 4; }

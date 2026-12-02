@@ -639,3 +639,147 @@ memo for Sumit, relayed by the Bridge.
     detection and graded readings as written.
   - The harness tally counts wall time from harness start, including any gate wait. It can overstate core-h, never
     understate.
+
+## Amendment O1 (written ≈ 09:00 IST 2026-12-02, on Sumit's word relayed by the Bridge: "route 3 option 1 is GO"; before any O1 run): Pped2 Cⁿ sets in D0's one-leg ladder at node 8, read against B2's bars
+
+**Disclosure.**
+- Written after D3 (ef0dacd), the projection memo (de67e0b) and the B2 note (d0a0a8a).
+- d0_main.cpp already carries this amendment's code (below). A dev build (uncommitted, guard passed) ran the Kepler control
+  only, as a smoke: the new D/D′ readings on both set types, about 15 min in total. All exact Taylor models were CONTAINED
+  and all shifted ones EXCLUDED. That is not a reading. No MN pass with the new code has run.
+
+### What O1 measures
+- **At node 8:** Taylor models in s (β = β̄ + (w/2)s) of the derivatives along the centre curve u(s) = u0 + y(s).
+  - **D[r][j] = ∂Φ_r/∂u_j**, with r ∈ {x, p_x} and j ∈ {a, b}. This is D_8.
+  - **D′[r][j] = d/dβ D[r][j] = Σ_c ∂_c∂_jΦ_r · u′_c**, with u′ = (a′(β), b′(β), 1). This is D′_8.
+- **The Taylor models.**
+  - Coefficients come from the THIN jet at u0.
+  - The remainder R = part1 + part2 (+ trunc for D′):
+    - part1: the s-degree > q part of the thin sum;
+    - part2: Lagrange, Σ_{|α|=q+1} |∂^α g|_S/α! |y|^α, from the SET jet over S;
+    - trunc: the bounded tail of the products with the exact polynomials u′_c.
+  - Degrees and jet orders:
+    - D at degree q needs thin order q+1 and set order q+2;
+    - D′ at degree q needs thin order q+2 and set order q+3;
+    - with thin order 3 and set order 4: D at q = 1, 2 and D′ at q = 1.
+- **The set:** MpCnPped2Set = CAPD's CnRect2Set with FactorReorganization<InverseQRPolicy>. That is the same policy as D3
+  check 3's MpC0Pped2Set, in the Cⁿ set, selected by the spec key `setcn pped2`.
+  - It is declared before proof_guard.h, which poisons the bare template name. Its scalar is MPFR, and
+    check_proof_object.sh still checks the object.
+  - CnRect2Set.hpp is included for the template bodies, because the library ships only its own policy instances.
+- **Ball terms (BALLD), descriptive:** Σ_{j′} |∂_{j′}D|_S·rball and Σ_{j′,c} |∂_{j′}∂_c∂_jΦ|_S·sup|u′_c|·rball.
+- **Values** (D0's REM lines at q = 3 from set order 4): descriptive, against the B2 note's value range 1e−9 (GUESS,
+  pessimistic) to 7e−5.
+
+### The bar (fixed now, as numbers)
+- **Node 8's share of B2:** rad(TTERM 8) ≤ **5.0e−4**. That is half of |t′| = 1.0021e−3, the B2 note's split.
+- **ρ8**, the first-order radius of TTERM 8 that node 8's Taylor-model remainders imply (CHECKED form; the note's §6 check
+  reproduced D5d's TTERM 8 radius to 0.4%):
+
+      ρ8 = [radDP_x·|v_px| + radDP_p·|v_x| + |a_x|·radV_p + |a_p|·radV_x] / v_px²
+      radDP_r = Σ_j R_{D′}[r][j]·|v_8,j|,   radV_r = Σ_j R_D[r][j]·|v_8,j|
+
+  - The constants are D5d mids (CHECKED): v_x = 1.868157064028108, v_px = −3.723157579608754e11,
+    a = VTERM 8 = (3.841036799480788e10, 1.044571581292076e11).
+  - v_8 is measured by K-v8 below.
+  - ρ8* = the minimum over the D degree (q = 1, 2), with D′ at q = 1.
+- **For orientation only (INFERRED, d0a0a8a):** R_{D′} ≲ 5e−4 to 1.3e−2 and R_D ≲ 1.7e−3 to 4.5e−2 per entry. Once
+  K-v8 has measured v_8, ρ8 replaces both.
+
+### Readings (per measured w)
+- **MEETS:** ρ8* ≤ 5.0e−4.
+  - At this w, node 8's degree-1 derivative Taylor models fit node 8's share of B2. Route 3's one leg is NOT blocked at
+    node 8 for this w.
+  - The projection P(w) = 2.97 h × c₈(4)/c₈(2) × (0.06/w) is then read in D0's bands: TAMED ≤ 120, PARTIAL 120–1200,
+    BLOCKED > 1200 core-h.
+    - c₈(4) is the stage's measured Pped2 set-order-4 wall.
+    - c₈(2) is K-R's measured Rect2 order-2 wall. That is an INFERRED proxy: a different w and set type.
+  - D0's lower-bound caveat stands: node 7's share, the other returns, the Krawczyk and the ball are not measured, so
+    MEETS is necessary, not sufficient.
+- **MISSES:** the passes complete but ρ8* > 5.0e−4. Degree-1 D′ models are too wide at this w; route 3 needs a higher
+  degree (set order ≥ 5) or a smaller w. ρ8*/5e−4 is reported.
+- **UNREADABLE:** the stage's set pass errors, or REMD/REMDP lines are missing. The Pped2 Cⁿ set cannot carry node 8
+  at this w.
+- **INVALID:** any control below fails. Nothing is read, and the harness starts no further pass (a pause, not a kill).
+
+### Controls (each can fail)
+- **K-P:** the Pped2 C0 rerun of d3_c0_pped2.spec (diag0) with the new binary. Every WID and WIDEND line must equal the
+  committed capd/dev_out/d3/d3_c0_pped2.out.
+- **K-R:** the Rect2 Cⁿ rerun of d2_w1e-4.spec (diag) with the new binary. Every WID, WIDEND and WIDPOINCARE line must
+  equal the committed capd/dev_out/d2/d2_w4.out. (The new SETCN line is not compared.)
+- **K1 (Kepler, w = 1e−2, setcn pped2, dread 1, nset 2 3 4):** every K1 line and every K1D line CONTAINED.
+- **K1p (shifted, nset 4):** every K1 line and every K1D line EXCLUDED.
+- **K2:** coverplant FIRED.
+- **K3p:** nanplant on Kepler with setcn pped2 must be REFUSED with the finiteness message ("non-finite").
+- **K-v8 (thin order 2 at D5d's node-8 centre, β̄ = 5e−9, setcn rect2, T_stop = D5d's node-8 tstop 377.63445076275184):**
+  - v_8 = D_8⁻¹ v_9, with v_9 = D5d's V line (mid ± width/2).
+  - **PASS** iff mid(D′_8 v_8) lies inside D5d's VTERM 8 enclosure (mid ± width/2) in both components, with D5d's
+    certified z′_8 (ZPRIME 8 mids).
+  - It can fail: a different map, coordinates, or second-derivative convention from r1_dev would put it outside.
+  - It gives ‖v_8‖₁ for ρ8. A FAIL is INVALID: ρ8 rests on v_8.
+- **Gate-control table:**
+  - The D/D′ Taylor-model construction runs in K1 and K1p (Kepler, exact).
+  - ρ8 and K-v8 are target-only by nature (they need D5d's chain).
+  - The coverage and finiteness gates run as in D0.
+
+### The ladder (fixed now)
+- **Stage 0 (controls):** K-P, K1, K1p, K2, K3p, K-R. Then **Stage 1:** K-v8. If any control FAILS, PAUSE: no Stage A,
+  and the Bridge is asked.
+- **Stage A (w = 1e−2):** stageA2_w1e-2.spec with setcn pped2, dread 1, qthin 3, nset 4, and jets dumped (checkpoints).
+- **Stage B (exactly one branch):**
+  - **B1** if A MEETS: w = 3e−2.
+  - **B2** if A MISSES or is UNREADABLE: w = 1e−3.
+  - The centre cubic is re-expanded exactly about the new β̄ (1.5e−2 or 5e−4). Its coefficients are in the specs.
+- **Nothing beyond Stage B without a new registration.**
+
+### Cost, spend and value gate (estimates, not limits; no caps, no kills)
+- **Estimates:** K-P 0.04 h; the Kepler controls ≈ 0.3 h; K-R ≈ 0.52 h; K-v8 ≈ 0.64 h (thin order 2 scaled from A-1's
+  thin order 3, 6138 s).
+- **Stage A:**
+  - thin order 3 ≈ 1.7 h (A-1 measured);
+  - set order 4 ≈ 6.8 h, taking the Kepler smoke's set-4/thin-3 ratio of about 4;
+  - plus up to ≈ 3 h if it blows up like Rect2.
+  - So ≈ 8.5 h (6–12).
+- **Stage B:** ≈ 8.5 h (6–12).
+- **Total ≈ 19 h (14–26).**
+- **Tally:** the running core-h tally starts at 19.69, plus the Kepler dev smoke (≈ 0.25 h), so 19.94.
+  - It prints every 30 min and at each pass end.
+  - **ONE INFORM line past 2 × 19 h = 38 h** of O1 wall, then it carries on (the Bridge's mechanism: inform only, never
+    a stop).
+  - A watcher in Quantum's session relays INFORM lines to the Bridge.
+- **Value gate (the projection passes 12 h).**
+  - **Why:** Sumit's GO. Option 1 is the cheapest test of whether a one-leg route 3 survives with the set type that cut
+    the C0 wrapping about 100× (D3 check 3). A MISS or UNREADABLE saves the 2–4 weeks of building multiple shooting
+    blind.
+  - **Premortem:**
+    1. The Pped2 Cⁿ set still blows up at 1e−2. Stage A is then UNREADABLE, which leads to B2.
+    2. The jets' own wrapping is wide even when the C0 part is tight. That gives MISSES.
+    3. K-v8 fails on a convention mismatch with r1_dev. That is a pause.
+    4. Set order 4 costs more than ×4 thin. That is informed at 38 h.
+- **Pause date:** D0's 2026-12-12 18:00 IST (pause only).
+- **Check-ins to the Bridge:** at Stage A's thin-pass end (≈ 20%) and at Stage A's end (≈ 55%).
+- **Machine:** Mac mini, 1 core, nice 10, sequential, via tools/guarded_launch.sh with the stamped binary.
+- **Load gate** (a start gate before each pass; it waits and never kills):
+  - summed niced CPU % + 100 ≤ L, with L = 900 before 2026-12-02 12:00 IST and **L = 800 from then on** (Sumit's
+    office day: an 8-core fleet limit) until the Bridge changes it;
+  - a FLEET line every 30 min;
+  - ONE INFORM if, after 12:00, the fleet's niced total exceeds 800 while an O1 pass runs. That is inform only: the
+    running pass is never stopped.
+- **O1 implementation note (≈ 09:06 IST, before any O1 run).**
+  - **Code (d0_main.cpp):**
+    - phiJet's Cⁿ pass becomes a generic lambda over the set type (rect2 | pped2; a SETCN line names it);
+    - the D/D′ Taylor-model helpers (tmOf, tmD, tmDP) and the Kepler exact series (kepExact);
+    - mode v8;
+    - REMD / REMDP / K1D / BALLD lines;
+    - set jets are kept for the readings.
+  - **Specs:** capd/d0_specs/o1_{k1,k1p,k3p,v8,A_w1e-2,B1_w3e-2,B2_w1e-3}.spec.
+  - **Reader:** o1_read.py, with self-test o1_read_test.py PASS on every reading, the projection, and a K-R/K1 failure
+    case. **Harness:** o1_run.sh.
+  - **Dev smokes (not readings):**
+    - Kepler, both set types, shifted and unshifted: all exact Taylor models CONTAINED, all shifted EXCLUDED. The
+      coefficients match the closed forms (e.g. 2·x0·v0²/μ0 = 2.8657).
+    - A dry run of a harness copy (fake binary, short timers, gate skipped in the copy, no timeout) went through
+      controls → K-v8 → A → branch B1 with the TALLY and INFORM lines as written.
+  - **Risk not in the premortem:** B1/B2 keep D0's T_stop 375.634. If node 8's return at some β in [0, 3e−2] came
+    before T_stop, the pass would stop with "section coordinate at Tstop not certified". That would read UNREADABLE for
+    a T_stop reason, not a set-type reason, and would be reported as such.
