@@ -1,0 +1,4 @@
+D2 READING COMPLETES steps 257; max_t exc_x/hull_x 9.9783e-01 at t 102.437500; at T_stop 9.9326e-01 (exc_x 2.211e-02, hull_x 2.226e-02); RESULT: RESULT d0 diag DONE (diagnostic only: no reading)
+W4 t_x (first hull_x >= 0.1): never
+W4 descriptive slopes of ln exc_x (25-unit windows from t 100 to t_x): [100,125.000) n 19 slope 0.0198; [125,150.000) n 18 slope 0.0170; [150,175.000) n 16 slope 0.0162; [175,200.000) n 16 slope 0.0149; [200,225.000) n 14 slope 0.0142; [225,250.000) n 13 slope 0.0139; [250,275.000) n 13 slope 0.0135; [275,300.000) n 11 slope 0.0130; [300,325.000) n 11 slope 0.0128; [325,350.000) n 10 slope 0.0127; [350,375.000) n 10 slope 0.0129; [375,375.634) n 2 slope 0.0135
+D2-W4 READING LAW FAILS-LATE (COMPLETES)

@@ -207,3 +207,35 @@ Launched 00:36:16; the load gate waited until 00:47:17. Binary as D1 (stamped at
 5. Between t 42.7 and 101.6, exc_x went 1.79e−3 → 5.02e−2: a slope of ln exc_x of about 0.057 per unit t, at hull
    sizes up to about 0.05. The runaway follows once the hull is O(0.1), the same picture as D1 remark 1.
 6. The reading for FAILS is t_f and the error; no ratio is part of it.
+
+## D2-W4 result (run 2026-12-02 06:54:48–07:25:50 IST at 7e5ec29, harness PID 92810, child 92821, 1 core, nice 10)
+
+Amendment D2-W4 (7e5ec29). Same stamped binary; gate GO at once (niced 788%). Outputs capd/dev_out/d2/d2_w4.*, log d2w4_run.log.
+
+**Readings, verbatim:**
+
+    D2 READING COMPLETES steps 257; max_t exc_x/hull_x 9.9783e-01 at t 102.437500; at T_stop 9.9326e-01 (exc_x 2.211e-02, hull_x 2.226e-02); RESULT: RESULT d0 diag DONE (diagnostic only: no reading)
+    W4 t_x (first hull_x >= 0.1): never
+    D2-W4 READING LAW FAILS-LATE (COMPLETES)
+
+- Descriptive slopes of ln exc_x (25-unit windows from t 100; t_x never reached, so to T_stop):
+  0.0198, 0.0170, 0.0162, 0.0149, 0.0142, 0.0139, 0.0135, 0.0130, 0.0128, 0.0127, 0.0129 (n 19 down to 10 per window).
+- Both predictions missed: the Bridge's centre (t_x ≈ 195) and mine (t_x ≈ 180, t_f ≈ 205, HOLDS). The law's constant
+  slope did not hold on the later orbit.
+- **Spend:** W4 pass wall 1806.9 s (harness 1862 s, which includes up to 60 s of its poll sleep). CORE-H TALLY
+  D0+D1+D2 = 19.48. That is under the registered 6.0 h; the amendment's "about 1 h if it COMPLETES" was the closer case.
+  No INFORM line was due.
+
+**Descriptive remarks (post hoc, not readings):**
+
+1. W4's excess slope falls steadily: 0.108 (t 25–50), 0.050 (50–75), 0.031 (75–100), then 0.020 → 0.013 past t 100.
+   W3's stays near 0.05–0.06 from t 50 to its t_x (0.0595, 0.0517, 0.0587). At equal t, W3/W4 exc_x is 77 at t 35,
+   123 at t 100, and 197 at t 114. So the slope is not w-independent, as the law assumed; it is larger for the larger
+   set. (This is consistent with a growth term that rises with set size, but these lines do not separate that from
+   orbit position.)
+2. At T_stop, W4's aff_x 1.511e−4 equals the float's genuine x-width at w = 1e−2 (1.512e−2, D1) times 1e−2.
+   The hull, 2.226e−2, is ≈ 147× the genuine width, and the set is 99% excess (ratio 0.993; ≥ 0.99 from t ≈ 100).
+3. The Poincaré step after T_stop: return-time width 0.711; P widths 2.36e−2, 4.74e−3, 8.16e−3, 2.59e−2; JP1 width
+   332, JP2 width 1.06e6. Reported as printed; diag mode gives no reading on them.
+4. W4's genuine ln σ path is the same orbit as W3's (same β̄, same centre). So the difference in remark 1 is a difference
+   between set sizes on one orbit, not between orbits.
