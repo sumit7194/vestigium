@@ -1,11 +1,12 @@
 #!/bin/zsh
 # Route 3 option 1 (ROUTE3_D0_PREREG.md, amendment O1): controls, K-v8, Stage A (w 1e-2), then ONE Stage B branch, all
 # SEQUENTIAL on 1 core; readings by o1_read.py. Outputs capd/dev_out/o1/. No watchdog, no caps: a pass ends only on its
-# own. START GATE before each pass (waits, never kills): summed niced CPU % + 100 <= L, L = 900 before 2026-12-02 12:00
-# IST and 800 from then on (Sumit's office day: 8-core fleet limit), until the Bridge changes it.
+# own. START GATE before each pass (waits, never kills): summed niced CPU % + 100 <= L, with L read AT EACH CHECK from the
+# untracked file <repo>/scratch/fleet_core_limit (one integer, CPU %). A missing or non-integer file means WAIT. Quantum
+# writes the value the Bridge relays (the Bridge, 2026-12-02: no clock rule in the harness).
 # SPEND / FLEET (inform only, never a stop): a TALLY + FLEET line every 30 min and at each pass end (tally = 19.94 before
 # O1 + O1's wall, 1 core); ONE "INFORM" line when O1's wall passes 2 x its registered estimate (19 h, so 38 h); ONE
-# "INFORM" line if, after 12:00, the fleet's niced total exceeds 800 while an O1 pass runs. A watcher relays INFORM lines.
+# "INFORM" line per value of L if the fleet's niced total exceeds L while an O1 pass runs. A watcher relays INFORM lines.
 # A control FAIL or a K-v8 FAIL prints PAUSE and starts no further pass (the Bridge is asked).
 # Launch ONLY through tools/guarded_launch.sh, naming the stamped binary:  zsh o1_run.sh capd/d0_main
 emulate -L zsh
@@ -14,9 +15,11 @@ S=${0:A:h}
 [[ ${1:A} == $S/capd/d0_main ]] || { echo "usage: o1_run.sh capd/d0_main"; exit 7; }
 cd $S/capd; O=dev_out/o1; mkdir -p $O; PY=${S:h:h}/sims/.venv/bin/python3
 TALLY0=19.94; EST_H=19.0; EVERY=1800; T0=$EPOCHREALTIME; last=$EPOCHSECONDS; informed=0; finformed=0
-lim() { [[ $(date +%Y%m%d%H%M) -ge 202612021200 ]] && echo 800 || echo 900; }
+LIMF=${S:h:h}/scratch/fleet_core_limit
+lim() { local v=""; [[ -r $LIMF ]] && v=$(tr -d ' \t\r\n' < $LIMF); [[ $v == <-> ]] && echo $v || echo NONE; }
 niced() { ps -A -o %cpu=,nice= | awk '$2 > 0 {s += $1} END {printf "%.0f", s}'; }
 gate() { local s L; while :; do s=$(niced); L=$(lim)
+    [[ $L == NONE ]] && { echo "GATE $(date '+%F %T') L unreadable ($LIMF missing or not an integer) : WAIT 60 s"; sleep 60; continue; }
     (( s + 100 <= L )) && { echo "GATE $(date '+%F %T') niced ${s}% + 100 <= $L : GO"; return; }
     echo "GATE $(date '+%F %T') niced ${s}% + 100 > $L : WAIT 60 s"; sleep 60; done; }
 hours() { awk -v b=$T0 -v c=$EPOCHREALTIME 'BEGIN{printf "%.2f", (c - b) / 3600}'; }
@@ -30,8 +33,9 @@ pass() { local name=$1 mode=$2 spec=$3; gate; rm -f $O/o1_$name.rc; echo "== $na
       echo "TALLY $(date '+%F %T') O1 wall $(hours) h ; CORE-H TALLY = $(tally) ; FLEET niced $(niced)% limit $(lim)"; fi
     if (( ! informed )) && awk -v h=$(hours) -v e=$EST_H 'BEGIN{exit !(h > 2 * e)}'; then informed=1
       echo "INFORM $(date '+%F %T') O1 wall $(hours) h passed 2x its registered estimate ($EST_H h); CORE-H TALLY $(tally); carrying on (inform only, never a stop)"; fi
-    if (( ! finformed )) && [[ $(lim) == 800 ]] && (( $(niced) > 800 )); then finformed=1
-      echo "INFORM $(date '+%F %T') FLEET niced $(niced)% > 800 after 12:00 while O1 pass $name runs (inform only; the pass is not stopped)"; fi
+    local L=$(lim) n=$(niced)
+    if [[ $L != NONE && $L != $finformed ]] && (( n > L )); then finformed=$L
+      echo "INFORM $(date '+%F %T') FLEET niced ${n}% > L $L while O1 pass $name runs (inform only; the pass is not stopped)"; fi
   done
   wait $child 2>/dev/null; echo "rc $name $(cat $O/o1_$name.rc 2>/dev/null || echo '?') $(date '+%F %T') ; O1 wall $(hours) h ; CORE-H TALLY = $(tally)"; }
 # ---- Stage 0: controls

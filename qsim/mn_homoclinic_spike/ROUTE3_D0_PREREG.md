@@ -783,3 +783,11 @@ memo for Sumit, relayed by the Bridge.
   - **Risk not in the premortem:** B1/B2 keep D0's T_stop 375.634. If node 8's return at some β in [0, 3e−2] came
     before T_stop, the pass would stop with "section coordinate at Tstop not certified". That would read UNREADABLE for
     a T_stop reason, not a set-type reason, and would be reported as such.
+- **O1 load-gate change (≈ 09:10 IST, the Bridge's ruling; before any O1 pass ran).**
+  - The clock rule (L = 900 before 12:00, 800 after) is replaced: L is read at every gate check from the untracked
+    file `scratch/fleet_core_limit` (one integer, CPU %; gitignored). A missing or non-integer file means WAIT.
+  - Quantum writes the values the Bridge relays: 900 now, 800 at 12:00 today (today only). The Bridge relays the
+    evening value by hand.
+  - The fleet INFORM is now one per value of L (niced total > L while an O1 pass runs; inform only).
+  - The first harness (PID 35280, launched 09:06 at 9b25db5) was stopped by its exact PID while it WAITED at its first
+    gate, before any pass started (logged in scratch/own_process_stops.log). It is relaunched from this commit.
