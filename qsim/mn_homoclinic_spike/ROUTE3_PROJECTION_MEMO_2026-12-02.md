@@ -6,7 +6,7 @@ commit.
 ## Short version
 - **Route 3 as registered is BLOCKED.**
   - Strictly, by D0's own rules the reading is UNRESOLVED: no width ever produced a remainder to measure.
-  - D0's premortem said in advance that this outcome means "route 3 via one long CAPD integration fails".
+  - D0's premortem said in advance that this outcome is itself the finding: "route 3 via isotropic CAPD jets fails".
 - **One result this morning changes what to try next.** A one-line change of CAPD's set type made the enclosure about
   100× tighter in a quick test. That test was the cheaper, C0-only kind of set, so it is not yet route 3's actual set.
 - **My recommendation:** no multi-week build yet. First two small, priced steps (below), about a day of work and a few
@@ -19,7 +19,7 @@ commit.
   equations went negative.
 - **w = 1e−3:** it crashed at t ≈ 135.
 - **w = 1e−4:** it reached the end, but the enclosure there was about 150× wider than the true spread of orbits
-  (2.2e−2 against 1.5e−4). That is around 10⁸ times above the 1e−10 aim.
+  (2.2e−2 against 1.5e−4). That excess width is about 10⁸ times the 1e−10 aim.
 - **Why.**
   - CAPD's method encloses the moving set in a tilted box. Each step adds a little error that grows with the square of
     the set's size, and that error then compounds (D1).
