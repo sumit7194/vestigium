@@ -180,3 +180,30 @@ Outputs: capd/dev_out/d1/. The readings, verbatim from d1_read.out:
    - Consistent with p ≈ 2: the excess/genuine ratio falls ×10 per decade of w.
 6. **Cost** came in far under the estimate (≈ 6 s/step, not 31). A-1's 3.24 h was dominated by the ≈ 300 steps of the
    blow-up tail.
+
+## D2 result (run 2026-12-02 00:47:17–06:38:33 IST at 63630b3, harness PID 36534, 1 core, nice 10)
+
+Launched 00:36:16; the load gate waited until 00:47:17. Binary as D1 (stamped at 604f12f). Outputs in capd/dev_out/d2/.
+
+**W3 (w = 1e−3) reading, verbatim from d2_read.py:**
+
+    D2 READING FAILS t_f 135.448747 (step lines 647); error: RESULT d0 diag REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error
+
+- The harness then printed: `PAUSE: tally 18.96 >= 16.0 core-h; W4 NOT started; it waits for the Bridge's word`.
+  **W4 has not run.** A held W4 is a question to the Bridge, not a skip.
+- **Spend: CORE-H TALLY D0+D1+D2 = 18.96.** W3 alone was 21076 s = 5.85 core-h. This passed the Bridge's spend line
+  (about 16 core-h total) by about 3 core-h, and was about twice my registered upper estimate (up to ≈ 3 h with a
+  blow-up tail). The harness gated only W4's start, as registered; W3 itself had no spend check, and under the
+  no-caps rule it was not stopped.
+
+**Descriptive remarks (post hoc, not readings):**
+
+1. W3 reached t 135.45 of T_stop 375.63 (36%); the base (w = 1e−2) failed at t 41.48.
+2. hull_x crossed 1e−2 at t 70.75 (step 81), 0.1 at t 113.57 (step 119), and 1 at t 133.66 (step 146).
+   Step size h fell below 0.1 at t 134.94 (step 153).
+3. Steps 153–647 (495 of 647) all fall in the last 0.51 time units. As in A-1, the wall time is dominated by the
+   blow-up tail.
+4. In the final lines, J1 and J2 widths are inf, and the set is all excess (aff printed 0).
+5. Between t 42.7 and 101.6, exc_x went 1.79e−3 → 5.02e−2: a slope of ln exc_x of about 0.057 per unit t, at hull
+   sizes up to about 0.05. The runaway follows once the hull is O(0.1), the same picture as D1 remark 1.
+6. The reading for FAILS is t_f and the error; no ratio is part of it.

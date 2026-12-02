@@ -1,0 +1,17 @@
+GATE 2026-12-02 00:36:17 niced 856% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:37:17 niced 879% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:38:17 niced 858% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:39:17 niced 870% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:40:17 niced 869% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:41:17 niced 872% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:42:17 niced 868% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:43:17 niced 865% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:44:17 niced 850% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:45:17 niced 838% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:46:17 niced 868% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 00:47:17 niced 766% + 100 <= 900 : GO
+== w3 2026-12-02 00:47:17 d0_main diag d0_specs/d2_w1e-3.spec
+rc w3 4 2026-12-02 06:38:33 wall 21076 s ; CORE-H TALLY D0+D1+D2 = 18.96
+D2 READING FAILS t_f 135.448747 (step lines 647); error: RESULT d0 diag REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error
+PAUSE: tally 18.96 >= 16.0 core-h; W4 NOT started; it waits for the Bridge's word
+D2 DONE 2026-12-02 06:38:33 ; CORE-H TALLY D0+D1+D2 = 18.96
