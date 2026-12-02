@@ -261,3 +261,69 @@ C-symp 9.98e−13. Verbatim:
   - The late slope is therefore partly genuine and partly not. A set-type change can at most address the non-genuine
     ≈ 1.5 of ln growth over [100, T].
 - Check 1 reads IN BETWEEN, which triggers check 3 by the registered rule.
+
+## D3 check 2: what pins the 2.3e−10 node ball (no run; read from capd/dev_out/d5c_ppd_kerr_1e-8.out and r1_dev.cpp bvp5)
+
+- **The radii are a construction choice of the point proof.** r1_dev.cpp sets every radius as
+  `r[i] = 2 · Yest[i]`, where `Yest = |A·Fe| + |A·(DF·X′ + F_β)|·hw`. That is, twice the Newton correction of the float
+  centre (its BVP residual Fe mapped through A ≈ DF⁻¹), plus the β-drift over the half-width hw.
+  - At the start coordinate u, `YEST u 5.62e−12 |AF| 5.62e−12 |A DtauF| hw 1.09e−16`: the centre's residual
+    dominates, not β.
+- **Not node 8.** The unknowns are u (KV 0) and then (x, p_x) at nodes 1–8 (KV 2i−1, 2i).
+  - r_max = 2.318e−10 is KV 2, node 1's p_x.
+  - Node 8 (KV 15, 16) has r = 6.87e−11 and 4.97e−11.
+- **Not the contraction.** `BVP KRAWCZYK CERTIFIED ; weighted ||I - A DF|| 1.316e−06`. The linear part leaves about
+  six orders of magnitude before Z reaches 1.
+  - How Z grows as the node balls grow (through D² over larger node sets) was not measured. So how large the balls
+    could be is INFERRED, not shown; Neon's 1e−7 to 1e−6 is plausible but UNSURE.
+- **One hard limit, from the lemma, not from the construction:**
+  `BALL r_u 1.12e−11 (reach |u| <= 1.35e−11 vs deltastar 3.72e−11)`, with a margin of 2.37e−11.
+  - The u-ball must stay inside the frame lemma's δ*, so in any design Y_u must stay below about 3.5e−11.
+  - A residual at node k reaches u through A's u-row.
+  - The THIN node lines show the orbit leaving the fixed point by about ×26.9 per node (p_x 4.6e−11, 1.24e−9,
+    3.33e−8, … 0.36).
+  - So a node-8 residual should reach u suppressed by roughly 26.9⁻⁸ ≈ 4e−12. That is INFERRED from the growth
+    factor; A's u-row is not printed.
+- **Answer to the Bridge's question:**
+  - The 2.3e−10 is fixed only by the point-proof construction (twice the float centre's Newton residual), at node 1.
+  - It is not fixed by node 8 or by any node's contraction.
+  - The only constraint that would carry over to a parametrised Krawczyk is the u-reach ≤ δ*. Node 8 is likely weakly
+    coupled to it (inferred).
+- **Consequences:**
+  - D0's bar "R ≤ 1e−10 (the node ball)" was inherited from that construction. It is not route 3's own need.
+  - Route 3's own need is B2 (ROUTE3_TM_PREREG_DRAFT §4): 0 ∉ [t′] on every piece. Since t′ ≈ −1.0e−3, that needs an
+    absolute [t′] radius under about 1e−3.
+  - The per-node remainder that B2 tolerates, propagated through the telescoped assembly (where TTERM 8 carried 96%
+    of D5d's width), has NOT been derived. Neon's (b)+(e) ranking hangs on that number, not on 2.3e−10.
+
+## D3 check 3 result (C0 swap test at w = 1e−4; run 2026-12-02 07:51:42–08:04:05 IST at e6a6e0d, harness PID 7949, 1 core, nice 10)
+
+Rebuilt from committed source at e6a6e0d (guard passed, stamp written). Outputs capd/dev_out/d3/d3_c0_*.{out,rc},
+d3_c3.read and d3_run.log. Every pass reached T_stop in 183–185 steps, taking 124–135 s. The gate waited twice (about
+3 min total), and the tally includes that wait. Verbatim:
+
+    D3 C3 V0 rect2: steps 185 t_last 375.634451 reached True K-start True hull_x(T) 2.3330e-02 E 2.3179e-02 E/E_Cn(W4) 1.06
+    D3 C3 V1 norg: steps 185 t_last 375.634451 reached True K-start True hull_x(T) 2.5610e-02 E 2.5459e-02 E/E_Cn(W4) 1.16
+    D3 C3 V2 pped2: steps 183 t_last 375.634451 reached True K-start True hull_x(T) 3.7620e-04 E 2.2510e-04 E/E_Cn(W4) 0.0103
+    D3 C3 V3 trip: steps 183 t_last 375.634451 reached True K-start True hull_x(T) 2.8940e-03 E 2.7429e-03 E/E_Cn(W4) 0.125
+    D3 CHECK 3 READING V1 norg: NO HELP (E/E_V0 1.1)
+    D3 CHECK 3 READING V2 pped2: HELPS (E/E_V0 0.00971)
+    D3 CHECK 3 READING V3 trip: SOME (E/E_V0 0.118)
+
+- CORE-H TALLY = 19.69, including check 1's 11 s and the gate waits. That is under the 0.7 h estimate, and no INFORM
+  was due.
+- **Descriptive (post hoc, not readings):**
+  1. **Pped2 (inverse-QR policy) removes about 99% of the excess.** At T_stop its x-hull, 3.76e−4, is 2.5× the genuine
+     width (1.511e−4), against 154× for Rect2 and 147× for W4's Cⁿ set.
+     - hull_x along the return, Pped2 against Rect2: 9.9e−5 / 1.08e−4 at t 35; 4.1e−5 / 4.4e−4 at t 100;
+       1.8e−4 / 2.4e−3 at t 200; 2.8e−4 / 9.0e−3 at t 300.
+     - Most of the gain builds up after t 35.
+  2. Neon's estimate for (d) was "a 10–50× booster at most". The measured C0 gain is about 100×.
+  3. Turning reorganisation off (norg) is 10% worse. The reorganisation is not the cause; the QR orientation policy is.
+  4. The C0 Rect2 baseline tracks W4's Cⁿ set closely (2.33e−2 against 2.23e−2 at T_stop). So these C0 results speak
+     to the Cⁿ set's C0 part, which D1 showed does not depend on the jets.
+  5. **Not tested: Pped2 in a Cⁿ set.** Route 3 needs jets, so it needs a Cⁿ set.
+     - CAPD's CnRect2Set takes the policy as a template parameter, and CAPD ships C2Pped2Policies
+       (QRReorganization<InverseQRPolicy>) and a C2Pped2Set.
+     - So a Cⁿ set with the Pped2 policy looks buildable, but it was not built or run here. Whether the jets' own
+       wrapping gains alike is unknown.
