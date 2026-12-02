@@ -1,0 +1,7 @@
+D3 FLOAT controls: K-rep Lambda 2.7528948273 vs D1 2.7528948264 (True); C-id True; C-symp 9.98e-13 (True) -> PASS
+D3 t1 35 (line t 35.000000): ln S 4.7083 ; ln G 7.3974 (exc_x 1.355e-05 -> 2.211e-02) ; G/S 14.7 ; READING WRAPPING ; desc: exc_x(T)/P_x 24.3, max ln sigma(t1->t) 4.7083
+D3 t1 50 (line t 49.093750): ln S 4.2571 ; ln G 6.1270 (exc_x 4.827e-05 -> 2.211e-02) ; G/S 6.49 ; READING IN BETWEEN ; desc: exc_x(T)/P_x 14.4, max ln sigma(t1->t) 4.2571
+D3 t1 75 (line t 73.937500): ln S 2.6582 ; ln G 4.8727 (exc_x 1.692e-04 -> 2.211e-02) ; G/S 9.16 ; READING IN BETWEEN ; desc: exc_x(T)/P_x 9.96, max ln sigma(t1->t) 3.1614
+D3 t1 100 (line t 99.750000): ln S 2.5172 ; ln G 4.0503 (exc_x 3.851e-04 -> 2.211e-02) ; G/S 4.63 ; READING IN BETWEEN ; desc: exc_x(T)/P_x 6.6, max ln sigma(t1->t) 3.0656
+D3 CHECK 1 READING (headline t1 = 100): IN BETWEEN
+D3 FLOAT secs 11.2

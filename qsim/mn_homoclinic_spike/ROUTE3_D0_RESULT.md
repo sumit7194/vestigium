@@ -239,3 +239,25 @@ Amendment D2-W4 (7e5ec29). Same stamped binary; gate GO at once (niced 788%). Ou
    332, JP2 width 1.06e6. Reported as printed; diag mode gives no reading on them.
 4. W4's genuine ln σ path is the same orbit as W3's (same β̄, same centre). So the difference in remark 1 is a difference
    between set sizes on one orbit, not between orbits.
+
+## D3 check 1 result (float, run 2026-12-02 07:46:03 IST at 8032a35, PID 5369, 11.2 s, 1 core, nice 10)
+
+Output capd/dev_out/d3/d3_float.{log,json}. Controls PASS: K-rep Λ_full 2.7528948273 against D1's 2.7528948264; C-id;
+C-symp 9.98e−13. Verbatim:
+
+    D3 t1 35 (line t 35.000000): ln S 4.7083 ; ln G 7.3974 (exc_x 1.355e-05 -> 2.211e-02) ; G/S 14.7 ; READING WRAPPING ; desc: exc_x(T)/P_x 24.3, max ln sigma(t1->t) 4.7083
+    D3 t1 50 (line t 49.093750): ln S 4.2571 ; ln G 6.1270 (exc_x 4.827e-05 -> 2.211e-02) ; G/S 6.49 ; READING IN BETWEEN ; desc: exc_x(T)/P_x 14.4, max ln sigma(t1->t) 4.2571
+    D3 t1 75 (line t 73.937500): ln S 2.6582 ; ln G 4.8727 (exc_x 1.692e-04 -> 2.211e-02) ; G/S 9.16 ; READING IN BETWEEN ; desc: exc_x(T)/P_x 9.96, max ln sigma(t1->t) 3.1614
+    D3 t1 100 (line t 99.750000): ln S 2.5172 ; ln G 4.0503 (exc_x 3.851e-04 -> 2.211e-02) ; G/S 4.63 ; READING IN BETWEEN ; desc: exc_x(T)/P_x 6.6, max ln sigma(t1->t) 3.0656
+    D3 CHECK 1 READING (headline t1 = 100): IN BETWEEN
+
+- **Prediction (registered):** t1 = 100 IN BETWEEN (G/S ≈ 3–10): **hit** (4.63); t1 = 35 WRAPPING: **hit**; t1 = 50,
+  75 IN BETWEEN or WRAPPING: **hit** (both IN BETWEEN).
+- **Descriptive:**
+  - Over [100, T_stop], the genuine stretch is e^2.52 ≈ 12×, while the excess grew 57×. Genuine stretch accounts for
+    about 62% of the log-growth (2.52 of 4.05).
+  - Linear box transport of the whole excess vector at t 100 under-predicts exc_x(T) by 6.6×. The rest is injection or
+    wrapping after t 100.
+  - The late slope is therefore partly genuine and partly not. A set-type change can at most address the non-genuine
+    ≈ 1.5 of ln growth over [100, T].
+- Check 1 reads IN BETWEEN, which triggers check 3 by the registered rule.
