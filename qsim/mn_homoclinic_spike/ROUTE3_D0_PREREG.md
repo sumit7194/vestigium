@@ -791,3 +791,14 @@ memo for Sumit, relayed by the Bridge.
   - The fleet INFORM is now one per value of L (niced total > L while an O1 pass runs; inform only).
   - The first harness (PID 35280, launched 09:06 at 9b25db5) was stopped by its exact PID while it WAITED at its first
     gate, before any pass started (logged in scratch/own_process_stops.log). It is relaunched from this commit.
+- **O1 start-gate change (10:25 IST, the Bridge's ruling; after the controls, before K-v8).**
+  - O1 is Sumit's first priority today. The gate is now "summed niced CPU % (the fleet without O1) ≤ L", replacing
+    "niced + 100 ≤ L". O1 may put the fleet about 100 over L for a while. Cuspis's office controller pauses its newest
+    Mac lane after 10 minutes over 800, so the fleet comes back under L with O1 running. The FLEET INFORM line is kept.
+  - L until 12:00 today: 1000 (written 10:24). The 12:00 writer still puts 800.
+  - The harness from eac84f8 (PID 36605) was stopped by its exact PID at 10:24:47 while it WAITED at the gate before
+    K-v8: no pass was running, and Stage 0 had ended with O1 CONTROLS PASS (logged in scratch/own_process_stops.log).
+    Its log, dev_out/o1/o1_run.log, is kept as it is.
+  - It is relaunched from this commit with `--resume-v8 1.28`. That skips Stage 0 only if dev_out/o1/o1_controls.read
+    holds "O1 CONTROLS PASS", and it adds the earlier wall (09:08:15 to 10:24:47 = 1.28 h) to O1's wall, so the tally
+    and the 2× INFORM count all of O1. The new log is dev_out/o1/o1_run2.log. No reading, spec or pass changes.
