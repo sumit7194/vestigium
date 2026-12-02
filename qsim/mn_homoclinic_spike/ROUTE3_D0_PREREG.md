@@ -627,3 +627,15 @@ memo for Sumit, relayed by the Bridge.
   - the restructured option(s), with a rough build cost;
   - my recommendation.
 - No fix is built until Sumit's word.
+- **Check 3 implementation note (≈ 07:52 IST, after check 1 read IN BETWEEN at 5f496d6, before any check-3 run):**
+  - d0_main.cpp: widprint0 is templated on the set type, with a `set0` key for diag0 only. For the tripleton, Br
+    (= B·r) is not available through CAPD's public accessors, so it prints 0; it is descriptive only and not used by the
+    reading.
+  - Specs: capd/d0_specs/d3_c0_{rect2,norg,pped2,trip}.spec. Reader: d3_read.py (self-test d3_read_test.py PASS). My
+    added outcomes are NO BASELINE, INVALID (K-start) and NOT AVAILABLE. Harness: d3_run.sh.
+  - A dev smoke of the build from the uncommitted source ran all four variants to t = 2 (under 1 s each, scratch specs,
+    not a reading). All start lines equal W4's.
+  - A dry run of a harness copy (fake binary, short timers in the copy, no timeout) gave TALLY lines, one INFORM, FAILS
+    detection and graded readings as written.
+  - The harness tally counts wall time from harness start, including any gate wait. It can overstate core-h, never
+    understate.

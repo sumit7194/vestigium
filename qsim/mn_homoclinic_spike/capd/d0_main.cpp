@@ -26,6 +26,8 @@
 //                                   the C1 Taylor solver; WID lines with aff from mid(C) and CAPD's own remainder B r)
 //   D1 spec keys (diagnostic only): 'diagT T' stops the time map at T (no Poincare step; RESULT ... TIMEMAP_DONE);
 //   'zeroseed 1' drops the lift remainder from the start set (NON-RIGOROUS: the set no longer encloses the lifted set).
+//   D3 check 3 key (diag0 only): 'set0 rect2|norg|pped2|trip' picks the C0 set: MpC0Rect2Set (default), MpC0Rect2Set with
+//   setFactor(1e300) (reorganisation never fires: no reorganisation), MpC0Pped2Set, MpC0TripletonSet. A SET0 line names it.
 // Checkpoints (amendment A2): every pass's jet is written exactly (MPFR %Ra hex bounds) to <dump>_<thin|set><n>.jet when the
 // spec has 'dump PREFIX'; 'load thin<n> FILE set<n> FILE ...' reads a pass back instead of computing it (LOADED line).
 // No watchdog, no caps (no-hard-caps rule).
@@ -111,7 +113,7 @@ static std::vector<int> mpix(const capd::vectalg::Multipointer& m) { return std:
 // affine image of the initial parallelepiped, sum_j |mid(D) B5|_ij 2 r0_j (D = the set's first-order jet, mid); exc = hull - aff
 // (the non-affine part: C0 remainder plus wrapping; CAPD's own r, B are private, so this is the accessible measure);
 // J<k> = max width over the order-k jet coefficients (rows 0..3), with that order's max |mid| (mag).
-static bool g_diag = false, g_diag0 = false, g_zeroseed = false; static bool g_hasT = false; static MpInterval g_diagT(0);
+static bool g_diag = false, g_diag0 = false, g_zeroseed = false; static std::string g_set0 = "rect2"; static bool g_hasT = false; static MpInterval g_diagT(0);
 template <class SetT> static void widprint(const char* tag, long step, const MpInterval& t, double h, const SetT& s, const IM& B5, const IV& r0, int n) {
   IV v = (IV)s; IM D = (IM)s; std::printf("WID %s step %ld t %.6f h %.3e hull", tag, step, dU(t.rightBound()), h);
   double hull[4], aff[4];
@@ -127,8 +129,10 @@ template <class SetT> static void widprint(const char* tag, long step, const MpI
 }
 // D1: the C0-only set's line. aff = sum_j |mid(C)_ij| 2 r0_j (C = CAPD's matrix on r0; at the start C = B5, so the start
 // line equals the C^n run's); exc = hull - aff; Cw = max width of C over rows 0..3; Br = per-component width of B r.
-static void widprint0(const char* tag, long step, const MpInterval& t, double h, const capd::MpC0Rect2Set& s, int n) {
-  IV v = (IV)s; IM C = s.get_C(); IV r0 = s.get_r0(); IV Br = s.get_B() * s.get_r();
+template <class SetT> static IV brOf(const SetT& s) { return s.get_B() * s.get_r(); }
+static IV brOf(const capd::MpC0TripletonSet& s) { IV z(4); for (int i = 0; i < 4; ++i) z[i] = MpInterval(0); (void)s; return z; }   // D3: Br not printed for the tripleton (prints 0)
+template <class SetT> static void widprint0(const char* tag, long step, const MpInterval& t, double h, const SetT& s, int n) {
+  IV v = (IV)s; IM C = s.get_C(); IV r0 = s.get_r0(); IV Br = brOf(s);
   std::printf("WID %s step %ld t %.6f h %.3e hull", tag, step, dU(t.rightBound()), h); double hull[4], aff[4];
   for (int i = 0; i < 4; ++i) { hull[i] = wid(v[i]); std::printf(" %.3e", hull[i]); }
   std::printf(" aff"); for (int i = 0; i < 4; ++i) { double a = 0; for (int j = 0; j < n; ++j) a += amag(MpInterval(C[i][j].mid().leftBound())) * 2 * dU(r0[j].rightBound()); aff[i] = a; std::printf(" %.3e", a); }
@@ -184,9 +188,15 @@ static JetT phiJet(const Problem& pb, int n, const IV& um, const IM& C3, const I
   if (g_zeroseed) { for (int i = 0; i < 5; ++i) rem[i] = MpInterval(0); std::printf("ZEROSEED NON-RIGOROUS DIAGNOSTIC: the lift remainder is dropped\n"); }
   if (g_diag0) {                                                            // D1 (i): the SAME start set as a C0-only Lohner set
     capd::MpIMap f0(mn_vf5, 5, 5, 5, 1); mn_setpar(f0); capd::MpIOdeSolver s0(f0, pb.torder); s0.setAbsoluteTolerance(pb.tol); s0.setRelativeTolerance(pb.tol);
-    capd::MpITimeMap tm0(s0); capd::MpC0Rect2Set z(c, B5, r0, rem); MpInterval T0 = g_hasT ? g_diagT : pb.Tstop;
-    widprint0("start", 0, MpInterval(0), 0.0, z, 5); tm0.stopAfterStep(true); long st = 0; double tp = 0;
-    do { tm0(T0, z); ++st; double tc = dU(tm0.getCurrentTime().rightBound()); widprint0("step", st, tm0.getCurrentTime(), tc - tp, z, 5); tp = tc; } while (!tm0.completed());
+    capd::MpITimeMap tm0(s0); MpInterval T0 = g_hasT ? g_diagT : pb.Tstop; long st = 0;
+    auto run0 = [&](auto& z) { widprint0("start", 0, MpInterval(0), 0.0, z, 5); tm0.stopAfterStep(true); double tp = 0;
+      do { tm0(T0, z); ++st; double tc = dU(tm0.getCurrentTime().rightBound()); widprint0("step", st, tm0.getCurrentTime(), tc - tp, z, 5); tp = tc; } while (!tm0.completed()); };
+    std::printf("SET0 %s\n", g_set0.c_str()); std::fflush(stdout);
+    if (g_set0 == "rect2") { capd::MpC0Rect2Set z(c, B5, r0, rem); run0(z); }
+    else if (g_set0 == "norg") { capd::MpC0Rect2Set z(c, B5, r0, rem); z.setFactor(1e300); run0(z); }
+    else if (g_set0 == "pped2") { capd::MpC0Pped2Set z(c, B5, r0, rem); run0(z); }
+    else if (g_set0 == "trip") { capd::MpC0TripletonSet z(c, B5, r0, rem); run0(z); }
+    else throw std::runtime_error("set0 must be rect2|norg|pped2|trip");
     if (g_hasT) diagDone(st, t0);
     throw std::runtime_error("diag0 needs diagT");
   }
@@ -271,6 +281,7 @@ int main(int argc, char** argv) {
     std::string dump = S.kv.count("dump") ? S.v("dump")[0] : "";
     if (S.kv.count("diagT")) { if (mode != "diag" && mode != "diag0") throw std::runtime_error("diagT is for diag modes only"); g_hasT = true; g_diagT = S.q("diagT"); std::printf("DIAGT %s\n", S.v("diagT")[0].c_str()); }
     if (S.kv.count("zeroseed")) { if (mode != "diag" && mode != "diag0") throw std::runtime_error("zeroseed is for diag modes only"); g_zeroseed = true; }
+    if (S.kv.count("set0")) { if (mode != "diag0") throw std::runtime_error("set0 is for diag0 only"); g_set0 = S.v("set0")[0]; }
     if (mode == "diag0") { g_diag0 = true; phiJet(pb, nset.at(0), u0, C3, r3, false, sec); return 0; }
     if (mode == "diag") {                                                    // A2: one set pass with width prints; no R, no cost reading
       g_diag = true; int nn = nset.at(0); JetT JS = phiJet(pb, nn, u0, C3, r3, false, sec);
