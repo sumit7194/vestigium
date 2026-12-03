@@ -26,3 +26,7 @@ Reader's output, verbatim (out/plants.read, out/all.read):
 - Both plants were refused as UPWARD. The INDEFINITE branch was exercised only in the reader's self-test.
 - P2 rests on a float minimum; P1 does not.
 - The start gate held the run seven times for 60 s (niced + 100 > 900), before ball2 and ball5. The gate acts only at each box's start; the fleet total while a box ran was not limited by it.
+
+## Added 2026-12-03 (the Bridge's acceptance; append-only)
+- Both plants were refused as UPWARD, so no run exercised the INDEFINITE refusal path (only the reader's self-test did).
+- The plants share the step logic with the targets (same program, same loop). They show that an early crossing is seen by that logic; they are not an independent implementation of it.
