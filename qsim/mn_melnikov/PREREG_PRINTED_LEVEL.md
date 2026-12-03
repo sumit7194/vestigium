@@ -32,3 +32,6 @@ Planned, 1 core, nice 10 (harness with no_bg_nice): P1 seconds; K-old 1954 + 224
 - [B5] Start gate before each pass: niced sum + 100 ≤ scratch/fleet_core_limit (800 under the office rule; missing = WAIT). printed/PAUSE holds before the next pass. INFORM once at 2 × 7.3 h wall, never a stop; no cap, no watchdog, no timeout. tools/guarded_launch.sh only.
 - A pass whose rc is 0 is skipped on a relaunch; an interrupted pass reruns whole. Outputs in printed/.
 - Stop and tell the Bridge: self-test, P1, K-old or P2 not as registered, a level gate false in the counted run, or a pass rc ≠ 0.
+
+## 7. Setup correspondence (appended with the code, before any run)
+The claim is Theorem 2 at "the same M, a, E, L" as Theorems 1 and 3: (M, a) = (5, 3), the decimals of the paper's display read from paper/mn_chaos.tex at run time, the unstable spherical orbit of that level and its homoclinic loop, α = −1/3 (MEL_SIGN −1, G2), first order in β. The run is at exactly these values (G1p), with the published pipeline's integrands (mel_gen.py unchanged, sha256 f0dd82282329577a… in launch.log), precision (128 bits) and integrator tolerances. The quantity is the same as in RESULT.md stages 1 and 2 (L2, L4, T3 of the MN quadrupole); only the level differs. The one T3 point (0.13, 0.6) is the point of the claim's old certificate.
