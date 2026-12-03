@@ -44,3 +44,6 @@ Plants about 0.11 core-h (P1 about 260 s, P2 about 130 s), targets about 0.38 (S
 - Plant windows: P1's refusing step must intersect t in [106.8, 110.9]; P2's must intersect [80, 84]. Kind UPWARD (ydot certainly > 0) or INDEFINITE. In both, at least one downward touching step must precede it.
 - Box names: cone, ball1 .. ball8. p1 uses the fp ball (S2's fp centre and r), p2 the same box.
 - Harness: first_return/fr_run.sh (plants, plant reading, targets, target reading; sequential). Reader: first_return/fr_read.py, self-test fr_read_test.py. Binary: capd/first_return (new name).
+
+## 8. Setup correspondence (appended with the code, before any run)
+The runs are at beta = 3/100, (M, a) = (5, 3) (k = 4, alpha = -1/3), E = 0.93528150456799871854, L = 12.972532035607280691, the same exact rationals as s2_main.cpp; section y = 0, ydot > 0. This is the setting of Theorem 1, and the claim checked is Theorem 1's "first-return" wording at this beta only.
