@@ -41,3 +41,12 @@ Elapsed time of the passes, from their own totals (wall, not CPU): 7.77 h on 1 c
 
 ## 5. What this leaves
 The text for the two outcomes (draft 5) and any publication decision. Nothing here is pushed or sent out.
+
+## 6. Addendum, 2026-12-04: the cause of the T3 shift (arithmetic on the two T3 records; nothing run)
+Section 3 says the cause was not investigated. It has now been traced, from T3.json and printed/T3_printed.json alone.
+- T3 moves only through C (q changes by 7.7e-21 relative). C² = (2/κ)(I_core.upper + I_tail.upper), and C moved by 1.29783e-9 relative (T3 by the same).
+- The tail moved by 5.9194188e-9 relative, which equals (Fmax ratio)² − 1. Fmax went from 966.65671443939208984375 to 966.65671730041503906250, a step of exactly 3 · 2⁻²⁰. Both are integers below 2³⁰ times 2⁻²⁰ (1013613031 and 1013613034), that is, values of a 30-bit magnitude, which is the precision Arb gives its ball radii.
+- The core upper bound, solved back from C, moved by 2.8312e-7 = 38.00 · 2⁻²⁷. The tail gives 89.0% of the change in I_core + I_tail, the core 11.0%.
+- So both parts sit on the grid of Arb's 30-bit radii. INFERRED: the level change of 3e-19 changed some low bits, and the upward rounding of wide-box radii moved the upper bounds by a few units. The intermediate boxes are not in the logs, so this step is not proved.
+- It is not a sign of an error in the level: an upper bound is valid at any of these values. The dominant fact is that T3 is a rounded-up bound, with a grain of about 1e-9.
+- The sentence in section 3, "I have not investigated the cause (INFERRED)", is superseded by this section.
