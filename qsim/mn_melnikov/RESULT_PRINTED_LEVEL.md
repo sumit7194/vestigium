@@ -50,3 +50,6 @@ Section 3 says the cause was not investigated. It has now been traced, from T3.j
 - So both parts sit on the grid of Arb's 30-bit radii. INFERRED: the level change of 3e-19 changed some low bits, and the upward rounding of wide-box radii moved the upper bounds by a few units. The intermediate boxes are not in the logs, so this step is not proved.
 - It is not a sign of an error in the level: an upper bound is valid at any of these values. The dominant fact is that T3 is a rounded-up bound, with a grain of about 1e-9.
 - The sentence in section 3, "I have not investigated the cause (INFERRED)", is superseded by this section.
+
+## 7. Correction, 2026-12-04 (append-only)
+Section 3 says T3 "is an upper bound from adaptive complex integration" and that a small change of input balls "can move it this much", as the reason for its shift. That reason is not supported: the T3 integration used the same number of evaluations at both levels (48344048), so the subdivision did not change. The cause traced in section 6 stands, and section 3's sentence is withdrawn. Nothing else changes.
