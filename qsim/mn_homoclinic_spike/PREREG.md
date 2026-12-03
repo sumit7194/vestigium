@@ -687,3 +687,30 @@ one core, so it needs the gate. Where A10 is stricter than A6/A8, A10 wins. Noth
 - **No numerical hypothesis, constant or result changes.** S2, control (iv) and Option 0 use exactly the lemma's
   stated hypotheses and conclusion.
 - The preprint v3 draft carries the repaired proof (branch preprint-v3-packet).
+
+## A14. Step 0: a sharper slope and a tighter fixed-point radius (labelled addendum, 2026-12-03 11:53 IST; append-only)
+- **Status.** Registered for MN only. No certified run uses it before the Bridge's further word. It changes no past result: A11, A13 and every published number stand. Written by Claude Opus 5.5 (Quantum). Both lemmas were proposed by Claude Fable 5.2; they were read CORRECT by a cold AI reader, and this wording was read CORRECT by the Bridge (its additions are included). No human expert has read it.
+- **Seen before registration (disclosed):** every number below was computed, from committed outputs only, before this text was committed.
+- **Lemma S.** Setting and hypotheses: A11 with its erratum, (H1), (H2); D = {|u − u\*| ≤ δ\*}; h the C¹ graph over D; g(u) = F^u(u, h(u)). *Claim:* |h′| ≤ L′ := |c|_max/(μ − |d|_max) on D.
+  1. *Invariance.* Take u ∈ D with g([u\*, u]) ⊂ D. Let y = P(x), x on the graph over [u\*, u]. Then |y_u − u\*| ≤ δ\*. Also |y_s − s\*| ≤ L|y_u − u\*|, because along the segment from p\* to x the mean-value matrix lies in [M] (B and [M] are convex), x − p\* ∈ K, and (H1) maps K into itself: |c + d t| ≤ |c|_max + |d|_max L ≤ Lμ ≤ L(a + b t) for |t| ≤ L. So y ∈ B by the choice of δ\*; x ∈ A, so y ∈ A. The image is a connected subset of W^u(p\*) ∩ A containing p\*, so it lies in Γ, a graph: F^s(u, h(u)) = h(g(u)).
+  2. *Covering.* g(u\*) = u\* and g′ = F^u_u + F^u_s h′ ≥ a_min − |b|_max L = μ > 1 on D. So g is increasing and |g(u) − u\*| ≥ μ|u − u\*|. By the intermediate value theorem each v ∈ D is g(u) for exactly one u ∈ D, with |u − u\*| ≤ |v − u\*|/μ and g([u\*, u]) = [u\*, v] ⊂ D. Injectivity of P is not used.
+  3. *Bound.* m := sup_D |h′| ≤ L is finite. Differentiate step 1 at u: h′(v) g′(u) = F^s_u + F^s_s h′(u), the partials taken at a point of B, hence in [M]. At the edge of D the identity is differentiated one-sidedly (h is C¹ on the closed D). So |h′(v)| ≤ (|c|_max + |d|_max m)/μ for all v ∈ D, i.e. m(μ − |d|_max) ≤ |c|_max; by (H2) |d|_max < 1 < μ. ∎
+  - *Use:* η′ = ρ′ + L′(|ū| + ρ′); the tangent lies in ũ + [−L′, L′] s̃. The reach δ\* still uses L.
+- **Lemma R.** T(x) = x − A F(x); max norm; Y ≥ |A F(x̄)|, Z ≥ sup ‖I − A DF‖ over the closed ball B(x̄, r) on which Y + Z r < r was tested. The certified zero z\* lies in that same closed ball, so |z\* − x̄| ≤ r is available, and T(z\*) = z\*. Hence |z\* − x̄| ≤ |T(z\*) − T(x̄)| + |T(x̄) − x̄| ≤ Z|z\* − x̄| + Y ≤ Y + Z r. ∎ *Use:* ρ′ = ‖T⁻¹‖_∞ (Y + Z r), T the frame.
+- **MN values, β = 3/100** (Arb, 256 bit, rounded outward; from s2v4/mn and s2/mn; script local, sha256 0b58f57023142918bb8c473c3b421827cc9b7e3ca1fa72ca304e36a18c61241c): L′ ≤ 3.484291e-4; fixed-point radius ≤ 1.546059e-21; ρ′ ≤ 2.2074e-21; η′ ≤ 7.981596e-16. The half BVP re-evaluated on the committed dump at the same r (its C¹ boxes contain the smaller ones):
+
+| | S2 constants | S | S + R |
+|---|---|---|---|
+| η ≤ | 2.755667e-14 | 7.983002e-16 | 7.981596e-16 |
+| Y ≤ | 7.835357e-16 | 2.270048e-17 | 2.269649e-17 |
+| Z ≤ | 3.422212e-4 | 1.008488e-5 | 1.008488e-5 |
+| v_x width ≤ | 5.552e4 | 5.551e4 | 5.551e4 |
+
+  - *What it does NOT do:* the v_x width does not move. It comes from the derivative enclosures, not from L. Step 0 helps the fit, not the direction clause. These values share S2's enclosures and are not independent of them.
+- **Plants.**
+  - *Code-consistency plants* (they show that a wrong formula is refused, NOT that the lemma is sound): the checker must refuse L′ divided by 10, and a fixed-point radius below Y + Z r.
+  - *Soundness test with power, for S* (script local, sha256 ee1eb0998dc56a3f34e9c6e803d34077082e017c158be3535a5f5a1a3e05f894; arithmetic on committed dumps): tilt the frame, ũ → ũ + τ s̃. The manifold's slope at p\* is then near −τ and is enclosed from the fixed-point ball's derivative alone, without Lemma S. L′ in the tilted frame must be ≥ that slope (it can fail), and planted versions must fall below it. H1/H2 were checked in each tilted frame, and the tilted box lies inside the hull box.
+    - τ = ±1/100: L′/slope 1.036 (both signs); τ = ±1/20: 1.009 and 1.008; τ = 1/10: 1.006 (ratios are displays, rounded up). L′ ≥ slope in all five.
+    - Planted L′/10, L′/2 and |c|/(2μ): REFUTED in all five. Planted denominator 1.02μ + 2|d|: refuted at |τ| ≥ 1/20, not at 1/100. At τ = 0 nothing is refuted (the true slope is below 1e-13), so the untilted frame has no power.
+    - *Limit:* it tests the formula at p\* only, on one [M]. Over the rest of D, S rests on its proof. R has no soundness plant; it rests on its proof.
+- **If used later, the code changes:** cone prints L′ (rounded up) beside L; fp prints Y + Z r; bvp uses L′ in η and the tangent and L in δ\*; the Tier-1 checker recomputes all of them.
