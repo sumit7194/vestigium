@@ -1,0 +1,11 @@
+controls all pass ok -> [True, True, True, True, True, True]
+K-R and K1 must FAIL ok -> [True, False, False, True, True, True]
+MEETS ok -> O1 READING w 1e-2: MEETS rho8* 2.5000e-04 <= 0.0005 (rho8(D deg 1) 2.0638e-01; rho8(D deg 2) 2.5000e-04; v8 1.0000e+11 -1.0000e+11); P(w) 35.6 core-h (TAMED; c8(4) 3600 s, c8(2) 1800 s INFERRED proxy)
+MISSES ok -> O1 READING w 1e-2: MISSES rho8* 1.5000e-03 = 3 x the bar (rho8(D deg 1) 1.5000e-03; rho8(D deg 2) 1.5000e-03; v8 1.0000e+11 -1.0000e+11)
+UNREADABLE ok -> O1 READING w 1e-2: UNREADABLE (stage did not finish: RESULT d0 mn REFUSED_OR_ERROR sqrt)
+INVALID (K-v8 FAIL) ok -> O1 READING w 1e-2: INVALID (K-v8 FAIL)
+projection TAMED ok -> 35.6 core-
+v2 parses the real KV8 v8 line ok -> ((182314066915.49652, 121333065269.01717), 'PASS')
+o1_read (old) FAILS on the real line ok -> False
+UNREADABLE with the real line ok -> O1 READING w 1e-2: UNREADABLE (stage did not finish: RESULT d0 mn REFUSED_OR_ERROR sqrt)
+O1 READER V2 SELFTEST PASS
