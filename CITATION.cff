@@ -6,10 +6,10 @@ version: "v2026.12.04"
 date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/sumit7194/vestigium"
-doi: "[RELEASE DOI]"
+doi: "10.5281/zenodo.24817536"
 identifiers:
   - type: doi
-    value: "[RELEASE DOI]"
+    value: "10.5281/zenodo.24817536"
     description: "Zenodo DOI of this version (v2026.12.04)"
   - type: doi
     value: "10.5281/zenodo.24706058"
