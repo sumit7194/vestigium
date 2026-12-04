@@ -62,7 +62,7 @@
 - All checks described as independent were done by separate AI sessions or systems, not by human peer review. No
   external expert has yet read the proofs.
 
-**Code and certificates:** vestigium [TAG], [RELEASE DOI] (all versions 10.5281/zenodo.24602463). Versions 2 and 3's
+**Code and certificates:** vestigium v2026.12.04, [RELEASE DOI] (all versions 10.5281/zenodo.24602463). Versions 2 and 3's
 runs are in v2026.11.28 (doi:10.5281/zenodo.24602464) and v2026.12.01 (doi:10.5281/zenodo.24706058).
 
 ## Keywords
@@ -72,7 +72,7 @@ homoclinic orbit; Smale horseshoe; topological entropy; Melnikov method; AI-assi
 ## Related identifiers
 | Relation | Identifier | Resource |
 |---|---|---|
-| isSupplementedBy | [RELEASE DOI] | Software (vestigium [TAG]) |
+| isSupplementedBy | [RELEASE DOI] | Software (vestigium v2026.12.04) |
 | isSupplementedBy | 10.5281/zenodo.24706058 | Software (vestigium v2026.12.01; the runs of Theorems 1 and 3) |
 | isNewVersionOf | 10.5281/zenodo.24706112 | This preprint, version 3 |
 | cites | 10.1017/S0143385700009500 | Robinson 1988, Ergodic Theory Dynam. Systems 8 (cited, not read; as in the paper) |

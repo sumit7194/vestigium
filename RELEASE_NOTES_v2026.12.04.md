@@ -1,9 +1,8 @@
-# vestigium [TAG]: the Manko–Novikov paper, version 4 (corrections; computer-assisted proofs; AI-assisted)
+# vestigium v2026.12.04: the Manko–Novikov paper, version 4 (corrections; computer-assisted proofs; AI-assisted)
 
 **DOI:** this version's DOI is shown on its Zenodo record (a release cannot contain its own DOI). Concept DOI, all
 versions: [10.5281/zenodo.24602463](https://doi.org/10.5281/zenodo.24602463). The previous version is v2026.12.01,
 doi:10.5281/zenodo.24706058; its notes (RELEASE_NOTES_v2026.12.01.md) and those of v2026.11.28 still apply.
-This file is renamed RELEASE_NOTES_[TAG].md when the tag is made.
 
 ## What this release is for
 It holds the code and outputs behind version 4 of the paper (paper/mn_chaos.tex and .pdf). Version 4 corrects

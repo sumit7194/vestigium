@@ -4,7 +4,7 @@ Steps, on the record of version 3 (doi:10.5281/zenodo.24706112), signed in as th
 1. Open the record → "New version". Zenodo copies the metadata of version 3 and gives a reserved DOI for version 4.
 2. **Files:** remove the four files of version 3; upload `mn_chaos.pdf`, `SUMMARY.pdf`, `REFEREE_GUIDE.md`, `README.md`,
    `SHA256SUMS.txt` from this folder, AFTER the software release exists and its DOI has replaced every "[RELEASE DOI]"
-   and "[TAG]" (paper, summary, guide, README, description) and the PDFs are rebuilt and the checksums remade.
+   (paper, summary, guide, README, description) and the PDFs are rebuilt and the checksums remade.
    Preview file: `mn_chaos.pdf`.
 3. **Resource type:** Publication / Preprint (unchanged).
 4. **Title:** unchanged: "Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and a Melnikov

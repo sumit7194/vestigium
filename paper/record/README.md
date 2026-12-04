@@ -17,7 +17,7 @@ stated for the reduced flow on a compact invariant set.
 | `SHA256SUMS.txt` | SHA-256 checksums of the files above. |
 
 ## The code and certificates
-The code, specifications, outputs and checkers are in the software record **vestigium [TAG]**, [RELEASE DOI] (all
+The code, specifications, outputs and checkers are in the software record **vestigium v2026.12.04**, [RELEASE DOI] (all
 versions: doi:10.5281/zenodo.24602463). That record supplements this one. One gate of the recomputed Melnikov
 certificate (G3) compares with an outside implementation that is not in the record, so it cannot be rerun from the
 record; the release notes explain this.
