@@ -1,0 +1,9 @@
+G1p printed True {'tex_strings_match': True, 'krawczyk_inside': True, 'radius_lt_1e_25': True, 'R_contains_0': True, 'dR_contains_0': True, 'Z_contains_0': True, 'd2R_pos': True, 'E_lt_1': True, 'Q_pos': True, 'ru_near_16': True, 'zm_near_half': True, 'rt_gt_ru_gt_r4': True, 'deflation_remainders_contain_0': True} {'R': '[+/- 2.77e-31]', 'dR': '[+/- 4.72e-32]', 'Z': '[+/- 6.33e-35]', 'd2R': '[123.65426132302197040567820678243236 +/- 7.28e-33]', 'ru_minus_16': '[-2.5548795375488073e-19 +/- 8.19e-36]', 'zm_minus_half': '[-3.9276455189885891e-20 +/- 2.14e-37]'}
+G1 True E [0.93528150456799871854000000000000000000 +/- 3.47e-39] kappa [7.8630229976460697874912814032118969 +/- 3.82e-35] Ups [15.0122754941206971731003693563733413 +/- 3.61e-35]
+G2 {'orbit_eq': True, 'mass_shell': True, 'worst_shell': 6.677808955451956e-35, 'PASS': True, 'sign': -1}
+G5 {'psi_vs_mpmath_worst': 6.107060494506416e-39, 'PASS': True}
+G3 {'worst_rel': 5.702011077416562e-14, 'PASS': True}
+L2_M {'value': '[+/- 4.01e-23]', 'mid': 2.31602995388282e-37, 'rad': 4.009290512768236e-23, 'excludes_0': False, 'tail': '[9.04476011544478175482011091990310e-31 +/- 8.70e-64]', 'evals': 3083, 'seconds': 1564.0, 'prec': 128, 'gates_ok': True}
+L2_a {'value': '[+/- 4.18e-23]', 'mid': 1.4908573100906734e-36, 'rad': 4.1741536560210956e-23, 'excludes_0': False, 'tail': '[6.25006489281506812391391666758148e-31 +/- 6.45e-64]', 'evals': 2996, 'seconds': 1488.9, 'prec': 128, 'gates_ok': True}
+L1_sabotage {'value': '[210.185664941218034045 +/- 1.14e-19]', 'mid': 210.18566494121802, 'rad': 6.398767386643933e-20, 'excludes_0': True, 'tail': '[4.92768211713725213487135362969850e-30 +/- 4.83e-63]', 'evals': 1792, 'seconds': 384.2, 'prec': 128, 'gates_ok': True}
+total 3438 s

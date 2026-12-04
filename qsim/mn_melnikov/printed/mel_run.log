@@ -1,0 +1,74 @@
+GATE 2026-12-03 19:33:33 niced 498% + 100 <= 800 : GO
+== selftest 2026-12-03 19:33:33
+selftest PID 97309
+rc selftest 0 2026-12-03 19:33:38 wall 0.001 h maxrss 0 KB
+GATE 2026-12-03 19:33:38 niced 460% + 100 <= 800 : GO
+== p1 2026-12-03 19:33:38
+p1 PID 97348
+rc p1 0 2026-12-03 19:33:43 wall 0.003 h maxrss 0 KB
+P1 REFUSED AS NAMED (failed clauses ['Z_contains_0', 'dR_contains_0', 'deflation_remainders_contain_0'])
+GATE 2026-12-03 19:33:43 niced 429% + 100 <= 800 : GO
+== kold_L2 2026-12-03 19:33:43
+kold_L2 PID 97395
+rc kold_L2 0 2026-12-03 20:16:27 wall 0.715 h maxrss 97200 KB
+GATE 2026-12-03 20:16:27 niced 404% + 100 <= 800 : GO
+== kold_L4 2026-12-03 20:16:27
+kold_L4 PID 16855
+rc kold_L4 0 2026-12-03 21:06:44 wall 1.553 h maxrss 98432 KB
+KOLD PASS (G1, G2, G3, G5, L2_beta, L4_beta reproduce CHECKS.json, timings aside)
+GATE 2026-12-03 21:06:44 niced 554% + 100 <= 800 : GO
+== p2 2026-12-03 21:06:44
+p2 PID 38078
+rc p2 0 2026-12-03 21:43:13 wall 2.161 h maxrss 22640 KB
+P2 comparison FIRED (|L2_plant - L2_old| > 1e-17 for every pair) ; |diff| [6.45945e-12 +/- 2.02e-18]
+GATE 2026-12-03 21:43:13 niced 102% + 100 <= 800 : GO
+== p2b 2026-12-03 21:43:13
+p2b PID 50355
+rc p2b 0 2026-12-03 22:16:40 wall 2.719 h maxrss 97296 KB
+GATE 2026-12-03 22:16:40 niced 295% + 100 <= 800 : GO
+== L2 2026-12-03 22:16:40
+L2 PID 60100
+rc L2 0 2026-12-03 23:55:52 wall 4.372 h maxrss 97728 KB
+GATE 2026-12-03 23:55:52 niced 211% + 100 <= 900 : GO
+== controls 2026-12-03 23:55:52
+controls PID 10712
+rc controls 0 2026-12-04 00:53:14 wall 5.328 h maxrss 85216 KB
+GATE 2026-12-04 00:53:14 niced 273% + 100 <= 900 : GO
+== L4 2026-12-04 00:53:14
+L4 PID 28325
+rc L4 0 2026-12-04 01:28:06 wall 5.909 h maxrss 28080 KB
+GATE 2026-12-04 01:28:06 niced 272% + 100 <= 900 : GO
+== g5full 2026-12-04 01:28:06
+g5full PID 38871
+rc g5full 0 2026-12-04 01:28:11 wall 5.911 h maxrss 0 KB
+GATE 2026-12-04 01:28:11 niced 263% + 100 <= 900 : GO
+== T3 2026-12-04 01:28:11
+T3 PID 38905
+rc T3 0 2026-12-04 03:20:29 wall 7.782 h maxrss 28720 KB
+SLOPE (REPORTED, not gated) S_E [-0.00690643 +/- 4.77e-9] S_L [4.6891e-6 +/- 5.75e-11] ; E_p - E* [9.2033e-22 +/- 1.94e-27] L_p - L* [3.1342e-19 +/- 2.22e-24]
+SLOPE predicted L2 shift [-4.8865e-24 +/- 2.49e-29] ; observed L2_new - L2_old [+/- 1.37e-19] ; difference [+/- 1.37e-19] : agrees within the radii
+GATE G1p: PASS ([])
+GATE G2: PASS
+GATE G3: PASS
+GATE G5: PASS
+GATE G5_full: PASS
+GATE L2 excludes 0: PASS
+GATE L2 against V23 1e-9 relative: PASS
+GATE G4 parity L1 contains 0: PASS
+GATE C-Kerr L2_M: PASS
+GATE C-Kerr L2_a: PASS
+GATE sabotage excludes 0: PASS
+GATE comparison L2 <= 1e-17: PASS ([+/- 1.37e-19])
+GATE comparison L4 <= 1e-17: PASS ([+/- 1.49e-21])
+GATE T3 point (0.13, 0.6) COUNTED: PASS
+GATE T3 known value: PASS
+GATE T3 must-fail points INVALID-POINT: PASS
+GATE T3 gates n2, n4: PASS
+GATE T3 RA gate: PASS
+GATE T3 level printed: PASS
+GATE T3 recomputed from C, q: PASS
+GATE margin > 0 (recomputed): PASS ([1.5242205e-5 +/- 3.47e-13])
+GATE margin flag: PASS
+GATE comparison T3 within 1e-6 relative: PASS
+MEL READING PRINTED LEVEL: CERTIFIED-NONDEGENERATE (margin [1.5242205e-5 +/- 3.47e-13])
+MEL DONE 2026-12-04 03:20:29 wall 7.782 h
