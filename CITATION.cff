@@ -54,8 +54,8 @@ references:
         given-names: Sumit
         orcid: "https://orcid.org/0009-0000-9541-2793"
     year: 2026
-    doi: "10.5281/zenodo.24623275"
-    notes: "The preprint presenting the MN chaos results (version 4, 4 December 2026, which corrects versions 1 to 3; the DOI given is the one for all versions); this software record supplements it."
+    doi: "10.5281/zenodo.24817698"
+    notes: "The preprint presenting the MN chaos results (version 4, 4 December 2026, which corrects versions 1 to 3; all versions doi:10.5281/zenodo.24623275); this software record supplements it."
   - type: article
     title: "Observable properties of orbits in exact bumpy spacetimes"
     authors:

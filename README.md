@@ -20,8 +20,8 @@ machinery itself is not in doubt. Two of our own bugs were caught by exactly the
 [10.5281/zenodo.24602463](https://doi.org/10.5281/zenodo.24602463) (all versions),
 [10.5281/zenodo.24706058](https://doi.org/10.5281/zenodo.24706058) (v2026.12.01, the latest) and
 [10.5281/zenodo.24602464](https://doi.org/10.5281/zenodo.24602464) (v2026.11.28).
-**Paper (preprint):** [doi:10.5281/zenodo.24706112](https://doi.org/10.5281/zenodo.24706112) (v3, 1 December 2026; all versions [doi:10.5281/zenodo.24623275](https://doi.org/10.5281/zenodo.24623275)), *Chaotic geodesics in the
-Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)*, 8 pages, with a one-page plain
+**Paper (preprint):** [doi:10.5281/zenodo.24817698](https://doi.org/10.5281/zenodo.24817698) (v4, 4 December 2026, which corrects versions 1 to 3; all versions [doi:10.5281/zenodo.24623275](https://doi.org/10.5281/zenodo.24623275)), *Chaotic geodesics in the
+Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)*, 12 pages, with a short plain
 summary and a referee guide.
 
 The Manko–Novikov spacetime is the Kerr black hole with an extra mass quadrupole β. For timelike geodesics at one

@@ -2,6 +2,9 @@
 
 > **Working file.** This heading and this note are NOT part of the upload. Upload only the fields below, from
 > "Resource type" through "Related identifiers".
+>
+> **Published** 2026-12-04 as version 4, doi:10.5281/zenodo.24817698 (all versions doi:10.5281/zenodo.24623275), with the five
+> files of SHA256SUMS.txt (md5s at the Zenodo API equal to these files).
 
 **Resource type:** Publication / Preprint
 **Title:** Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)
