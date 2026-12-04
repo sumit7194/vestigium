@@ -2,18 +2,21 @@ cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 type: software
 title: "vestigium: computer-assisted proofs of chaotic geodesics in the Manko–Novikov spacetime (AI-assisted)"
-version: "v2026.12.01"
-date-released: "2026-12-01"
+version: "[TAG]"
+date-released: "[DATE]"
 license: MIT
 repository-code: "https://github.com/sumit7194/vestigium"
-doi: "10.5281/zenodo.24706058"
+doi: "[RELEASE DOI]"
 identifiers:
   - type: doi
+    value: "[RELEASE DOI]"
+    description: "Zenodo DOI of this version ([TAG])"
+  - type: doi
     value: "10.5281/zenodo.24706058"
-    description: "Zenodo DOI of this version (v2026.12.01)"
+    description: "Zenodo DOI of the previous version (v2026.12.01)"
   - type: doi
     value: "10.5281/zenodo.24602464"
-    description: "Zenodo DOI of the previous version (v2026.11.28)"
+    description: "Zenodo DOI of version v2026.11.28"
   - type: doi
     value: "10.5281/zenodo.24602463"
     description: "Zenodo concept DOI (all versions)"
@@ -25,8 +28,9 @@ authors:
     alias: "sumit7194"
 abstract: >-
   AI-assisted. Computer-assisted proofs (interval arithmetic, CAPD/MPFR) that timelike geodesics of the
-  Manko–Novikov spacetime (M = 5, a = 3, one energy level) are chaotic: a transversal homoclinic orbit, hence
-  positive topological entropy, at quadrupole deviation beta = 3/100; and a Melnikov-type theorem, with a certified
+  Manko–Novikov spacetime (M = 5, a = 3, one energy level) are chaotic: a transversal homoclinic orbit, hence a
+  horseshoe for an iterate of the first-return map and positive topological entropy of the reduced flow on a compact
+  invariant set, at quadrupole deviation beta = 3/100; and a Melnikov-type theorem, with a certified
   first-order coefficient, for every 0 < |beta| < beta_0 (beta_0 not explicit), both signs; and, by the same
   computer-assisted proof, a transversal homoclinic orbit at each of the eight values beta = +-1/1000, +-3/1000,
   +-1/100, +-3/100 (at these values only, not an interval). The decision arithmetic
@@ -50,8 +54,8 @@ references:
         given-names: Sumit
         orcid: "https://orcid.org/0009-0000-9541-2793"
     year: 2026
-    doi: "10.5281/zenodo.24706112"
-    notes: "The preprint presenting the MN chaos results (version 3, 1 December 2026; all versions doi:10.5281/zenodo.24623275); this software record supplements it."
+    doi: "10.5281/zenodo.24623275"
+    notes: "The preprint presenting the MN chaos results (version 4, 4 December 2026, which corrects versions 1 to 3; the DOI given is the one for all versions); this software record supplements it."
   - type: article
     title: "Observable properties of orbits in exact bumpy spacetimes"
     authors:

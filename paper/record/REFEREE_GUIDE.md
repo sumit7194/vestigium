@@ -1,9 +1,9 @@
 # Referee guide: which file proves which claim, in what order, and what you should see
 
-**Version 3 (1 December 2026).** For: S. Pal, "Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and
+**Version 4 (4 December 2026).** For: S. Pal, "Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and
 a Melnikov theorem (AI-assisted)".
 
-All paths are relative to the software record vestigium v2026.12.01 (doi:10.5281/zenodo.24706058, the GitHub tag v2026.12.01). Theorems 1 and 2 are unchanged from version 2 (vestigium v2026.11.28, doi:10.5281/zenodo.24602464). Unless stated otherwise, they live under `qsim/mn_homoclinic_spike/` (written below as `S/`).
+All paths are relative to the software record vestigium [TAG] ([RELEASE DOI], the GitHub tag [TAG]). The certificates of Theorems 1 and 3 are unchanged from version 3 (vestigium v2026.12.01, doi:10.5281/zenodo.24706058); version 4 adds the first-return check (§1c) and the Melnikov certificate at the printed decimals (§5), and corrects the paper (its section "Corrections to versions 1 to 3"). Unless stated otherwise, they live under `qsim/mn_homoclinic_spike/` (written below as `S/`).
 
 **A reading note.** In these files, "registered" or "PREREG" means *decision rules and expected outcomes written and
 committed before the computation*. "Non-author read" means *a check by a separate AI session*, **not** human peer
@@ -65,6 +65,16 @@ review.
   `S/s2run.py`'s stages).
 - **The result write-up:** `S/OPTION0_RESULT.md`.
 
+## 1c. First return (paper, Section 6), at the eight values only
+- **Fixed before the computation:** `S/first_return/FIRST_RETURN_PREREG.md` (section 9 for the seven other values).
+- **Program:** `S/capd/first_return.cpp`, built as in §0.
+- **Run:** from `S/first_return/`, `zsh fr_run_rerun.sh ../capd/first_return` (β = 3/100) and
+  `zsh fr7_run_rerun.sh ../capd/first_return` (the seven others). The `*_rerun.sh` copies differ from the scripts that
+  ran only in two paths (see the release notes).
+- **Expected:** every box CLEAR, the plants refused as named, and `FR READING PASS` (3/100, `out/all.read`) and
+  `FR7 … READING PASS` for each of the seven (`out7/*.read`). Write-up: `S/first_return/RESULT.md`.
+- **Time:** 0.53 core-h for β = 3/100; 2.76 core-h for the seven others together (one core).
+
 ## 2. Controls (the same program)
 | Control | Spec | Expected | Time |
 |---|---|---|---|
@@ -105,6 +115,18 @@ review.
   - `t3_cert.py --set full` (via `mel_launch_s2.sh`) gives L₄ and the tail bound T₃: `T3.json`. About 24 h.
   - The result is in `RESULT.md`. Expected: L₂ = −4.77482114974644e−5 ± 6.81e−20, and the margin
     |L₂| − 4|L₄| − T₃ = +1.5242e−5 at (σ, τ) = (0.13, 0.6).
+  - **These are at r = 16 exactly, which is not the level of the printed decimals (paper version 4, Corrections).**
+- **The certificate used by Theorem 2 from version 4,** at exactly the printed decimals: `qsim/mn_melnikov/`
+  `PREREG_PRINTED_LEVEL.md` (fixed before the run), code `mel_certP.py`, `t3_certP.py`, `g5_fullP.py`, reader
+  `mel_readP.py` (self-test `mel_testP.py`). Run `zsh mel_runP_rerun.sh run` from that folder (about 7.8 h on one
+  core). Expected last lines: `MEL READING PRINTED LEVEL: CERTIFIED-NONDEGENERATE (margin [1.5242205e-5 +/- 3.47e-13])`
+  and every `GATE …: PASS` in `printed/counted.read`. **Gate G3 cannot be rerun from the record** (it needs an outside
+  float implementation; release notes), so a rerun reads NOT CERTIFIED on G3 alone; compare everything else with
+  `printed/`. Write-up: `RESULT_PRINTED_LEVEL.md`.
+- **λ₀, κ², F_t, t′(0) (Appendix A, item 4):** `python -I qsim/mn_melnikov/lam0_printed.py`, seconds; expected
+  output `lam0_printed.out`.
+- **The small-β argument (Appendix A) and the entropy step (Appendix B)** are in the paper itself; Step A's (H2)
+  line about r_u = 16 is corrected by an appended note in `S/STEP_A_MELNIKOV_GLUE.md`.
 
 ## 6. What to look at first if you doubt something
 - **The integrator:** CAPD is the single validated integrator here (no second integrator has been run).

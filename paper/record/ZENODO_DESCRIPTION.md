@@ -1,4 +1,4 @@
-# Zenodo preprint record, version 3: metadata (working file)
+# Zenodo preprint record, version 4: metadata (working file)
 
 > **Working file.** This heading and this note are NOT part of the upload. Upload only the fields below, from
 > "Resource type" through "Related identifiers".
@@ -6,9 +6,9 @@
 **Resource type:** Publication / Preprint
 **Title:** Chaotic geodesics in the Manko–Novikov spacetime: a computer-assisted proof and a Melnikov theorem (AI-assisted)
 **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
-**Version:** v3 (2026-12-01). v1: 2026-11-28; v2: doi:10.5281/zenodo.24659743, 2026-11-29.
+**Version:** v4 (2026-12-04). v1: doi:10.5281/zenodo.24623276, 2026-11-28; v2: doi:10.5281/zenodo.24659743, 2026-11-29; v3: doi:10.5281/zenodo.24706112, 2026-12-01.
 **Concept DOI (all versions):** 10.5281/zenodo.24623275
-**License:** as v2 (unchanged). The software record is MIT.
+**License:** as v3 (unchanged). The software record is MIT.
 **Files:** mn_chaos.pdf (preview), SUMMARY.pdf, REFEREE_GUIDE.md, README.md, SHA256SUMS.txt
 
 ## Description (abstract with sections)
@@ -17,15 +17,21 @@
 - We prove that timelike geodesics of the Manko–Novikov spacetime, the Kerr black hole deformed by an anomalous mass
   quadrupole β, are chaotic on an energy level near an unstable spherical orbit.
 - For mass M = 5, spin a = 3 and β = 3/100, the stable and unstable manifolds of a hyperbolic periodic orbit intersect
-  transversally. So the return map has a Smale horseshoe, and the geodesic flow on that level has positive topological
-  entropy.
-- By a Melnikov-type argument resting on an interval-certified Fourier coefficient, the same conclusion holds for every
-  0 < |β| < β₀ of either sign, with β₀ > 0 not computed.
-- **New in version 3:** by the same computer-assisted proof, the conclusion also holds at each of the eight explicit
-  values β = ±1/1000, ±3/1000, ±1/100 and ±3/100 (Theorem 3).
-  - This is a statement at these eight values only. It does not imply chaos for other β, or for every β in an
-    interval.
-  - The rebuilt program reproduced the β = 3/100 enclosures bit for bit before the new values were run.
+  transversally. So an iterate of the first-return map has a Smale horseshoe, and the reduced flow has positive
+  topological entropy on a compact invariant set of that level.
+- By a Melnikov-type argument resting on interval-certified Fourier coefficients at the same level, the same conclusion
+  holds for every 0 < |β| < β₀ of either sign, with β₀ > 0 not computed.
+- By the same computer-assisted proof, the conclusion also holds at each of the eight explicit values β = ±1/1000,
+  ±3/1000, ±1/100 and ±3/100 (Theorem 3). This is a statement at these eight values only.
+- **Version 4 corrects versions 1 to 3** (its section "Corrections to versions 1 to 3"):
+  - Theorem 2's certificate had been computed at the level where r = 16 is exactly a double root, which differs from
+    the printed decimals by less than 9.21·10⁻²² in E and 3.14·10⁻¹⁹ in L. It is recomputed at exactly the printed
+    decimals, and passes with the same printed digits.
+  - "First-return map" had not been certified; it now is, at the eight values (a separate computation), and for
+    small β (an argument in Appendix A).
+  - The entropy is stated for the reduced flow on a compact invariant set, and the horseshoe for an iterate; two
+    lemmas gain a hypothesis the data satisfy.
+  - No certified inequality of Theorems 1 and 3 changes.
 
 **Method.**
 - The first result is a computer-assisted proof in interval arithmetic (CAPD, 128-bit MPFR).
@@ -48,15 +54,16 @@
 - No entropy value is claimed. One level, one spin and one orbit family are treated, and β₀ is not explicit.
   Theorem 3 says nothing between or beyond its eight values, where only the small-β theorem applies, on its
   non-explicit range.
-- The flow enclosures rest on one validated integrator.
+- The flow enclosures rest on one validated integrator. The recomputed Melnikov certificate is compared with the
+  earlier one only to 10⁻¹⁷, and one of its gates (G3) cannot be rerun from the software record.
 
 **AI assistance.**
 - This work was carried out with substantial assistance from AI systems, Claude (Anthropic) and Gemini (Google).
 - All checks described as independent were done by separate AI sessions or systems, not by human peer review. No
   external expert has yet read the proofs.
 
-**Code and certificates:** vestigium v2026.12.01, doi:10.5281/zenodo.24706058 (all versions 10.5281/zenodo.24602463).
-Version 2's runs are in v2026.11.28, doi:10.5281/zenodo.24602464.
+**Code and certificates:** vestigium [TAG], [RELEASE DOI] (all versions 10.5281/zenodo.24602463). Versions 2 and 3's
+runs are in v2026.11.28 (doi:10.5281/zenodo.24602464) and v2026.12.01 (doi:10.5281/zenodo.24706058).
 
 ## Keywords
 computer-assisted proof; interval arithmetic; Manko–Novikov spacetime; bumpy black hole; geodesic chaos; transversal
@@ -65,8 +72,14 @@ homoclinic orbit; Smale horseshoe; topological entropy; Melnikov method; AI-assi
 ## Related identifiers
 | Relation | Identifier | Resource |
 |---|---|---|
-| isSupplementedBy | 10.5281/zenodo.24706058 | Software (vestigium v2026.12.01) |
-| isNewVersionOf | 10.5281/zenodo.24659743 | This preprint, version 2 |
+| isSupplementedBy | [RELEASE DOI] | Software (vestigium [TAG]) |
+| isSupplementedBy | 10.5281/zenodo.24706058 | Software (vestigium v2026.12.01; the runs of Theorems 1 and 3) |
+| isNewVersionOf | 10.5281/zenodo.24706112 | This preprint, version 3 |
+| cites | 10.1017/S0143385700009500 | Robinson 1988, Ergodic Theory Dynam. Systems 8 (cited, not read; as in the paper) |
+| cites | 10.1515/9781400874842-006 | Smale 1965 (attribution only; not read; as in the paper) |
+| cites | 10.1109/TC.2017.2690633 | Johansson 2017, Arb |
+| cites | 10.1145/1236463.1236468 | Fousse et al. 2007, MPFR |
+| references | https://www.imo.universite-paris-saclay.fr/~nonnenma/publis/Nonnen-notesSD.pdf | Nonnenmacher, Notes of the course on chaotic dynamical systems (lecture notes, version of 5 November 2009; Thm 6.17 read) |
 | cites | 10.1103/PhysRevD.77.024035 | Gair, Li & Mandel 2008 (MN metric form) |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 (the Carter constant) |
 | cites | 10.1088/0264-9381/9/11/013 | Manko & Novikov 1992 (the MN metric) |
@@ -82,3 +95,18 @@ homoclinic orbit; Smale horseshoe; topological entropy; Melnikov method; AI-assi
 | cites | 10.1103/PhysRevD.81.124005 | Lukes-Gerakopoulos, Apostolatos & Contopoulos 2010 |
 | cites | 10.1142/S0218127411029768 | Contopoulos, Lukes-Gerakopoulos & Apostolatos 2011 |
 | cites | 10.1088/0264-9381/14/5/026 | Letelier & Vieira 1997 |
+
+| cites | 10.1103/PhysRevLett.103.111101 | Apostolatos, Lukes-Gerakopoulos & Contopoulos 2009 |
+| cites | 10.1103/PhysRevD.100.103013 | Polcar & Semerák 2019 |
+| cites | arXiv:0708.0628 | Gair, Li & Mandel (arXiv version of 10.1103/PhysRevD.77.024035) |
+| cites | arXiv:1108.5057 | Contopoulos, Lukes-Gerakopoulos & Apostolatos (arXiv version) |
+| cites | arXiv:1003.3120 | Lukes-Gerakopoulos, Apostolatos & Contopoulos (arXiv version) |
+| references | 10.1038/s41586-020-2649-2 | NumPy (Harris et al. 2020); software used |
+| references | 10.1038/s41592-019-0686-2 | SciPy 1.0 (Virtanen et al. 2020); software used |
+| references | 10.7717/peerj-cs.103 | SymPy (Meurer et al. 2017); software used |
+| references | https://flintlib.org | FLINT; software used |
+| references | https://github.com/flintlib/python-flint | python-flint 0.9.0; software used |
+| references | http://mpmath.org/ | mpmath 1.3.0; software used |
+
+Every DOI above was resolved at Crossref, every arXiv id at arXiv and every URL fetched on 2026-12-04 (titles match the
+bibliography); the two Zenodo identifiers of this project are its own records.
