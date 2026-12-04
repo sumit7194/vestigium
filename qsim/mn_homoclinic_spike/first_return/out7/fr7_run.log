@@ -1,0 +1,567 @@
+GATE 2026-12-03 12:39:50 niced 702% + 100 <= 900 : GO
+== p1e-3 p1 2026-12-03 12:39:50
+p1e-3 p1 PID 2384
+rc p1e-3 p1 3 2026-12-03 12:42:12 wall 0.039 h maxrss 26208 KB
+FR7 p1e-3 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 150, t 107.2812 to 108.1875, after 1 downward step(s); rt_fp 107.6573)
+PAUSED 2026-12-03 12:42:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:43:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:44:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:45:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:46:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:47:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:48:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:49:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:50:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:51:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:52:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:53:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:54:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:55:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:56:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:57:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:58:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 12:59:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:00:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:01:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:02:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:03:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:04:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:05:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:06:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:07:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:08:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:09:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:10:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:11:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:12:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:13:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:14:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:15:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:16:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:17:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:18:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:19:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:20:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:21:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:22:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:23:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:24:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:25:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:26:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:27:12 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:28:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:29:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:30:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:31:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:32:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:33:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:34:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:35:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:36:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:37:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:38:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:39:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:40:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:41:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:42:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:43:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:44:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:45:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:46:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:47:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:48:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:49:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:50:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:51:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:52:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:53:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:54:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:55:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:56:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:57:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:58:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 13:59:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:00:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:01:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:02:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:03:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:04:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:05:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:06:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:07:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:08:13 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:09:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:10:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:11:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:12:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:13:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:14:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:15:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:16:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:17:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:18:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:19:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:20:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:21:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:22:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:23:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:24:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:25:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:26:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:27:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:28:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:29:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:30:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:31:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:32:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:33:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:34:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:35:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:36:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:37:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:38:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:39:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:40:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:41:14 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:42:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:43:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:44:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:45:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:46:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:47:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:48:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:49:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:50:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:51:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:52:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:53:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:54:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:55:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:56:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:57:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:58:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 14:59:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:00:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:01:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:02:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:03:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:04:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:05:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:06:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:07:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:08:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:09:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:10:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:11:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:12:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:13:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:14:15 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:15:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:16:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:17:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:18:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:19:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:20:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:21:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:22:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:23:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:24:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:25:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:26:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:27:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:28:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:29:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:30:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:31:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:32:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:33:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:34:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:35:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:36:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:37:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:38:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:39:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:40:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:41:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:42:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:43:16 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:44:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:45:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:46:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:47:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:48:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:49:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:50:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:51:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:52:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:53:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:54:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:55:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:56:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:57:17 (out7/PAUSE exists) : WAIT 60 s
+PAUSED 2026-12-03 15:58:17 (out7/PAUSE exists) : WAIT 60 s
+GATE 2026-12-03 15:59:17 niced 460% + 100 <= 800 : GO
+== p1e-3 cone 2026-12-03 15:59:17
+p1e-3 cone PID 71026
+rc p1e-3 cone 0 2026-12-03 16:01:02 wall 3.354 h maxrss 24416 KB
+FR7 p1e-3 BOX cone: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:01:03 niced 399% + 100 <= 800 : GO
+== p1e-3 ball1 2026-12-03 16:01:03
+p1e-3 ball1 PID 75309
+rc p1e-3 ball1 0 2026-12-03 16:02:48 wall 3.383 h maxrss 26080 KB
+FR7 p1e-3 BOX ball1: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:02:48 niced 296% + 100 <= 800 : GO
+== p1e-3 ball2 2026-12-03 16:02:48
+p1e-3 ball2 PID 76998
+rc p1e-3 ball2 0 2026-12-03 16:04:43 wall 3.415 h maxrss 26144 KB
+FR7 p1e-3 BOX ball2: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:04:44 niced 395% + 100 <= 800 : GO
+== p1e-3 ball3 2026-12-03 16:04:44
+p1e-3 ball3 PID 82035
+rc p1e-3 ball3 0 2026-12-03 16:06:34 wall 3.446 h maxrss 26176 KB
+FR7 p1e-3 BOX ball3: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:06:34 niced 330% + 100 <= 800 : GO
+== p1e-3 ball4 2026-12-03 16:06:34
+p1e-3 ball4 PID 82721
+rc p1e-3 ball4 0 2026-12-03 16:08:15 wall 3.474 h maxrss 26208 KB
+FR7 p1e-3 BOX ball4: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:08:15 niced 232% + 100 <= 800 : GO
+== p1e-3 ball5 2026-12-03 16:08:15
+p1e-3 ball5 PID 83619
+rc p1e-3 ball5 0 2026-12-03 16:09:55 wall 3.501 h maxrss 26080 KB
+FR7 p1e-3 BOX ball5: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:09:55 niced 225% + 100 <= 800 : GO
+== p1e-3 ball6 2026-12-03 16:09:55
+p1e-3 ball6 PID 84693
+rc p1e-3 ball6 0 2026-12-03 16:11:36 wall 3.529 h maxrss 26096 KB
+FR7 p1e-3 BOX ball6: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:11:36 niced 294% + 100 <= 800 : GO
+== p1e-3 ball7 2026-12-03 16:11:36
+p1e-3 ball7 PID 85766
+rc p1e-3 ball7 0 2026-12-03 16:13:41 wall 3.564 h maxrss 26160 KB
+FR7 p1e-3 BOX ball7: CLEAR (steps 158 initial 1 downward 1)
+GATE 2026-12-03 16:13:41 niced 481% + 100 <= 800 : GO
+== p1e-3 ball8 2026-12-03 16:13:41
+p1e-3 ball8 PID 88471
+rc p1e-3 ball8 0 2026-12-03 16:17:28 wall 3.627 h maxrss 25264 KB
+FR7 p1e-3 BOX ball8: CLEAR (steps 313 initial 1 downward 1)
+FR7 p1e-3 beta 1/1000 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+GATE 2026-12-03 16:17:28 niced 332% + 100 <= 800 : GO
+== m1e-3 p1 2026-12-03 16:17:28
+m1e-3 p1 PID 90724
+rc m1e-3 p1 3 2026-12-03 16:19:28 wall 3.661 h maxrss 26080 KB
+FR7 m1e-3 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 150, t 107.1562 to 108.0625, after 1 downward step(s); rt_fp 107.5752)
+GATE 2026-12-03 16:19:28 niced 661% + 100 <= 800 : GO
+== m1e-3 cone 2026-12-03 16:19:28
+m1e-3 cone PID 91641
+rc m1e-3 cone 0 2026-12-03 16:21:39 wall 3.697 h maxrss 24624 KB
+FR7 m1e-3 BOX cone: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:21:39 niced 722% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 16:22:39 niced 760% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 16:23:39 niced 597% + 100 <= 800 : GO
+== m1e-3 ball1 2026-12-03 16:23:40
+m1e-3 ball1 PID 93194
+rc m1e-3 ball1 0 2026-12-03 16:25:50 wall 3.767 h maxrss 25360 KB
+FR7 m1e-3 BOX ball1: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:25:51 niced 639% + 100 <= 800 : GO
+== m1e-3 ball2 2026-12-03 16:25:51
+m1e-3 ball2 PID 94265
+rc m1e-3 ball2 0 2026-12-03 16:28:01 wall 3.803 h maxrss 26064 KB
+FR7 m1e-3 BOX ball2: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:28:02 niced 500% + 100 <= 800 : GO
+== m1e-3 ball3 2026-12-03 16:28:02
+m1e-3 ball3 PID 95232
+rc m1e-3 ball3 0 2026-12-03 16:30:02 wall 3.837 h maxrss 26112 KB
+FR7 m1e-3 BOX ball3: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:30:02 niced 496% + 100 <= 800 : GO
+== m1e-3 ball4 2026-12-03 16:30:02
+m1e-3 ball4 PID 95971
+rc m1e-3 ball4 0 2026-12-03 16:32:03 wall 3.870 h maxrss 26112 KB
+FR7 m1e-3 BOX ball4: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:32:03 niced 419% + 100 <= 800 : GO
+== m1e-3 ball5 2026-12-03 16:32:03
+m1e-3 ball5 PID 96927
+rc m1e-3 ball5 0 2026-12-03 16:34:19 wall 3.908 h maxrss 26144 KB
+FR7 m1e-3 BOX ball5: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:34:19 niced 418% + 100 <= 800 : GO
+== m1e-3 ball6 2026-12-03 16:34:19
+m1e-3 ball6 PID 98468
+rc m1e-3 ball6 0 2026-12-03 16:36:30 wall 3.945 h maxrss 26096 KB
+FR7 m1e-3 BOX ball6: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:36:30 niced 499% + 100 <= 800 : GO
+== m1e-3 ball7 2026-12-03 16:36:30
+m1e-3 ball7 PID 99590
+rc m1e-3 ball7 0 2026-12-03 16:38:41 wall 3.981 h maxrss 26176 KB
+FR7 m1e-3 BOX ball7: CLEAR (steps 158 initial 1 downward 1)
+GATE 2026-12-03 16:38:41 niced 417% + 100 <= 800 : GO
+== m1e-3 ball8 2026-12-03 16:38:41
+m1e-3 ball8 PID 554
+rc m1e-3 ball8 0 2026-12-03 16:42:52 wall 4.051 h maxrss 26128 KB
+FR7 m1e-3 BOX ball8: CLEAR (steps 313 initial 1 downward 1)
+FR7 m1e-3 beta -1/1000 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+GATE 2026-12-03 16:42:52 niced 500% + 100 <= 800 : GO
+== p3e-3 p1 2026-12-03 16:42:52
+p3e-3 p1 PID 2216
+rc p3e-3 p1 3 2026-12-03 16:44:58 wall 4.086 h maxrss 26080 KB
+FR7 p3e-3 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 151, t 107.6875 to 108.5938, after 1 downward step(s); rt_fp 107.7393)
+GATE 2026-12-03 16:44:58 niced 431% + 100 <= 800 : GO
+== p3e-3 cone 2026-12-03 16:44:58
+p3e-3 cone PID 3227
+rc p3e-3 cone 0 2026-12-03 16:47:04 wall 4.121 h maxrss 26208 KB
+FR7 p3e-3 BOX cone: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:47:04 niced 575% + 100 <= 800 : GO
+== p3e-3 ball1 2026-12-03 16:47:04
+p3e-3 ball1 PID 4544
+rc p3e-3 ball1 0 2026-12-03 16:49:20 wall 4.158 h maxrss 26208 KB
+FR7 p3e-3 BOX ball1: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:49:20 niced 638% + 100 <= 800 : GO
+== p3e-3 ball2 2026-12-03 16:49:20
+p3e-3 ball2 PID 15168
+rc p3e-3 ball2 0 2026-12-03 16:51:37 wall 4.196 h maxrss 24448 KB
+FR7 p3e-3 BOX ball2: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:51:37 niced 595% + 100 <= 800 : GO
+== p3e-3 ball3 2026-12-03 16:51:37
+p3e-3 ball3 PID 16348
+rc p3e-3 ball3 0 2026-12-03 16:53:42 wall 4.231 h maxrss 26144 KB
+FR7 p3e-3 BOX ball3: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:53:42 niced 600% + 100 <= 800 : GO
+== p3e-3 ball4 2026-12-03 16:53:42
+p3e-3 ball4 PID 18610
+rc p3e-3 ball4 0 2026-12-03 16:55:53 wall 4.268 h maxrss 26112 KB
+FR7 p3e-3 BOX ball4: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:55:53 niced 525% + 100 <= 800 : GO
+== p3e-3 ball5 2026-12-03 16:55:53
+p3e-3 ball5 PID 19560
+rc p3e-3 ball5 0 2026-12-03 16:58:04 wall 4.304 h maxrss 26128 KB
+FR7 p3e-3 BOX ball5: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 16:58:04 niced 593% + 100 <= 800 : GO
+== p3e-3 ball6 2026-12-03 16:58:04
+p3e-3 ball6 PID 20505
+rc p3e-3 ball6 0 2026-12-03 17:00:15 wall 4.340 h maxrss 26112 KB
+FR7 p3e-3 BOX ball6: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:00:15 niced 598% + 100 <= 800 : GO
+== p3e-3 ball7 2026-12-03 17:00:15
+p3e-3 ball7 PID 21358
+rc p3e-3 ball7 0 2026-12-03 17:02:36 wall 4.380 h maxrss 26096 KB
+FR7 p3e-3 BOX ball7: CLEAR (steps 159 initial 1 downward 1)
+GATE 2026-12-03 17:02:36 niced 517% + 100 <= 800 : GO
+== p3e-3 ball8 2026-12-03 17:02:36
+p3e-3 ball8 PID 22245
+rc p3e-3 ball8 0 2026-12-03 17:07:24 wall 4.459 h maxrss 26096 KB
+FR7 p3e-3 BOX ball8: CLEAR (steps 313 initial 1 downward 1)
+FR7 p3e-3 beta 3/1000 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+GATE 2026-12-03 17:07:24 niced 369% + 100 <= 800 : GO
+== m3e-3 p1 2026-12-03 17:07:24
+m3e-3 p1 PID 25762
+rc m3e-3 p1 3 2026-12-03 17:09:45 wall 4.499 h maxrss 26160 KB
+FR7 m3e-3 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 150, t 106.9375 to 107.8438, after 1 downward step(s); rt_fp 107.4930)
+GATE 2026-12-03 17:09:45 niced 710% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 17:10:45 niced 517% + 100 <= 800 : GO
+== m3e-3 cone 2026-12-03 17:10:45
+m3e-3 cone PID 27133
+rc m3e-3 cone 0 2026-12-03 17:12:56 wall 4.552 h maxrss 26176 KB
+FR7 m3e-3 BOX cone: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:12:56 niced 516% + 100 <= 800 : GO
+== m3e-3 ball1 2026-12-03 17:12:56
+m3e-3 ball1 PID 27847
+rc m3e-3 ball1 0 2026-12-03 17:15:07 wall 4.588 h maxrss 26240 KB
+FR7 m3e-3 BOX ball1: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:15:07 niced 521% + 100 <= 800 : GO
+== m3e-3 ball2 2026-12-03 17:15:07
+m3e-3 ball2 PID 28588
+rc m3e-3 ball2 0 2026-12-03 17:17:18 wall 4.625 h maxrss 26144 KB
+FR7 m3e-3 BOX ball2: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:17:18 niced 518% + 100 <= 800 : GO
+== m3e-3 ball3 2026-12-03 17:17:18
+m3e-3 ball3 PID 29520
+rc m3e-3 ball3 0 2026-12-03 17:19:29 wall 4.661 h maxrss 26160 KB
+FR7 m3e-3 BOX ball3: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:19:29 niced 596% + 100 <= 800 : GO
+== m3e-3 ball4 2026-12-03 17:19:29
+m3e-3 ball4 PID 30416
+rc m3e-3 ball4 0 2026-12-03 17:21:56 wall 4.702 h maxrss 26128 KB
+FR7 m3e-3 BOX ball4: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:21:57 niced 755% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 17:22:57 niced 596% + 100 <= 800 : GO
+== m3e-3 ball5 2026-12-03 17:22:57
+m3e-3 ball5 PID 32511
+rc m3e-3 ball5 0 2026-12-03 17:25:08 wall 4.755 h maxrss 26112 KB
+FR7 m3e-3 BOX ball5: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:25:08 niced 597% + 100 <= 800 : GO
+== m3e-3 ball6 2026-12-03 17:25:08
+m3e-3 ball6 PID 33378
+rc m3e-3 ball6 0 2026-12-03 17:27:18 wall 4.791 h maxrss 26176 KB
+FR7 m3e-3 BOX ball6: CLEAR (steps 148 initial 1 downward 1)
+GATE 2026-12-03 17:27:19 niced 598% + 100 <= 800 : GO
+== m3e-3 ball7 2026-12-03 17:27:19
+m3e-3 ball7 PID 34208
+rc m3e-3 ball7 0 2026-12-03 17:29:39 wall 4.830 h maxrss 26128 KB
+FR7 m3e-3 BOX ball7: CLEAR (steps 159 initial 1 downward 1)
+GATE 2026-12-03 17:29:39 niced 596% + 100 <= 800 : GO
+== m3e-3 ball8 2026-12-03 17:29:39
+m3e-3 ball8 PID 35061
+rc m3e-3 ball8 0 2026-12-03 17:34:21 wall 4.909 h maxrss 26192 KB
+FR7 m3e-3 BOX ball8: CLEAR (steps 313 initial 1 downward 1)
+FR7 m3e-3 beta -3/1000 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+GATE 2026-12-03 17:34:22 niced 531% + 100 <= 800 : GO
+== p1e-2 p1 2026-12-03 17:34:22
+p1e-2 p1 PID 37837
+rc p1e-2 p1 3 2026-12-03 17:36:37 wall 4.947 h maxrss 26176 KB
+FR7 p1e-2 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 151, t 107.2812 to 108.1562, after 1 downward step(s); rt_fp 108.0252)
+GATE 2026-12-03 17:36:37 niced 596% + 100 <= 800 : GO
+== p1e-2 cone 2026-12-03 17:36:37
+p1e-2 cone PID 38646
+rc p1e-2 cone 0 2026-12-03 17:38:48 wall 4.983 h maxrss 26192 KB
+FR7 p1e-2 BOX cone: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:38:48 niced 568% + 100 <= 800 : GO
+== p1e-2 ball1 2026-12-03 17:38:48
+p1e-2 ball1 PID 39606
+rc p1e-2 ball1 0 2026-12-03 17:40:59 wall 5.019 h maxrss 26128 KB
+FR7 p1e-2 BOX ball1: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:40:59 niced 590% + 100 <= 800 : GO
+== p1e-2 ball2 2026-12-03 17:40:59
+p1e-2 ball2 PID 40431
+rc p1e-2 ball2 0 2026-12-03 17:43:10 wall 5.056 h maxrss 26128 KB
+FR7 p1e-2 BOX ball2: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:43:10 niced 594% + 100 <= 800 : GO
+== p1e-2 ball3 2026-12-03 17:43:10
+p1e-2 ball3 PID 41343
+rc p1e-2 ball3 0 2026-12-03 17:45:26 wall 5.093 h maxrss 26160 KB
+FR7 p1e-2 BOX ball3: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:45:26 niced 768% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 17:46:26 niced 591% + 100 <= 800 : GO
+== p1e-2 ball4 2026-12-03 17:46:26
+p1e-2 ball4 PID 42648
+rc p1e-2 ball4 0 2026-12-03 17:48:48 wall 5.149 h maxrss 26080 KB
+FR7 p1e-2 BOX ball4: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:48:48 niced 896% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 17:49:48 niced 693% + 100 <= 800 : GO
+== p1e-2 ball5 2026-12-03 17:49:48
+p1e-2 ball5 PID 44614
+rc p1e-2 ball5 0 2026-12-03 17:52:09 wall 5.205 h maxrss 24336 KB
+FR7 p1e-2 BOX ball5: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:52:09 niced 685% + 100 <= 800 : GO
+== p1e-2 ball6 2026-12-03 17:52:09
+p1e-2 ball6 PID 45753
+rc p1e-2 ball6 0 2026-12-03 17:54:36 wall 5.246 h maxrss 26208 KB
+FR7 p1e-2 BOX ball6: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 17:54:36 niced 599% + 100 <= 800 : GO
+== p1e-2 ball7 2026-12-03 17:54:36
+p1e-2 ball7 PID 46801
+rc p1e-2 ball7 0 2026-12-03 17:56:57 wall 5.285 h maxrss 26192 KB
+FR7 p1e-2 BOX ball7: CLEAR (steps 160 initial 1 downward 1)
+GATE 2026-12-03 17:56:57 niced 524% + 100 <= 800 : GO
+== p1e-2 ball8 2026-12-03 17:56:57
+p1e-2 ball8 PID 47659
+rc p1e-2 ball8 0 2026-12-03 18:01:38 wall 5.363 h maxrss 26208 KB
+FR7 p1e-2 BOX ball8: CLEAR (steps 314 initial 1 downward 1)
+FR7 p1e-2 beta 1/100 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+GATE 2026-12-03 18:01:39 niced 540% + 100 <= 800 : GO
+== m1e-2 p1 2026-12-03 18:01:39
+m1e-2 p1 PID 49728
+rc m1e-2 p1 3 2026-12-03 18:04:05 wall 5.404 h maxrss 25104 KB
+FR7 m1e-2 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 151, t 106.8125 to 107.6875, after 1 downward step(s); rt_fp 107.2045)
+GATE 2026-12-03 18:04:06 niced 552% + 100 <= 800 : GO
+== m1e-2 cone 2026-12-03 18:04:06
+m1e-2 cone PID 51447
+rc m1e-2 cone 0 2026-12-03 18:06:22 wall 5.442 h maxrss 26128 KB
+FR7 m1e-2 BOX cone: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:06:22 niced 594% + 100 <= 800 : GO
+== m1e-2 ball1 2026-12-03 18:06:22
+m1e-2 ball1 PID 52530
+rc m1e-2 ball1 0 2026-12-03 18:08:33 wall 5.479 h maxrss 26176 KB
+FR7 m1e-2 BOX ball1: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:08:33 niced 598% + 100 <= 800 : GO
+== m1e-2 ball2 2026-12-03 18:08:33
+m1e-2 ball2 PID 53360
+rc m1e-2 ball2 0 2026-12-03 18:10:44 wall 5.515 h maxrss 26128 KB
+FR7 m1e-2 BOX ball2: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:10:44 niced 595% + 100 <= 800 : GO
+== m1e-2 ball3 2026-12-03 18:10:44
+m1e-2 ball3 PID 54245
+rc m1e-2 ball3 0 2026-12-03 18:12:55 wall 5.551 h maxrss 26160 KB
+FR7 m1e-2 BOX ball3: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:12:55 niced 589% + 100 <= 800 : GO
+== m1e-2 ball4 2026-12-03 18:12:55
+m1e-2 ball4 PID 55205
+rc m1e-2 ball4 0 2026-12-03 18:15:16 wall 5.591 h maxrss 26112 KB
+FR7 m1e-2 BOX ball4: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:15:16 niced 590% + 100 <= 800 : GO
+== m1e-2 ball5 2026-12-03 18:15:16
+m1e-2 ball5 PID 56171
+rc m1e-2 ball5 0 2026-12-03 18:17:37 wall 5.630 h maxrss 26096 KB
+FR7 m1e-2 BOX ball5: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:17:37 niced 913% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 18:18:37 niced 776% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 18:19:37 niced 706% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 18:20:37 niced 595% + 100 <= 800 : GO
+== m1e-2 ball6 2026-12-03 18:20:37
+m1e-2 ball6 PID 58062
+rc m1e-2 ball6 0 2026-12-03 18:22:53 wall 5.718 h maxrss 26160 KB
+FR7 m1e-2 BOX ball6: CLEAR (steps 149 initial 1 downward 1)
+GATE 2026-12-03 18:22:53 niced 500% + 100 <= 800 : GO
+== m1e-2 ball7 2026-12-03 18:22:53
+m1e-2 ball7 PID 60049
+rc m1e-2 ball7 0 2026-12-03 18:25:09 wall 5.755 h maxrss 26224 KB
+FR7 m1e-2 BOX ball7: CLEAR (steps 159 initial 1 downward 1)
+GATE 2026-12-03 18:25:09 niced 495% + 100 <= 800 : GO
+== m1e-2 ball8 2026-12-03 18:25:09
+m1e-2 ball8 PID 60684
+rc m1e-2 ball8 0 2026-12-03 18:29:26 wall 5.827 h maxrss 26208 KB
+FR7 m1e-2 BOX ball8: CLEAR (steps 315 initial 1 downward 1)
+FR7 m1e-2 beta -1/100 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+GATE 2026-12-03 18:29:26 niced 501% + 100 <= 800 : GO
+== m3e-2 p1 2026-12-03 18:29:26
+m3e-2 p1 PID 61985
+rc m3e-2 p1 3 2026-12-03 18:31:42 wall 5.864 h maxrss 26176 KB
+FR7 m3e-2 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 155, t 105.8438 to 106.6875, after 1 downward step(s); rt_fp 106.3722)
+GATE 2026-12-03 18:31:42 niced 590% + 100 <= 800 : GO
+== m3e-2 cone 2026-12-03 18:31:42
+m3e-2 cone PID 62688
+rc m3e-2 cone 0 2026-12-03 18:34:03 wall 5.904 h maxrss 26048 KB
+FR7 m3e-2 BOX cone: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:34:03 niced 824% + 100 > 800 : WAIT 60 s
+GATE 2026-12-03 18:35:03 niced 599% + 100 <= 800 : GO
+== m3e-2 ball1 2026-12-03 18:35:03
+m3e-2 ball1 PID 64322
+rc m3e-2 ball1 0 2026-12-03 18:37:19 wall 5.958 h maxrss 26096 KB
+FR7 m3e-2 BOX ball1: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:37:19 niced 536% + 100 <= 800 : GO
+== m3e-2 ball2 2026-12-03 18:37:19
+m3e-2 ball2 PID 65432
+rc m3e-2 ball2 0 2026-12-03 18:39:29 wall 5.994 h maxrss 26192 KB
+FR7 m3e-2 BOX ball2: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:39:29 niced 491% + 100 <= 800 : GO
+== m3e-2 ball3 2026-12-03 18:39:29
+m3e-2 ball3 PID 66669
+INFORM 2026-12-03 18:39:55 wall 6.001 h passed 6.0 h; carrying on (inform only)
+rc m3e-2 ball3 0 2026-12-03 18:41:40 wall 6.031 h maxrss 26160 KB
+FR7 m3e-2 BOX ball3: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:41:40 niced 494% + 100 <= 800 : GO
+== m3e-2 ball4 2026-12-03 18:41:40
+m3e-2 ball4 PID 68464
+rc m3e-2 ball4 0 2026-12-03 18:43:50 wall 6.067 h maxrss 26096 KB
+FR7 m3e-2 BOX ball4: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:43:51 niced 495% + 100 <= 800 : GO
+== m3e-2 ball5 2026-12-03 18:43:51
+m3e-2 ball5 PID 69652
+rc m3e-2 ball5 0 2026-12-03 18:46:01 wall 6.103 h maxrss 26128 KB
+FR7 m3e-2 BOX ball5: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:46:01 niced 499% + 100 <= 800 : GO
+== m3e-2 ball6 2026-12-03 18:46:01
+m3e-2 ball6 PID 70467
+rc m3e-2 ball6 0 2026-12-03 18:48:17 wall 6.141 h maxrss 26144 KB
+FR7 m3e-2 BOX ball6: CLEAR (steps 153 initial 1 downward 1)
+GATE 2026-12-03 18:48:17 niced 497% + 100 <= 800 : GO
+== m3e-2 ball7 2026-12-03 18:48:17
+m3e-2 ball7 PID 71371
+rc m3e-2 ball7 0 2026-12-03 18:50:38 wall 6.180 h maxrss 26144 KB
+FR7 m3e-2 BOX ball7: CLEAR (steps 163 initial 1 downward 1)
+GATE 2026-12-03 18:50:38 niced 499% + 100 <= 800 : GO
+== m3e-2 ball8 2026-12-03 18:50:38
+m3e-2 ball8 PID 72295
+rc m3e-2 ball8 0 2026-12-03 18:55:19 wall 6.258 h maxrss 26192 KB
+FR7 m3e-2 BOX ball8: CLEAR (steps 319 initial 1 downward 1)
+FR7 m3e-2 beta -3/100 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)
+FR7 ALL: PASS 7/7, ALL PASS
+FR7 DONE 2026-12-03 18:55:20 wall 6.258 h

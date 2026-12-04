@@ -1,0 +1,12 @@
+FR7 p1e-2 PLANT p1: REFUSED AS NAMED (refused UPWARD at step 151, t 107.2812 to 108.1562, after 1 downward step(s); rt_fp 108.0252)
+FR7 p1e-2 COVER fp ball and ball 0 inside the cone hull box: True
+FR7 p1e-2 BOX cone: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball1: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball2: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball3: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball4: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball5: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball6: CLEAR (steps 149 initial 1 downward 1)
+FR7 p1e-2 BOX ball7: CLEAR (steps 160 initial 1 downward 1)
+FR7 p1e-2 BOX ball8: CLEAR (steps 314 initial 1 downward 1)
+FR7 p1e-2 beta 1/100 READING PASS (boxes CLEAR 9/9, plant PASS, cover True)

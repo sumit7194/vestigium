@@ -200,3 +200,10 @@ t′(0) = −1.00307e−3.
    order as independent of the choice of transversal (THEOREM_DRAFT §3 step 3; Robinson not read by me).
 3. Step 3's claim R(γ_β) = γ_β, by uniqueness of the hyperbolic continuation.
 4. That Stage 2's PREREG named only L″(0); the same certified inequality covers L″(3π/2) (step 5).
+
+## Appended 2026-12-04 (paper version 4): the level in (H2)
+(H2) says "r_u = 16, z_m = 1/2". That is the level of the earlier certificate (qsim/mn_melnikov/RESULT.md). At exactly the
+decimals stated in §1 the unstable spherical orbit is at r_u = 16 − 2.5548795375488073e−19 with z_m − 1/2 =
+−3.9276455189885891e−20, certified by gate G1p of qsim/mn_melnikov/RESULT_PRINTED_LEVEL.md, where L2, L4 and T3 are
+recomputed at that level. The steps of this note use neither 16 nor 1/2; Υ_θ, F_t and t′(0) are the same to the printed
+digits (qsim/mn_melnikov/lam0_printed.out). Nothing above this section is changed.

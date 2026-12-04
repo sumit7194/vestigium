@@ -1,0 +1,24 @@
+GATE G1p: PASS ([])
+GATE G2: PASS
+GATE G3: PASS
+GATE G5: PASS
+GATE G5_full: PASS
+GATE L2 excludes 0: PASS
+GATE L2 against V23 1e-9 relative: PASS
+GATE G4 parity L1 contains 0: PASS
+GATE C-Kerr L2_M: PASS
+GATE C-Kerr L2_a: PASS
+GATE sabotage excludes 0: PASS
+GATE comparison L2 <= 1e-17: PASS ([+/- 1.37e-19])
+GATE comparison L4 <= 1e-17: PASS ([+/- 1.49e-21])
+GATE T3 point (0.13, 0.6) COUNTED: PASS
+GATE T3 known value: PASS
+GATE T3 must-fail points INVALID-POINT: PASS
+GATE T3 gates n2, n4: PASS
+GATE T3 RA gate: PASS
+GATE T3 level printed: PASS
+GATE T3 recomputed from C, q: PASS
+GATE margin > 0 (recomputed): PASS ([1.5242205e-5 +/- 3.47e-13])
+GATE margin flag: PASS
+GATE comparison T3 within 1e-6 relative: PASS
+MEL READING PRINTED LEVEL: CERTIFIED-NONDEGENERATE (margin [1.5242205e-5 +/- 3.47e-13])

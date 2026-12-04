@@ -1,0 +1,74 @@
+GATE 2026-12-03 11:57:35 niced 646% + 100 <= 900 : GO
+== p1 2026-12-03 11:57:35
+p1 PID 89846
+rc p1 3 2026-12-03 12:00:50 wall 0.054 h maxrss 26144 KB
+GATE 2026-12-03 12:00:50 niced 788% + 100 <= 900 : GO
+== p2 2026-12-03 12:00:50
+p2 PID 90865
+rc p2 3 2026-12-03 12:02:57 wall 0.089 h maxrss 26048 KB
+FR PLANT p1: REFUSED AS NAMED (refused UPWARD at step 155, t 108.7500 to 109.6250, after 1 downward step(s))
+FR PLANT p2: REFUSED AS NAMED (refused UPWARD at step 117, t 82.0312 to 82.8438, after 1 downward step(s))
+FR PLANTS PASS
+GATE 2026-12-03 12:02:57 niced 779% + 100 <= 900 : GO
+== cone 2026-12-03 12:02:57
+cone PID 91737
+rc cone 0 2026-12-03 12:05:52 wall 0.138 h maxrss 26144 KB
+FR BOX cone: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:05:52 niced 791% + 100 <= 900 : GO
+== ball1 2026-12-03 12:05:52
+ball1 PID 92379
+rc ball1 0 2026-12-03 12:08:45 wall 0.186 h maxrss 26240 KB
+FR BOX ball1: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:08:45 niced 836% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:09:45 niced 790% + 100 <= 900 : GO
+== ball2 2026-12-03 12:09:45
+ball2 PID 93122
+rc ball2 0 2026-12-03 12:12:34 wall 0.249 h maxrss 26176 KB
+FR BOX ball2: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:12:34 niced 694% + 100 <= 900 : GO
+== ball3 2026-12-03 12:12:34
+ball3 PID 93812
+rc ball3 0 2026-12-03 12:15:00 wall 0.290 h maxrss 26224 KB
+FR BOX ball3: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:15:00 niced 696% + 100 <= 900 : GO
+== ball4 2026-12-03 12:15:00
+ball4 PID 94297
+rc ball4 0 2026-12-03 12:17:33 wall 0.333 h maxrss 26176 KB
+FR BOX ball4: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:17:33 niced 852% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:18:33 niced 858% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:19:33 niced 868% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:20:33 niced 891% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:21:33 niced 894% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:22:33 niced 912% + 100 > 900 : WAIT 60 s
+GATE 2026-12-03 12:23:34 niced 764% + 100 <= 900 : GO
+== ball5 2026-12-03 12:23:34
+ball5 PID 95885
+rc ball5 0 2026-12-03 12:26:42 wall 0.485 h maxrss 26112 KB
+FR BOX ball5: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:26:42 niced 790% + 100 <= 900 : GO
+== ball6 2026-12-03 12:26:42
+ball6 PID 96935
+rc ball6 0 2026-12-03 12:29:32 wall 0.532 h maxrss 26128 KB
+FR BOX ball6: CLEAR (steps 152 initial 1 downward 1)
+GATE 2026-12-03 12:29:32 niced 791% + 100 <= 900 : GO
+== ball7 2026-12-03 12:29:32
+ball7 PID 97638
+rc ball7 0 2026-12-03 12:32:08 wall 0.576 h maxrss 26256 KB
+FR BOX ball7: CLEAR (steps 163 initial 1 downward 1)
+GATE 2026-12-03 12:32:08 niced 697% + 100 <= 900 : GO
+== ball8 2026-12-03 12:32:08
+ball8 PID 98470
+rc ball8 0 2026-12-03 12:36:46 wall 0.653 h maxrss 26144 KB
+FR BOX ball8: CLEAR (steps 317 initial 1 downward 1)
+FR BOX cone: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball1: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball2: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball3: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball4: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball5: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball6: CLEAR (steps 152 initial 1 downward 1)
+FR BOX ball7: CLEAR (steps 163 initial 1 downward 1)
+FR BOX ball8: CLEAR (steps 317 initial 1 downward 1)
+FR READING PASS (boxes CLEAR 9/9, plants PASS)
+FR DONE 2026-12-03 12:36:46 wall 0.653 h

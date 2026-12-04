@@ -13,20 +13,22 @@
 \author{Sumit Pal}
 \address{Independent researcher}
 \urladdr{https://orcid.org/0009-0000-9541-2793}
-\date{Version 3, 1 December 2026. All versions: \href{https://doi.org/10.5281/zenodo.24623275}{doi:10.5281/zenodo.24623275}.}
+\date{Version 4, 4 December 2026. All versions: \href{https://doi.org/10.5281/zenodo.24623275}{doi:10.5281/zenodo.24623275}.}
 
 \begin{document}
 \begin{abstract}
 We prove that timelike geodesics of the Manko--Novikov spacetime---the Kerr black hole deformed by an anomalous mass
 quadrupole $\beta$---are chaotic on an energy level near an unstable spherical orbit: for mass $M=5$, spin $a=3$ and
-$\beta=3/100$ the stable and unstable manifolds of a hyperbolic periodic orbit intersect transversally, so the return
-map has a Smale horseshoe and the geodesic flow on that level has positive topological entropy. The proof is
+$\beta=3/100$ the stable and unstable manifolds of a hyperbolic periodic orbit intersect transversally, so
+an iterate of the return map has a Smale horseshoe, and the reduced flow at fixed energy and angular momentum has
+positive topological entropy on a compact invariant set of that level. The proof is
 computer-assisted, using interval arithmetic throughout. We also prove, by a Melnikov-type argument resting on an
-interval-certified Fourier coefficient, that the same conclusion holds for every $0<|\beta|<\beta_0$ of either sign,
-with $\beta_0>0$ not computed. With the same computer-assisted proof we also establish transversality, and hence a
+interval-certified Fourier coefficient at the same level, that an iterate of the return map has a horseshoe, and the
+reduced flow has positive topological entropy on a compact invariant set, for every $0<|\beta|<\beta_0$ of either
+sign, with $\beta_0>0$ not computed. With the same computer-assisted proof we also establish transversality, and hence a
 horseshoe, at each of the eight explicit values $\beta\in\{\pm1/1000,\pm3/1000,\pm1/100,\pm3/100\}$; this is a
-statement at these values only. The decision arithmetic of the first and third proofs was re-evaluated in a second arithmetic
-library, the field was re-derived from the published metric by a separate implementation, and the same code applied
+statement at these values only. The decision arithmetic of the first and third proofs, except the first-return
+check, was re-evaluated in a second arithmetic library, the field was re-derived from the published metric by a separate implementation, and the same code applied
 to Kerr ($\beta=0$) correctly finds no transversality. No value of the entropy is claimed. This work was AI-assisted;
 the independent checks were carried out by separate AI sessions and systems, not by human peer review.
 \end{abstract}
@@ -56,37 +58,46 @@ $(t,x,y,\phi)$ with $\rho=k\sqrt{(x^2-1)(1-y^2)}$, $z=kxy$, parameters $k=4$, $\
 $\beta$. Timelike geodesics with $p_t=-E$, $p_\phi=L$ reduce to the two-degree-of-freedom Hamiltonian
 $H(x,y,p_x,p_y)=\tfrac12\big(g^{xx}p_x^2+g^{yy}p_y^2\big)+V_{E,L}(x,y)$ on the shell $H=-\tfrac12$. Throughout,
 \[ E=0.93528150456799871854,\qquad L=12.972532035607280691, \]
-the level of an unstable inclined spherical Kerr orbit at $r=M+kx=16$ (the level is certified in~\cite{MelRes}).
-The section is $\Sigma=\{y=0,\ \dot y>0\}$ with coordinates $(x,p_x)$; $P_\beta:\Sigma\to\Sigma$ is the first-return
-map, real-analytic and area-preserving. The map $R:(x,y,p_x,p_y)\mapsto(x,-y,-p_x,p_y)$ is a time-reversing symmetry
+exactly these decimals: the level of an unstable inclined spherical Kerr orbit at $r=M+kx=r_u$, with
+$|r_u-16|<2.6\cdot10^{-19}$ (certified at exactly these decimals in~\cite{MelResP}; the level of $r=16$ exactly, used by the
+earlier certificate~\cite{MelRes}, differs from them by less than $9.21\cdot10^{-22}$ in $E$ and $3.14\cdot10^{-19}$ in $L$).
+The section is $\Sigma=\{y=0,\ \dot y>0\}$, on the shell, with coordinates $(x,p_x)$. Let
+$\mathcal B=(x+1+(x-1)a_*b_*)^2+((1+y)a_*+(1-y)b_*)^2$, with $a_*,b_*$ the functions called $a,b$ in~\cite{GLM}
+(and $\mathcal B$ the function called $B$ there), and let $\mathcal R=\{x>1,\ |y|<1,\ x^2+y^2>1,\ \mathcal B>0\}$, the region where the metric is regular.
+$P_\beta$ is the first-return map: it is defined at the points of $\Sigma$ whose orbit has a first time $t>0$ with $y=0$ and
+$\dot y\ge0$, stays in $\mathcal R$ until then, and has $\dot y>0$ there. This is an open set $D_\beta$, on which $P_\beta$ is real-analytic,
+injective and preserves $dx\wedge dp_x$ (Section~\ref{sec:fr}). The map $R:(x,y,p_x,p_y)\mapsto(x,-y,-p_x,p_y)$ is a time-reversing symmetry
 of the flow for every $\beta$, and acts on $\Sigma$ as $(x,p_x)\mapsto(x,-p_x)$; its fixed set on $\Sigma$ is
 $\{p_x=0\}$.
 
 \section{Results}
 \begin{theorem}[$\beta=3/100$]\label{thm:1}
-For $\beta=3/100$, $P_\beta$ has a hyperbolic fixed point $w$ (the periodic orbit near $r\approx16$) with
+For $\beta=3/100$, $P_\beta$ has a hyperbolic fixed point $w=Rw$ (the periodic orbit near $r\approx16$) with
 \[ |w-(2.78414461659008378834,\,0)|_\infty\le1.1\cdot10^{-19}, \]
-and a point $p=(x_p,0)\in W^u(w)\cap\{p_x=0\}$ with
+and a point $p=(x_p,0)\in W^u(w)\cap\{p_x=0\}$, $p\ne w$, with
 \[ x_p\in[10.58222772208632,\ 10.58222772208635] \]
 at which $W^u(w)$ and $W^s(w)$ intersect transversally. Consequently
-an iterate of $P_\beta$ has a horseshoe (a hyperbolic invariant Cantor set conjugate to the full 2-shift), and the
-geodesic flow on this level has positive topological entropy.
+an iterate of $P_\beta$ has a horseshoe $\Lambda$ (a hyperbolic invariant Cantor set conjugate to the full 2-shift), and the
+reduced flow, restricted to the compact invariant set swept out by $\Lambda$, has positive topological entropy. The reduced
+flow is the flow of $H$ on the shell $H=-\tfrac12$ at fixed $E$ and $L$.
 \end{theorem}
 
 \begin{theorem}[all small $\beta$]\label{thm:2}
-For the same $M,a,E,L$ there is $\beta_0>0$ such that for every $\beta$ with $0<|\beta|<\beta_0$ the continuation of the
-$R$-symmetric homoclinic orbit at Melnikov phase $\psi_*=3\pi/2$ is transversal; hence the conclusions of
-Theorem~\ref{thm:1} hold for every such $\beta$. The bound $\beta_0$ is not computed; Theorem~\ref{thm:2} does not
-reach $\beta=3/100$, which Theorem~\ref{thm:1} covers separately.
+For the same $M,a,E,L$ there is $\beta_0>0$ such that for every $\beta$ with $0<|\beta|<\beta_0$, $P_\beta$ has a hyperbolic
+fixed point $w_\beta=Rw_\beta$, the continuation of the spherical Kerr orbit, and $W^u(w_\beta)$ and $W^s(w_\beta)$ intersect transversally
+at an $R$-symmetric homoclinic point $p(\beta)$, the continuation of the Kerr homoclinic point at Melnikov phase
+$\psi_*=3\pi/2$. Consequently an iterate of $P_\beta$ has a horseshoe, and the reduced flow has positive topological entropy on the
+compact invariant set swept out by it. The bound $\beta_0$ is not computed; the numerical intervals of Theorem~\ref{thm:1} are
+not part of this statement, which does not reach $\beta=3/100$ (Theorem~\ref{thm:1} covers that value separately).
 \end{theorem}
 
 \begin{theorem}[eight explicit $\beta$]\label{thm:3}
 For the same $M,a,E,L$ and each
 \[ \beta\in B_8=\{\pm1/1000,\ \pm3/1000,\ \pm1/100,\ \pm3/100\}, \]
-$P_\beta$ has a hyperbolic fixed point $w_\beta$ near $r\approx16$ (Table~\ref{tab:thm3a}) and a point $p_\beta=(x_p,0)\in
-W^u(w_\beta)\cap\{p_x=0\}$, with $x_p$ in the interval of Table~\ref{tab:thm3} ($\beta=3/100$ is Theorem~\ref{thm:1}), at
-which $W^u(w_\beta)$ and $W^s(w_\beta)$ intersect transversally. Consequently, at each $\beta\in B_8$, an iterate of $P_\beta$ has a horseshoe and the geodesic flow on this level
-has positive topological entropy.
+$P_\beta$ has a hyperbolic fixed point $w_\beta=Rw_\beta$ near $r\approx16$ (Table~\ref{tab:thm3a}) and a point $p_\beta=(x_p,0)\in
+W^u(w_\beta)\cap\{p_x=0\}$, $p_\beta\ne w_\beta$, with $x_p$ in the interval of Table~\ref{tab:thm3} ($\beta=3/100$ is Theorem~\ref{thm:1}), at
+which $W^u(w_\beta)$ and $W^s(w_\beta)$ intersect transversally. Consequently, at each $\beta\in B_8$, an iterate of $P_\beta$ has a horseshoe and the reduced flow has positive
+topological entropy on the compact invariant set swept out by it.
 \end{theorem}
 
 \begin{remark}
@@ -100,31 +111,36 @@ $\beta$, which we leave open.
 
 All three theorems use the following elementary criterion.
 \begin{lemma}[reversible transversality]\label{lem:A1}
-Let $p\in W^u(w)\cap\mathrm{Fix}(R)$ and let $v=(v_x,v_{p_x})$ span $T_pW^u$. Since $R$ maps $W^u$ onto $W^s$,
+Let $w=Rw$ be a hyperbolic fixed point of $P$ with $RPR=P^{-1}$ wherever both sides are defined, let
+$p\in W^u(w)\cap\mathrm{Fix}(R)$ with $p\ne w$, and let $v=(v_x,v_{p_x})$ span $T_pW^u(w)$. Since $R$ maps $W^u(w)$ onto $W^s(w)$,
 $T_pW^s$ is spanned by $Rv=(v_x,-v_{p_x})$; hence $W^u\pitchfork W^s$ at $p$ if and only if $v_x\neq0$ and $v_{p_x}\neq0$.
 \end{lemma}
 
 \section{Proof of Theorem~\ref{thm:1}: method}\label{sec:thm1}
 \emph{Fixed point.} A Newton--Krawczyk argument~\cite[Thm.~30]{CKMJ} for $P(w)-w$ on a ball of radius $r=1.000\ldots01\cdot10^{-19}$ (certified value) gives
 $Y=1.55\cdot10^{-21}$, $Z=2.89\cdot10^{-8}$, $Zr-r+Y<0$. The enclosed derivative has trace $26.7986\ldots$ and
-determinant $1$, so the eigenvalues are $\lambda_u\approx26.76$ and $\lambda_u^{-1}$.
+determinant in $[1-1.91\cdot10^{-11},\,1+1.91\cdot10^{-11}]$; area preservation gives exactly $1$, used only for $\lambda_u^{-1}$.
+The eigenvalues are $\lambda_u\approx26.76$ and $\lambda_u^{-1}$.
 
 \emph{Local unstable manifold.} In a frame of approximate eigenvectors, cone conditions on a box of half-width
 $\delta=10^{-9}$ give an expansion rate $\mu\ge26.75$ and contraction $\nu\le0.821$; the cone lemma below then encloses $W^u_{\rm loc}$ as a graph of slope $\le L_c=1.203\cdot10^{-2}$ over $|u|\le\delta^*=3.735\cdot10^{-11}$.
 The lemma used is the following (record: \texttt{PREREG.md}, amendment A11, read by a separate AI session).
 
 \begin{lemma}[cone lemma]\label{lem:cone}
-In affine coordinates $(u,s)$ let $P$ be $C^1$ near $B=\{|u|\le\delta,\ |s|\le\delta\}$, with a fixed point
+In affine coordinates $(u,s)$ let $P$ be a $C^1$ diffeomorphism of a neighbourhood of
+$B=\{|u|\le\delta,\ |s|\le\delta\}$ onto its image, with a fixed point
 $p^*=(u^*,s^*)$, $|u^*|,|s^*|\le\rho'$, and let $\left[\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right]$ be an interval
 matrix containing $DP(\xi)$ for every $\xi\in B$. If for some $L>0$
 \[ \mu:=a_{\min}-|b|_{\max}L>1,\qquad |c|_{\max}+|d|_{\max}L\le L\mu,\qquad \nu:=|c|_{\max}/L+|d|_{\max}<1, \]
 then $W^u(p^*)$ contains the graph $\{(u,h(u)):|u-u^*|\le\delta^*\}$ of a $C^1$ function with $|h'|\le L$ and
-$h(u^*)=s^*$, where $\delta^*=(\delta-\rho')/(\kappa\max(1,L))$ and $\kappa=a_{\max}+|b|_{\max}L$.
+$h(u^*)=s^*$, where $\delta^*=(\delta-\rho')/(\kappa\max(1,L))$ and $\kappa=a_{\max}+|b|_{\max}L$. Here
+$W^u_{\rm loc}(p^*)$ is the set of $p\in B$ with $P^{-n}(p)\in B$ for all $n\ge0$ and $P^{-n}(p)\to p^*$, and
+$W^u(p^*)=\bigcup_{n\ge0}P^n(W^u_{\rm loc}(p^*))$ where the iterates are defined.
 \end{lemma}
 \begin{proof}
 Let $K=\{|\Delta s|\le L|\Delta u|\}$. (1) For $\Delta\in K$ and any $M\in[M]$, $|(M\Delta)_u|\ge\mu|\Delta u|$ and
 $|(M\Delta)_s|\le(|c|+|d|L)|\Delta u|\le L|(M\Delta)_u|$: $K$ is invariant and $u$-expanded. (2) Let $A$ be the set of
-points of $B$ with a full backward orbit in $B$. For $x,x'\in A$ with backward orbits $(x_n),(x'_n)\subset B$, the mean
+points of $B$ with a full backward orbit in $B$; $A=\bigcap_nA_n$ with $A_0=B$, $A_{n+1}=P(A_n)\cap B$. For $x,x'\in A$ with backward orbits $(x_n),(x'_n)\subset B$, the mean
 value theorem on the convex $B$ gives $x_n-x'_n=\tilde M_n(x_{n+1}-x'_{n+1})$ with $\tilde M_n\in[M]$. By the
 contrapositive of (1), $x_n-x'_n\notin K$ implies $x_{n+1}-x'_{n+1}\notin K$, and on the complement of $K$,
 $|\Delta u|<|\Delta s|/L$, so $|\Delta s_n|\le\nu|\Delta s_{n+1}|$. If $x-x'\notin K$, then $|\Delta s|$ would grow by
@@ -167,22 +183,35 @@ bounds up, the reach $\delta^*$ down, enclosures outward); full enclosures are i
 $W^u_{\rm loc}$ with unstable coordinate $u$ is mapped by $P$ through the nodes $z_1,\dots,z_8$ to a point on
 $\{p_x=0\}$ ($m=9$ maps; the last includes a long excursion to the outer turning point). A Newton--Krawczyk argument
 uniform over the manifold's enclosure gives $Y=7.84\cdot10^{-16}$, $Z=3.43\cdot10^{-4}$, and the certified
-radius $r=1.197452\ldots\cdot10^{-14}$: a unique solution in that ball, hence the point $p$ of Theorem~\ref{thm:1}.
+radius $r=1.197452\ldots\cdot10^{-14}$: a unique solution in that ball, hence the point $p$ of Theorem~\ref{thm:1}. The
+enclosures of $F(\bar x)$ and $DF$ cover every graph the cone lemma allows.
 
 \emph{Transversality.} Pushing the unstable tangent (with its cone uncertainty) through the certified derivatives of the
 nine maps gives
 \[ v_x\in[1.12448\cdot10^{7},\ 1.13004\cdot10^{7}],\qquad v_{p_x}\in[-3.58822\cdot10^{11},\ -3.58821\cdot10^{11}], \]
 both excluding $0$; Lemma~\ref{lem:A1} gives transversality. The slope $t=v_x/v_{p_x}\in[-3.1494,-3.1338]\cdot10^{-5}$ agrees to
 $0.5\%$ with a floating-point value ($-3.1258\cdot10^{-5}$); single float runs carry an absolute noise of about
-$4\cdot10^{-7}$ in $t$, measured by repeating them, which covers that offset. The Smale--Birkhoff homoclinic theorem~\cite{Smale} gives the
-horseshoe; positivity of the entropy passes to the flow because return times are bounded on the compact invariant set.
+$4\cdot10^{-7}$ in $t$, measured by repeating them, which covers that offset. 
+\emph{Horseshoe and entropy.} Near the closure of the homoclinic orbit $P_\beta$ is an analytic diffeomorphism of an open set onto
+its image. For the backward half this follows from Section~\ref{sec:fr} at the eight values of Theorem~\ref{thm:3}: each certified
+box is compact, and on it the return is transverse, the orbit stays in $\mathcal R$, and no earlier zero of $y$ with $\dot y\ge0$
+occurs; these are open conditions, so they hold on an open neighbourhood of each box. For the forward half it follows by the
+symmetry $R$, which reverses time and takes upward crossings to upward crossings, so that $P_\beta R=RP_\beta^{-1}$ where both sides are
+defined, together with $w=Rw$. Where $P_\beta$ is the first return it is injective: if $P_\beta(a)=P_\beta(b)=c$, then $a$ and $b$ are both the last
+upward crossing before $c$, so $a=b$. The homoclinic theorem for a diffeomorphism onto its
+image~\cite[Thm.~6.17]{Nonnenmacher} (lecture notes, read by us, not refereed, whose proof is sketched there for simplicity for a fixed point; the attribution
+to~\cite{Smale} is customary, and we did not read that source), applied in a neighbourhood $U\subset D_\beta$ of the orbits of $w$ and $p$, gives an iterate $P_\beta^N$ with a horseshoe $\Lambda\subset U$, a compact invariant set on which
+$P_\beta^N$ is conjugate to the full 2-shift. Its first $N$ images form a compact $P_\beta$-invariant set $\Lambda'$, on which the return time is
+continuous and bounded between $\tau_{\min}>0$ and $\tau_{\max}$. The set swept out by $\Lambda'$ under the flow is compact and invariant, and the
+topological entropy of the reduced flow on it is at least $\log2/(N\tau_{\max})>0$ (Appendix~\ref{app:ent}). For small $\beta$ the same follows from Appendix~\ref{app:small}, with first return supplied there.
 
 \emph{Arithmetic.} All enclosures use CAPD~\cite{CAPD} with MPFR 128-bit intervals, Taylor order 20 and a
 Lohner-type set representation ($C^1$-Lohner~\cite{Zgl02}). A compile-time guard rejects any non-MPFR interval type; every enclosure that enters a
 decision is checked finite before use (interval multiplication can otherwise absorb a NaN---we found and fixed this
 during the work and repeated all runs, with identical results). Every integration step certifies that the orbit stays
-in the region where the metric is regular and Lorentzian ($x-1\ge0.05$, $\det g<0$, $g_{\phi\phi}>0$), and each return
-certifies the crossing direction and $H=-\tfrac12$.
+in the region where the metric is regular and Lorentzian: $x-1\ge0.05$, $x^2+y^2\ge1.25$, $|y|<1$, $\mathcal B>0$ and $g_{\phi\phi}>0$ are
+certified, and these imply $\det g<0$, since $\det g=-\rho^2g_{xx}g_{yy}$ and $g^{xx},g^{yy}>0$ there. Each return certifies the crossing
+direction and $H=-\tfrac12$.
 
 \section{Proof of Theorem~\ref{thm:3}}\label{sec:thm3}
 The verifying program, its integration and arithmetic settings, and Lemmas~\ref{lem:A1} and~\ref{lem:cone} are those of
@@ -244,41 +273,75 @@ Full enclosures are in the record.}
 \label{tab:thm3}
 \end{table}
 
-\section{Proof of Theorem~\ref{thm:2}: the Melnikov route}
+\section{The return map is the first return}\label{sec:fr}
+The certificates of Theorems~\ref{thm:1} and~\ref{thm:3} identify the image of a point as the first upward crossing of $y=0$
+after a stated time $T$ with $y(T)<0$ certified; they do not by themselves exclude an earlier upward crossing in $(0,T)$. That step
+was missing from versions 1 to 3, which called the map first-return. It is supplied here, at the eight values
+$\beta=1/1000$, $-1/1000$, $3/1000$, $-3/1000$, $1/100$, $-1/100$, $3/100$, $-3/100$ of Theorem~\ref{thm:3} and at no other value.
+
+\emph{The computation.} For each of the nine boxes (the hull box of the cone lemma and the boxes of $z_1,\dots,z_8$), interval
+arithmetic certifies that no orbit starting in the box has a zero of $y$ with $\dot y\ge0$ in $(0,T]$. At all eight values all nine boxes
+are cleared, with $\dot y\ge0.0239$ where the orbit starts on $y=0$ and $\dot y\le-0.0119$ at every later downward touch, over the 72 boxes
+(rounded down and up). The regions and crossing checks of Section~\ref{sec:thm1} hold on them at every step.
+\emph{The remaining part of the return.} On $(T,\text{return})$ the original certificate covers the point. CAPD's Poincar\'e map starts
+from $y(T)<0$ and after every step raises an error if $0$ lies in the enclosure of $y$ on that step and also in that of $\dot y$. So on every
+step that meets $y=0$ one has $\dot y\ne0$; the first zero has $\dot y>0$, and there is no tangency and no earlier zero with $\dot y\ge0$. Hence the
+computed return is $P_\beta$ and is transverse.
+
+\emph{The fixed point and the start node} are not among the nine boxes. In $(x,p_x)$ both lie inside the hull box. The time $T$ of the
+fixed point is the one of the hull box at all eight values; that of the start node is later by between $5.89\cdot10^{-10}$ and
+$6.31\cdot10^{-10}$, and the hull box's certified return time exceeds it by at least $1.9999923$ at all eight values. So the certificate of the hull
+box covers them. The forward half of the homoclinic orbit is the $R$-image of the backward half.
+
+\emph{$w=Rw$ at the eight values.} The field has $R$ as an exact reversor (checked symbolically). The certified fixed-point ball
+contains $Rw$ because $|Rw-\bar x|\le1.5461\cdot10^{-21}$ at $3/100$ and at most $1.30\cdot10^{-21}$ at the other seven, where
+$\bar x$ is the ball's centre. On that ball $P_\beta$ is the first return, so $w$ has exactly one upward crossing per period; so does its $R$-image, and
+$P_\beta(Rw)=Rw$. Uniqueness of the fixed point in the ball gives $Rw=w$.
+
+\emph{Limits.} The check uses the same CAPD version, field, set representation and boxes as the original proofs; it adds a property and
+is not an independent test of the enclosures. It says nothing at any other $\beta$. Its reader re-decides the printed signs only, and
+the second arithmetic library of Section~\ref{sec:verif} does not cover it.
+
+\section{Proof of Theorem~\ref{thm:2}: the Melnikov route}\label{sec:mel}
 At $\beta=0$ the separatrix $\Gamma_0=W^u=W^s$ lies in a level set of the radial Kerr integral
 $K_r=\tfrac12\big[\Delta p_r^2-\mathcal P(r)^2/\Delta+r^2\big]$, with $r=M+kx$, $p_r=p_x/k$, $\Delta=r^2-2Mr+a^2$ and
 $\mathcal P=E(r^2+a^2)-aL$; along geodesics in Mino time $\lambda$~\cite{Mino} ($d\tau=\Sigma\,d\lambda$) the polar motion has
 frequency $\Upsilon_\theta$ and phase $\psi$. The first-order
 displacement of $W^u_\beta$ and $W^s_\beta$, measured by $K_r$ on a transversal at Mino $\theta$-phase $\psi_0$, is
 $\beta M(\psi_0)+O(\beta^2)$ with $M=\Upsilon_\theta L'$ (Robinson~\cite[Thm.~3.4, Rem.~3.10]{Robinson}; we checked its
-hypotheses against this setting at source). Here
+hypotheses against this setting at source; the analyticity of the field near the closure of the loop is shown in
+Appendix~\ref{app:small}). Here
 \[ L(\psi_0)=L_0+2\sum_{m\ge1}L_{2m}\cos(2m\psi_0),\qquad \Upsilon_\theta=15.0122754941\ldots, \]
-and the coefficients were enclosed in interval arithmetic (Arb~\cite{Arb}) along the Kerr homoclinic loop~\cite{MelRes}:
+and the coefficients were enclosed in interval arithmetic (Arb~\cite{Arb}) along the Kerr homoclinic loop at exactly the $E$, $L$ above~\cite{MelResP}:
 \[ L_2=-4.77482114974644\cdot10^{-5}\pm6.8\cdot10^{-20},\qquad |L_2|-4|L_4|-T_3>1.524\cdot10^{-5}, \]
-where $T_3\ge\sum_{m\ge3}m^2|L_{2m}|$ is a certified Cauchy-estimate tail bound. Hence
+where $T_3\ge\sum_{m\ge3}m^2|L_{2m}|$ is a certified Cauchy-estimate tail bound. The earlier certificate at $r=16$
+exactly~\cite{MelRes} gives the same printed digits. The tail is not small against the main term ($T_3/|L_2|=0.681$), so the margin is
+$0.32$ of $|L_2|$ and rests on this tail bound. Hence
 $|L''(3\pi/2)|\ge8(|L_2|-4|L_4|-T_3)>1.2\cdot10^{-4}$, and $M$ vanishes only at $\psi_0\in\frac\pi2\mathbb Z$, all
 nondegenerate (Figure~\ref{fig:split}). Let $t(\beta)=v_x/v_{p_x}$ be the slope of $W^u_\beta\cap\Sigma$ at the
 $R$-symmetric point $p(\beta)$, which continues analytically by the implicit function theorem. Comparing $W^u_\beta$
 with its $R$-image $W^s_\beta$ on $\Sigma$ gives the exact first-order relation
 \[ t'(0)=\frac{\Upsilon_\theta^{2}\,L''(\psi_*)}{2k^2F_t^2},\qquad F_t=\partial_r\!\left[\tfrac12\big(r^2-\mathcal P(r)^2/\Delta(r)\big)\right]_{r=r_t}, \]
-with $r_t$ the outer turning radius; numerically $t'(0)\approx-1.003\cdot10^{-3}$. Since $t(0)=0$ and $t'(0)\neq0$,
-$t(\beta)\neq0$ for small $\beta\neq0$, and Lemma~\ref{lem:A1} gives transversality. As checks: floating-point slopes
+with $r_t$ the outer turning radius; numerically $t'(0)\approx-1.003\cdot10^{-3}$ (from the coefficients with $m\le2$; not certified to that accuracy). Since $t(0)=0$ and $t'(0)\neq0$,
+$t(\beta)\neq0$ for small $\beta\neq0$, and Lemma~\ref{lem:A1} gives transversality. The same symmetric point is where Appendix~\ref{app:small} places the first return for small
+$\beta$. As checks: floating-point slopes
 $t/\beta=-1.0119\cdot10^{-3}$ ($\beta=10^{-2}$) and $-1.0419\cdot10^{-3}$ ($3\cdot10^{-2}$) extrapolate to within
 $0.6\%$ of $t'(0)$ (single float runs, with an absolute noise of about $4\cdot10^{-7}$ in $t$, about $1\%$ of $|t|$ at
 $\beta=3\cdot10^{-2}$, which is why the second lies $0.26\%$ beyond the edge of the rigorous enclosure that follows,
 $0.5\%$ from its midpoint), the rigorous slope at $\beta=3/100$ from Theorem~\ref{thm:1} is $t\in[-3.1494,-3.1338]\cdot10^{-5}$,
 and a separate AI system derived the same constant independently from the discrete-map form of the Melnikov
-method~\cite{DRR}.
+method~\cite{DRR}. The float results in this section and in the figure were computed in double precision, where $E$ and $L$ differ
+from the decimals above by less than $2.7\cdot10^{-17}$ and $7.3\cdot10^{-16}$; they are illustrations or checks, and no proof uses them.
 
 \begin{figure}[t]
 \centering\includegraphics[width=0.82\textwidth]{fig_splitting.pdf}
 \caption{Illustrative (floating point, not part of the proof). The splitting $\Delta K_r(\psi_0)/\beta$ between
 $W^u_\beta$ and $W^s_\beta$ for three values of $\beta$, against the first-order Melnikov prediction
-$4\Upsilon_\theta|L_2|\sin2\psi_0$ with the certified $L_2$. The zero used in both theorems is $\psi_*=3\pi/2$.}
+$4\Upsilon_\theta|L_2|\sin2\psi_0$ with the certified $L_2$ (values computed in double precision, as above). The zero used in both theorems is $\psi_*=3\pi/2$.}
 \label{fig:split}
 \end{figure}
 
-\section{Verification}
+\section{Verification}\label{sec:verif}
 \begin{itemize}
 \item \textbf{Controls.} (i) Kerr ($\beta=0$), same code: $v_x\in[-2.244\cdot10^4,\,2.244\cdot10^4]$ contains $0$, as
 integrability requires; MN's $v_x$ lies $\sim500$ times outside Kerr's enclosure (relative to $|v|$). (ii) Kerr's
@@ -288,14 +351,15 @@ $1.3\cdot10^{-6}$. (iv) The validator reproduces Capi\'nski--Kepley--Mireles Jam
 restricted three-body problem~\cite[Thm.~3]{CKMJ}.
 \item \textbf{Second arithmetic library.} Every inequality decided in Theorem~\ref{thm:1} and controls (i)--(iii) was
 re-evaluated from exact dumps of the enclosures in python-flint/Arb~\cite{Arb} (256-bit), with exact rational coverage
-checks; the same checker re-evaluated every decision of Theorem~\ref{thm:3} and reached the same verdicts. The re-check covers every decision made after integration (the Krawczyk
+checks; the same checker re-evaluated every decision of Theorem~\ref{thm:3} and reached the same verdicts. The re-check of those certificates does not cover the first-return check of Section~\ref{sec:fr}, whose own reader re-decides the printed signs only.
+The re-check covers every decision made after integration (the Krawczyk
 inequalities, the cone-lemma hypotheses, coverage and the sign tests) on CAPD's dumped enclosures; the integration
 itself rests on CAPD. Deliberately corrupted inputs (NaN/$\infty$, a flipped sign, a perturbed point image, a shrunk box) were
 rejected. The checker was written from the stated formulas by the same AI session that wrote the main code, and read
 by a separate AI session.
 \item \textbf{Independent field.} A separate AI agent, without access to our code, implemented the reduced Hamiltonian
 from~\cite{GLM} in mpmath. It agrees with the field used in all three proofs to $6\cdot10^{-46}$ (relative to scale) at the same 97
-points along the reference orbit, for each $\beta\in\{0\}\cup B_8$, and a field with the $\beta^2$ term removed was rejected. Both
+points along a reference orbit (computed in double precision; only field values at those points are compared), for each $\beta\in\{0\}\cup B_8$, and a field with the $\beta^2$ term removed was rejected. Both
 sides resolved a typesetting ambiguity in~\cite[eq.~(3h)]{GLM} the same way: the constant $-2$ printed inside the
 $\ell$-sum is applied once, as $2\beta\cdot(-2)$, the only reading for which $\gamma'$ vanishes on the axis and at
 infinity; this is consistent with the vacuum Einstein equations.
@@ -308,23 +372,114 @@ No value or lower bound of the topological entropy is claimed; only one energy l
 are treated; $\beta_0$ in Theorem~\ref{thm:2} is not explicit, and Theorem~\ref{thm:3} says nothing between or beyond its
 eight values, where only Theorem~\ref{thm:2} applies, on its non-explicit range. The flow and derivative enclosures rest on a single
 validated integrator (CAPD); a second integrator has not been run. The Melnikov coefficients rest on a single interval
-implementation (Arb). Lemma~3.8 of~\cite{Robinson}, which underlies the cited Theorem~3.4, is proved
+implementation (Arb), and the recomputation at the printed decimals is compared with the earlier one only to $10^{-17}$, which is
+far looser than the difference between the two levels; the level itself is fixed by the certified level check, not by that comparison.
+The tail bound $T_3$ was certified at one tube width, the one that closed in the earlier run. It is a rounded-up bound: between the
+two levels it moved by $1.3\cdot10^{-9}$ relative, in its two parts by 3 and by 38 units in the last place of the
+30-bit radii that the interval library uses (inferred from the recorded numbers). Lemma~3.8 of~\cite{Robinson}, which underlies the cited Theorem~3.4, is proved
 in~\cite{RobinsonETDS}, which we did not read. The cone lemmas and the theorem glue were checked by a separate AI
-session; no external expert has yet read the proofs.
+session, and the new material of this version was read (not rerun) by separate AI sessions as stated in the corrections section; no external expert has yet read the proofs.
 
 \section{Reproducibility}
-Code, specifications, outputs and checkers are in the software record~\cite{Software}, in the directories
+Code, specifications, outputs and checkers of versions 1 to 3 are in the software record~\cite{Software}, in the directories
 \begin{center}\texttt{qsim/mn\_homoclinic\_spike/}\quad and\quad \texttt{qsim/mn\_melnikov/}.\end{center}
 Versions: CAPD~\cite{CAPD} (git 2f06098), MPFR~\cite{MPFR} 4.2.2,
 GMP 6.3.0, python-flint~\cite{pyflint} 0.9.0 with FLINT and Arb~\cite{FLINT,Arb}, mpmath~\cite{mpmath} 1.3.0, Python 3.13 on macOS (Apple silicon); the field code was generated with SymPy~\cite{SymPy}, and the float design of the starting data used NumPy~\cite{NumPy} and SciPy~\cite{SciPy}. Rerunning Theorem~\ref{thm:1} takes
 about 1.6 core-hours (controls about 4 more), and Theorem~\ref{thm:3} about 1.7--1.9 core-hours per new value; the Arb re-evaluation and the field comparison take seconds; the Melnikov
-certificates took about 2.5 and 24 hours. A referee guide in the record lists which file proves which statement.
+certificates at $r=16$ exactly took about 2.5 and 24 hours, and the counted passes of the recomputation at the printed decimals about
+5.1 hours (7.8 hours for the whole run, with its plants and its reproduction of the earlier values). The code and outputs of the first-return computation and of the Melnikov recomputation at the printed decimals are in the release
+[RELEASE DOI], which is not the release cited as~\cite{Software}. A referee guide in the record lists which file proves which statement.
+
+\section*{Corrections to versions 1 to 3}
+This version corrects versions 1 (28 November 2026), 2 (29 November 2026) and 3 (1 December 2026). Statements about Theorem~\ref{thm:3} concern version 3 only.
+
+\emph{What was wrong.}
+(1) The sentence that the level of Theorem~\ref{thm:2} is certified was supported by a certificate at another level. Versions 1 to 3 state Theorem~\ref{thm:2} ``for the same $M,a,E,L$'' as Theorem~\ref{thm:1}, and say of the level that it is certified. The certificate behind Theorem~\ref{thm:2} was
+computed at the level where $r=16$ is exactly a double root, which differs from the printed decimals by less than $9.21\cdot10^{-22}$ in $E$ and $3.14\cdot10^{-19}$ in $L$. No Melnikov coefficient had been computed at the printed decimals. At the printed decimals the orbit is at
+$r_u=16-2.5548\ldots\cdot10^{-19}$, not at $16$; with $r=16$ assumed there, the level check is refused ($R'(16)=3.1592\ldots\cdot10^{-17}$ and $-8.846\ldots\cdot10^{-18}$ for the polar polynomial at $1/2$, neither zero). Theorems~\ref{thm:1} and~\ref{thm:3} use the decimals directly and are not affected by this point (they are affected by the first-return and entropy points below). The certificate has been recomputed at exactly the printed decimals.
+
+(2) The map was called first-return, but its computations certified only the first upward crossing after a stated time. The missing step is now supplied at the eight values (Section~\ref{sec:fr}) and for small $\beta$ by an argument (Appendix~\ref{app:small}).
+
+(3) Lemmas~\ref{lem:A1} and~\ref{lem:cone} lacked a hypothesis ($w=Rw$, $p\ne w$; a diffeomorphism onto its image). The data satisfy both. The definition of $W^u$ in Lemma~\ref{lem:cone} is now explicit.
+
+(4) ``$\det g<0$'' was listed among what every integration step certifies; what is certified implies it. ``Determinant $1$'' is the conclusion of area preservation, not of the enclosure.
+
+(5) The statement that the geodesic flow on the level has positive entropy is replaced by one about the reduced flow on a compact invariant set, and the horseshoe is that of an iterate.
+
+\emph{What is unaffected.} No certified inequality of Theorems~\ref{thm:1} and~\ref{thm:3} changes, and the printed digits of Theorem~\ref{thm:2}'s numbers are the same.
+
+\emph{What is weaker.} Theorems~\ref{thm:1} and~\ref{thm:3} (and, from this version, Theorem~\ref{thm:2}) state entropy on a compact invariant set only, where versions 1 to 3 said ``the geodesic flow on this level'' (Theorem~\ref{thm:1}) and ``the conclusions of Theorem~\ref{thm:1}'' (Theorem~\ref{thm:2}). Their first-return
+claim now rests on Section~\ref{sec:fr}, and the entropy on Appendix~\ref{app:ent}. The numerical intervals of Theorem~\ref{thm:1} are not part of Theorem~\ref{thm:2}.
+
+\emph{What rests on this version's new steps.} Theorem~\ref{thm:2} rests on the recomputed certificate at the printed decimals, on Appendix~\ref{app:small} for the first return and on Appendix~\ref{app:ent}.
+Theorems~\ref{thm:1} and~\ref{thm:3} rest on Section~\ref{sec:fr} and Appendix~\ref{app:ent} for what they say about first return and entropy. One AI session read Section~\ref{sec:fr}, both appendices, this section, every other line changed from version 3, the result file of the
+recomputation and its certificate code (read, not rerun); an earlier one read the first-return evidence and the entropy notes. None of this is human peer review.
 
 \section*{AI assistance}
 This work was carried out with substantial assistance from AI systems: Claude (Anthropic) and Gemini (Google). They
 were used for writing and running code, deriving and checking mathematics, literature searches and drafting text,
 under the direction of the author. All checks described here as independent were done by separate AI sessions or
 systems; none is human peer review. No external expert has yet read the proofs.
+
+\appendix
+\section{Small $\beta$: the symmetric homoclinic orbit and the first return}\label{app:small}
+This appendix supplies the steps that Theorem~\ref{thm:2} needs beyond the Melnikov computation.
+
+\emph{1. Kerr at the level.} Put $y=\cos\theta$. In Mino time $\lambda$ ($d\tau=\Sigma_K\,d\lambda$, $\Sigma_K=r^2+a^2y^2>0$),
+\[ \Big(\frac{dy}{d\lambda}\Big)^2=Q-[Q+a^2(1-E^2)+L^2]y^2+a^2(1-E^2)y^4, \]
+with Carter's constant $Q$~\cite{Carter}. With $u=y^2$, the right side is $F(u)=Q-[\ldots]u+a^2(1-E^2)u^2$, $F(0)=Q$, $F(1)=-L^2$. If $Q>0$, $L\ne0$ and
+$0<E<1$, $F$ has exactly one root $u_-$ in $(0,1)$, a simple one, and the other root is above $1$ (the product of the roots is positive). So
+$y$ librates between $\pm\sqrt{u_-}$ with one upward transverse zero per period, where $dy/d\lambda=+\sqrt Q$, and one downward one. Hence the upward return is transverse, with
+$\dot y=\pm\sqrt Q/\Sigma_K$ at the zeros, and there is no tangency. At the printed decimals $Q=56.3773382795\ldots>0$ is certified.
+
+\emph{2. Region and analyticity.} $\mathcal B$ is a sum of two squares; at $\beta=0$, $\mathcal B=\frac4{81}(16x^2+40x+9y^2+25)>0$. The denominators of the field are
+$\rho^2$, $\mathcal B$ times exponential factors, and powers of $\sqrt{x^2+y^2-1}$, so the field is real-analytic in $(x,y,p_x,p_y,\beta)$ near the part of
+$\{x>1,\ |y|<1,\ x^2+y^2>1\}$ where $\mathcal B>0$. On the closure of the Kerr loop together with the return, $2.75-10^{-19}<x<10.63$ and $|y|\le z_m<0.51$ (the polar amplitude); it is compact and lies in that region, so $\mathcal B>0$ persists
+for small $\beta$ near it.
+
+\emph{3. First return near the loop.} Let $\mathcal D=\{(z,\beta):z\in D_\beta\}$. It is open and $P$ is analytic on it, because the zeros of $y$ are transverse.
+Let $w_0$ be the fixed point of $P_0$ and $\mathcal L_0=\overline{\Gamma_0}\cap\Sigma$, a compact set. Choose a compact $N\subset\Sigma$, symmetric under $p_x\mapsto-p_x$, with
+$\mathcal L_0\subset\operatorname{int}N$ and $N\times\{0\}\subset\mathcal D$ (the loop returns transversally by item~1). By compactness there is
+$\beta_1>0$ with $N\times[-\beta_1,\beta_1]\subset\mathcal D$. So for $|\beta|\le\beta_1$, $P_\beta$ is the first return on $N$, and it is injective and preserves $dx\wedge dp_x$.
+
+\emph{4. The unstable manifold with a parameter.} $w_0$ is a critical point of $K_r$ ($dK_r(w_0)=0$), so $DP_0(w_0)$ is the linear time-$T$ flow of $K_r$,
+with $T=2\pi/\Upsilon_\theta$, with eigenvalues $e^{\pm2\pi\kappa/\Upsilon_\theta}$, $\kappa^2=(1-E^2)(r_t-r_u)(r_u-r_4)$, where $r_u$ is the double root and $r_t$, $r_4$, with
+$r_t>r_u>r_4$, are the other two roots. At the printed decimals $e^{2\pi\kappa/\Upsilon_\theta}=26.868703\ldots>26.8605$ (Arb, from the certified $\kappa$ and $\Upsilon_\theta$). So $w_0$ is
+hyperbolic. By the implicit function theorem there is an analytic $w_\beta$, unique near $w_0$, and $Rw_\beta=w_\beta$; its eigenvalue $\lambda_\beta$ and eigenvector $e_\beta$ are
+analytic for complex $|\beta|<\beta_w$. Write $P_\beta(w_\beta+z)=w_\beta+A_\beta z+S_\beta(z)$ with $|S_\beta(z)|\le C|z|^2$, $|S_\beta(z)-S_\beta(z')|\le C(|z|+|z'|)|z-z'|$ for $|z|,|z'|\le r_0$, uniformly. Look for
+$\mathcal K(s,\beta)=w_\beta+se_\beta+k(s)$ with $|k(s)|\le M|s|^2$ on $|s|\le\rho$ (complex $s$). The equation $P_\beta(\mathcal K(s,\beta))=\mathcal K(\lambda_\beta s,\beta)$ becomes a fixed point of
+\[ (\mathcal Tk)(s)=A_\beta k(s/\lambda_\beta)+S_\beta\big(se_\beta/\lambda_\beta+k(s/\lambda_\beta)\big), \]
+which is a uniform contraction for small $\rho$ (with $\rho(|e_\beta|+M\rho)/|\lambda_\beta|\le r_0$), because $\|A_\beta\|/|\lambda_\beta|^2<1$ in a suitable norm. Hence $\mathcal K$ is analytic
+in $(s,\beta)$ on a disc of fixed size $\rho$, real for real arguments, and $\mathcal K(s/\lambda_\beta^n,\beta)\to w_\beta$. Only $\mathcal K(\{|s|\le\rho\})\subset W^u(w_\beta)$ is used.
+
+\emph{5. The symmetric homoclinic point.} At $\beta=0$ the level curve of $K_r$ through $p_0=(x_t,0)$ has tangent $(0,1)$ ($\partial_xK_r=kF_t\ne0$), so it crosses
+$\{p_x=0\}$ transversally. By step (2) in the proof of Lemma~\ref{lem:cone}, applied on a small box about $w_0$, the points whose backward orbits stay in the box lie on one Lipschitz graph, so $P_0^{-n_0}(p_0)=\mathcal K(s_0,0)$
+with $0<|s_0|<\rho$ for some $n_0$. The function $s\mapsto p_x(P_\beta^{n_0}\mathcal K(s,\beta))$ has nonzero $s$-derivative at $(s_0,0)$, so there is an analytic $s(\beta)$ near $s_0$ with zero there, and
+$p(\beta)=P_\beta^{n_0}(\mathcal K(s(\beta),\beta))$ is the symmetric homoclinic point used in Section~\ref{sec:mel}: that section uses the same zero of the same function. The piece of
+$W^u_\beta$ used is the sheet $P_\beta^{n_0}(\mathcal K(\{|s|<\rho\},\beta))$. The global manifold accumulates on itself, and nothing is claimed about it beyond this sheet.
+
+\emph{6. The orbit stays in $N$.} $P_\beta^{-j}(p(\beta))=\mathcal K(s(\beta)/\lambda_\beta^{j-n_0},\beta)$ for $j\ge n_0$ lies in the disc, which is inside a given ball $\subset\operatorname{int}N$ about $w_0$ for small $\rho$. The
+intermediate points are finitely many, continuous in $\beta$, and in $\mathcal L_0$ at $\beta=0$. The forward half is the $R$-image of the backward half, and $N$ is $R$-symmetric. So for $\beta$ small enough the whole orbit and $w_\beta$ lie in $\operatorname{int}N$, where $P_\beta$ is the first return.
+
+\emph{7. Constants.} In order: $\beta_w$ (analytic $w_\beta$, $\lambda_\beta$, $e_\beta$) and the complex tube; $N$ and the ball; $\rho$ and the contraction bound; $n_0$, $s_0$ at $\beta=0$; the implicit function; the orbit in $N$; the
+bound $\beta_M$ of the Melnikov step. $\beta_0$ is the minimum. None is computed. The homoclinic theorem is applied with the neighbourhood $U=\operatorname{int}N$, so $\Lambda'\subset\operatorname{int}N\subset D_\beta$.
+
+\section{The entropy of the reduced flow}\label{app:ent}
+Let $P=P_\beta$ be the first return on an open set containing $\Lambda$, $f=P^N$ conjugate on $\Lambda$ to the full 2-shift by $h$, $\Lambda'=\bigcup_{i<N}P^i(\Lambda)$, $\tau$ the return time on
+$\Lambda'$ (continuous, with $0<\tau_{\min}\le\tau\le\tau_{\max}$), and $K=\{\varphi_t(x):x\in\Lambda',\ 0\le t\le\tau(x)\}$, which is compact and invariant. Take the Euclidean metric on a neighbourhood of $K$ and let $V$ bound the speed
+there. The entropy of the flow on $K$ is $\sup_\varepsilon\limsup_T\frac1T\log s(T,\varepsilon)$, where $s(T,\varepsilon)$ is the largest number of points of $K$ any two of which differ by at least $\varepsilon$ at some time in $[0,T]$.
+
+\emph{Step 1.} Let $\Lambda_0,\Lambda_1$ be the sets with $x_0=0$, $x_0=1$ in the 2-shift coding, and $\delta=\operatorname{dist}(\Lambda_0,\Lambda_1)>0$. For each word of length $n$ take one point; two distinct words give points with $d(P^{Nj}z,P^{Nj}z')\ge\delta$ for some $0\le j<n$.
+
+\emph{Step 2.} $\dot y\ge m>0$ on $\Lambda'$. Choose $\rho\in(0,1)$ with $2\rho<\tau_{\min}$, $V\rho<\delta/2$ and $\dot y\ge3m/4$ on $\varphi_{[-\rho,\rho]}(\Lambda')$, and then $\varepsilon_0$ so that $\dot y\ge m/2$ on $\varphi_{[-\rho,\rho]}$ of the $\varepsilon_0$-neighbourhood of
+$\Lambda'$ and $|y|\le m\rho/4$ on that neighbourhood. Then every point of $K$ within $\varepsilon_0$ of $\Lambda'$ has exactly one zero of $y$ in $[-\rho,\rho]$; it is transverse and upward, so it is a point of $K\cap\{y=0,\dot y>0\}$, which is $\Lambda'$ (the orbit has no upward zero strictly between consecutive crossings).
+
+\emph{Step 3.} If $a,b\in\Lambda'$ stay within $\varepsilon\le\min(\varepsilon_0,\delta/2)$ for $t\in[0,T]$, their successive crossing times $s_j,t_j$ satisfy $|s_j-t_j|<\rho$ as long as $s_j\le T-1$, and $d(P^ja,P^jb)<\delta$. Induct on $j$: near $s_{j+1}$ the orbit of $b$ has a
+crossing at a time $t'$ with $|t'-s_{j+1}|<\rho$, and by $2\rho<\tau_{\min}$ it is the next one; symmetrically for $a$. Hence $d(P^{j+1}a,P^{j+1}b)<\varepsilon+V\rho<\delta$.
+
+\emph{Step 4.} With $T_n=nN\tau_{\max}+1$, points that stay $\varepsilon$-close on $[0,T_n]$ would have $d(P^iz,P^iz')<\delta$ for $i\le nN-1$, contradicting Step~1. So $2^n$ points are $(T_n,\varepsilon)$-separated and the entropy is at least $\lim_n\frac1{T_n}\log2^n=\log2/(N\tau_{\max})>0$.
+
+This uses the first-return property (no upward zero between crossings), which is certified in Section~\ref{sec:fr} at the eight values and shown in Appendix~\ref{app:small} for small $\beta$.
 
 \begin{thebibliography}{99}
 \bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\ Comput.\ 66 (2017) 1281--1292, doi:10.1109/TC.2017.2690633.
@@ -341,10 +496,12 @@ systems; none is human peer review. No external expert has yet read the proofs.
 \bibitem{LV} P.~S.~Letelier, W.~M.~Vieira, Chaos in black holes surrounded by gravitational waves, Class.\ Quantum Grav.\ 14 (1997) 1249--1257, doi:10.1088/0264-9381/14/5/026.
 \bibitem{MN} V.~S.~Manko, I.~D.~Novikov, Generalizations of the Kerr and Kerr--Newman metrics possessing an arbitrary set of mass-multipole moments, Class.\ Quantum Grav.\ 9 (1992) 2477--2487, doi:10.1088/0264-9381/9/11/013.
 \bibitem{MelRes} S.~Pal (AI-assisted), certified Melnikov coefficients for the MN quadrupole, in~\cite{Software}, \texttt{qsim/mn\_melnikov/RESULT.md}.
+\bibitem{MelResP} S.~Pal (AI-assisted), certified Melnikov coefficients for the MN quadrupole at the printed decimals, in [RELEASE, DOI], \texttt{qsim/mn\_melnikov/RESULT\_PRINTED\_LEVEL.md}.
 \bibitem{Mino} Y.~Mino, Perturbative approach to an orbital evolution around a supermassive black hole, Phys.\ Rev.\ D 67 (2003) 084027, doi:10.1103/PhysRevD.67.084027.
 \bibitem{Moeckel} R.~Moeckel, A nonintegrable model in general relativity, Commun.\ Math.\ Phys.\ 150 (1992) 415--430, doi:10.1007/BF02096667.
 \bibitem{MPFR} L.~Fousse, G.~Hanrot, V.~Lef\`evre, P.~P\'elissier, P.~Zimmermann, MPFR: a multiple-precision binary floating-point library with correct rounding, ACM Trans.\ Math.\ Softw.\ 33 (2007) 13, doi:10.1145/1236463.1236468.
 \bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023, \url{http://mpmath.org/}.
+\bibitem{Nonnenmacher} S.~Nonnenmacher, Notes of the course on chaotic dynamical systems, lecture notes, author's web page; Def.~6.1 (a $C^1$ diffeomorphism on its image), Thm.~6.17, Thm.~6.13. Read by us (the version of 5 November 2009); lecture notes, not refereed. \url{https://www.imo.universite-paris-saclay.fr/~nonnenma/publis/Nonnen-notesSD.pdf}
 \bibitem{NumPy} C.~R.~Harris et al., Array programming with NumPy, Nature 585 (2020) 357--362, doi:10.1038/s41586-020-2649-2.
 \bibitem{PS} J.~Polcar, O.~Semer\'ak, Free motion around black holes with discs or rings: between integrability and chaos.\ VI.\ The Melnikov method, Phys.\ Rev.\ D 100 (2019) 103013, doi:10.1103/PhysRevD.100.103013.
 \bibitem{pyflint} python-flint, version 0.9.0, \url{https://github.com/flintlib/python-flint}.
