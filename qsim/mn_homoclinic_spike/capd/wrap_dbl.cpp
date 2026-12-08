@@ -78,6 +78,7 @@ template <class SetT> static void logC0(const char* tag, long st, double t, doub
 int main(int argc, char** argv) {
   if (argc < 3) { std::fprintf(stderr, "usage: wrap_dbl SETTYPE SPEC [order]\n"); return 2; }
   std::string mode = argv[1]; int order = argc > 3 ? std::atoi(argv[3]) : 2;
+  int splitK = 1, splitJ = -1; if (argc > 6 && std::string(argv[4]) == "split") { splitK = std::atoi(argv[5]); splitJ = std::atoi(argv[6]); }
   auto T0 = std::chrono::steady_clock::now(); long st = 0; double tp = 0;
   try {
     Spec S(argv[2]); interval Tstop = S.q("Tstop"); int torder = S.i("torder"); double tol = S.d("tol");
@@ -95,6 +96,13 @@ int main(int argc, char** argv) {
     std::printf("R3 %.4e %.4e %.4e\n", r3[0].rightBound(), r3[1].rightBound(), r3[2].rightBound());
     capd::IMap L(mn_lift5, 5, 5, 5, 1); mn_setpar(L);
     IV rt(3); for (int i = 0; i < 3; ++i) rt[i] = sym(r3[i]);
+    if (splitK > 1 || splitJ >= 0) {   // O1_SPLIT_LADDER_PREREG.md (363ab85): piece J of K along z_2 (beta); centre moved, radius r3_2/K (1 + 1e-12)
+      if (splitJ < 0 || splitJ >= splitK) throw std::runtime_error("split J out of range");
+      interval r2 = r3[2] / interval(splitK) * interval(1 + 1e-12), zc = -r3[2] + interval(2 * splitJ + 1) * r3[2] / interval(splitK);
+      IV dz(3); dz[0] = dz[1] = interval(0); dz[2] = zc; IV du = C3 * dz; for (int i = 0; i < 3; ++i) u0[i] = u0[i] + du[i];   // kept as an interval: the lift of the interval centre covers it
+      interval zlo = zc - r2, zhi = zc + r2; rt[2] = sym(r2);
+      std::printf("PIECE K %d J %d z2 %.17e %.17e (outward) r3_2 %.17e zc %.17e\n", splitK, splitJ, zlo.leftBound(), zhi.rightBound(), r3[2].rightBound(), midd(zc));
+    }
     IV U3 = u0 + C3 * rt; IV U(5), um5(5); for (int i = 0; i < 3; ++i) { U[i] = U3[i]; um5[i] = u0[i]; } U[3] = U[4] = um5[3] = um5[4] = interval(0);
     IM DLm(5, 5); IV xm = L(um5, DLm); IM DLU(5, 5); L(U, DLU);
     IM C5(5, 5); for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) C5[i][j] = C3[i][j];

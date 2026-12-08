@@ -215,8 +215,29 @@ static int snap(const char* tag, int nt, char** ts) {
   return 0;
 }
 
+// O1_SPLIT_LADDER_PREREG.md (363ab85): the true cloud of piece J of K along z_2: 256 random points and the 8 corners of
+// the piece, to T_stop; on the 0.25 grid, the max distance from the piece's centre orbit (4-D state) and the alive count.
+static int cloudp(const char* tag, int K, int J) {
+  const Spec& S = spec(tag); double r2 = S.r3[2] / K, zc = -S.r3[2] + (2 * J + 1) * r2;
+  std::mt19937_64 rng(20261208 + 1000 * K + J); std::uniform_real_distribution<double> uni(-1, 1); std::vector<std::array<double, 3>> Z;
+  for (int i = 0; i < 256; ++i) { double a = S.r3[0] * uni(rng), b = S.r3[1] * uni(rng), c = zc + r2 * uni(rng); Z.push_back({a, b, c}); }
+  for (int c = 0; c < 8; ++c) Z.push_back({S.r3[0] * ((c & 1) ? 1 : -1), S.r3[1] * ((c & 2) ? 1 : -1), zc + r2 * ((c & 4) ? 1 : -1)});
+  int ng = (int)std::ceil(TSTOP / GRID) + 1;
+  auto toU = [&](const std::array<double, 3>& z, double* u) { u[0] = S.ca[0] + z[0] + S.ca[1] * z[2]; u[1] = S.cb[0] + z[1] + S.cb[1] * z[2]; u[2] = S.bbar + z[2]; };
+  std::vector<std::vector<double>> cz(ng); { double u[3], z[5]; toU({0, 0, zc}, u); lift<double>(u, z); Sys s0{0}; std::vector<double> y(z, z + 5); double t = 0, h = 1e-3; std::string why;
+    for (int g = 0; g < ng; ++g) { double tg = std::min(g * GRID, TSTOP); if (g) advance(s0, y, t, tg, h, 1e-12, why); cz[g] = y; } }
+  std::vector<double> spread(ng, 0); std::vector<int> alive(ng, 0); int nfail = 0;
+  for (auto& zz : Z) { double u[3], z[5]; toU(zz, u); lift<double>(u, z); Sys s0{0}; std::vector<double> y(z, z + 5); double t = 0, h = 1e-3; std::string why; bool ok = true;
+    for (int g = 0; g < ng && ok; ++g) { double tg = std::min(g * GRID, TSTOP); if (g) ok = advance(s0, y, t, tg, h, 1e-12, why); if (!ok) { ++nfail; break; }
+      double dd = 0; for (int i = 0; i < 4; ++i) dd = std::max(dd, std::fabs(y[i] - cz[g][i])); spread[g] = std::max(spread[g], dd); alive[g]++; } }
+  std::printf("# cloudp %s K %d J %d zc %.17e r2 %.17e : %zu points, %d failed\n# t spread alive\n", tag, K, J, zc, r2, Z.size(), nfail);
+  for (int g = 0; g < ng; ++g) std::printf("%.4f %.6e %d\n", std::min(g * GRID, TSTOP), spread[g], alive[g]);
+  return 0;
+}
+
 int main(int argc, char** argv) {
   if (argc >= 4 && std::string(argv[1]) == "snap") return snap(argv[2], argc - 3, argv + 3);
+  if (argc == 5 && std::string(argv[1]) == "cloudp") return cloudp(argv[2], std::atoi(argv[3]), std::atoi(argv[4]));
   if (argc < 2) { std::fprintf(stderr, "usage: o1_stretch control | centre A|B2 rtol | cloud A|B2\n"); return 2; }
   std::string m = argv[1];
   if (m == "control") return control();
