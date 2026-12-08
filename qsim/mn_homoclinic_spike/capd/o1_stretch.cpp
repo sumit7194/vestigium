@@ -200,7 +200,23 @@ static int cloud(const char* tag) {
   return 0;
 }
 
+// amendment 1 C (O1_WRAP_LOG_PREREG.md, 562bdf5): the same 520 cloud points (512 random + 8 corners, same seed), every
+// point's 4-D state at the given times, with its box offset z (u = u0 + C3 z). One line per point and time.
+static int snap(const char* tag, int nt, char** ts) {
+  const Spec& S = spec(tag); std::vector<double> T; for (int i = 0; i < nt; ++i) T.push_back(std::atof(ts[i])); std::sort(T.begin(), T.end());
+  std::mt19937_64 rng(20261208); std::uniform_real_distribution<double> uni(-1, 1); std::vector<std::array<double, 3>> Z;
+  for (int i = 0; i < 512; ++i) { double a = S.r3[0] * uni(rng), b = S.r3[1] * uni(rng), c = S.r3[2] * uni(rng); Z.push_back({a, b, c}); }
+  for (int c = 0; c < 8; ++c) Z.push_back({S.r3[0] * ((c & 1) ? 1 : -1), S.r3[1] * ((c & 2) ? 1 : -1), S.r3[2] * ((c & 4) ? 1 : -1)});
+  std::printf("# snap %s : z0 z1 z2 then t x y px py, per point and time\n", tag);
+  for (size_t p = 0; p < Z.size(); ++p) { double u[3] = {S.ca[0] + Z[p][0] + S.ca[1] * Z[p][2], S.cb[0] + Z[p][1] + S.cb[1] * Z[p][2], S.bbar + Z[p][2]}, z[5]; lift<double>(u, z);
+    Sys s0{0}; std::vector<double> y(z, z + 5); double t = 0, h = 1e-3; std::string why;
+    for (double tg : T) { if (!advance(s0, y, t, tg, h, 1e-12, why)) { std::printf("FAIL point %zu at t %.6f %s\n", p, t, why.c_str()); break; }
+      std::printf("%zu %.17e %.17e %.17e %.6f %.17e %.17e %.17e %.17e\n", p, Z[p][0], Z[p][1], Z[p][2], tg, y[0], y[1], y[2], y[3]); } }
+  return 0;
+}
+
 int main(int argc, char** argv) {
+  if (argc >= 4 && std::string(argv[1]) == "snap") return snap(argv[2], argc - 3, argv + 3);
   if (argc < 2) { std::fprintf(stderr, "usage: o1_stretch control | centre A|B2 rtol | cloud A|B2\n"); return 2; }
   std::string m = argv[1];
   if (m == "control") return control();
