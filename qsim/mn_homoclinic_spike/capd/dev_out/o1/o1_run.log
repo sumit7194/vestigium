@@ -1,0 +1,71 @@
+GATE 2026-12-02 09:06:13 niced 883% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:07:14 niced 870% + 100 > 900 : WAIT 60 s
+---- relaunch 2026-12-02 09:08:15 at eac84f8 (L from scratch/fleet_core_limit) ----
+GATE 2026-12-02 09:08:17 niced 879% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:09:17 niced 814% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:10:17 niced 934% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:11:17 niced 927% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:12:17 niced 926% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:13:17 niced 897% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:14:18 niced 774% + 100 <= 900 : GO
+== kp 2026-12-02 09:14:18 d0_main diag0 d0_specs/d3_c0_pped2.spec
+kp child PID 40466
+INFORM 2026-12-02 09:16:48 FLEET niced 928% > L 900 while O1 pass kp runs (inform only; the pass is not stopped)
+rc kp 0 2026-12-02 09:17:18 ; O1 wall 0.15 h ; CORE-H TALLY = 20.09
+GATE 2026-12-02 09:17:18 niced 794% + 100 <= 900 : GO
+== k1 2026-12-02 09:17:18 d0_main kepler d0_specs/o1_k1.spec
+k1 child PID 42839
+rc k1 0 2026-12-02 09:20:49 ; O1 wall 0.21 h ; CORE-H TALLY = 20.15
+GATE 2026-12-02 09:20:49 niced 756% + 100 <= 900 : GO
+== k1p 2026-12-02 09:20:50 d0_main kepler d0_specs/o1_k1p.spec
+k1p child PID 45056
+rc k1p 0 2026-12-02 09:23:21 ; O1 wall 0.25 h ; CORE-H TALLY = 20.19
+GATE 2026-12-02 09:23:21 niced 823% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:24:21 niced 720% + 100 <= 900 : GO
+== k2 2026-12-02 09:24:21 d0_main coverplant d0_specs/k2_coverplant_w1e-2.spec
+k2 child PID 46847
+rc k2 0 2026-12-02 09:24:51 ; O1 wall 0.28 h ; CORE-H TALLY = 20.22
+GATE 2026-12-02 09:24:51 niced 712% + 100 <= 900 : GO
+== k3p 2026-12-02 09:24:51 d0_main nanplant d0_specs/o1_k3p.spec
+k3p child PID 47091
+rc k3p 4 2026-12-02 09:25:21 ; O1 wall 0.28 h ; CORE-H TALLY = 20.22
+GATE 2026-12-02 09:25:21 niced 810% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:26:21 niced 897% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:27:22 niced 886% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:28:22 niced 884% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:29:22 niced 924% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:30:22 niced 877% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:31:22 niced 910% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:32:22 niced 916% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:33:22 niced 807% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:34:22 niced 929% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:35:23 niced 934% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:36:23 niced 897% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:37:23 niced 832% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:38:23 niced 888% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:39:23 niced 925% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:40:23 niced 953% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:41:23 niced 951% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:42:23 niced 923% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:43:23 niced 909% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:44:24 niced 865% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:45:24 niced 926% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:46:24 niced 923% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:47:24 niced 896% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:48:24 niced 885% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:49:24 niced 886% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 09:50:24 niced 795% + 100 <= 900 : GO
+== kr 2026-12-02 09:50:24 d0_main diag d0_specs/d2_w1e-4.spec
+kr child PID 57931
+TALLY 2026-12-02 09:50:54 O1 wall 0.71 h ; CORE-H TALLY = 20.65 ; FLEET niced 927% limit 900
+TALLY 2026-12-02 10:21:01 O1 wall 1.21 h ; CORE-H TALLY = 21.15 ; FLEET niced 967% limit 900
+rc kr 0 2026-12-02 10:23:32 ; O1 wall 1.25 h ; CORE-H TALLY = 21.19
+O1 CONTROL K-P: PASS (WID/WIDEND lines 185 vs committed 185, identical True)
+O1 CONTROL K-R: PASS (WID/WIDEND/WIDPOINCARE lines 260 vs committed 260, identical True)
+O1 CONTROL K1: PASS (18 lines (12 K1D), all CONTAINED: True)
+O1 CONTROL K1p: PASS (14 lines (12 K1D), all EXCLUDED: True)
+O1 CONTROL K2: PASS (coverplant FIRED: True)
+O1 CONTROL K3p: PASS (nanplant REFUSED (non-finite): True)
+O1 CONTROLS PASS
+GATE 2026-12-02 10:23:32 niced 864% + 100 > 900 : WAIT 60 s
+GATE 2026-12-02 10:24:32 niced 879% + 100 > 900 : WAIT 60 s

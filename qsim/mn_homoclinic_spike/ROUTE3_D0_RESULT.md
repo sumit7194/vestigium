@@ -327,3 +327,22 @@ d3_c3.read and d3_run.log. Every pass reached T_stop in 183–185 steps, taking 
        (QRReorganization<InverseQRPolicy>) and a C2Pped2Set.
      - So a Cⁿ set with the Pped2 policy looks buildable, but it was not built or run here. Whether the jets' own
        wrapping gains alike is unknown.
+
+## O1 result (option 1; registered in ROUTE3_D0_PREREG.md, amendment O1; harness PID 72355 from 32a5479, log capd/dev_out/o1/o1_run2.log; 1 core, nice 10/15)
+**Option 1 ends without a reading.** Both stages are UNREADABLE: the Pped2 Cⁿ set pass errored at w = 1e−2 and again at w = 1e−3. A width 10 times smaller did not stop the wrapping blow-up.
+
+- **Readings, by o1_read_v2.py (8470d7c, self-test PASS), written 2026-12-08 after B2 ended:**
+  - capd/dev_out/o1/o1_A.read_v2: "O1 READING w 1e-2: UNREADABLE (stage did not finish: RESULT d0 mn REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error)"
+  - capd/dev_out/o1/o1_B2.read_v2: "O1 READING w 1e-3: UNREADABLE (stage did not finish: RESULT d0 mn REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error)"
+  - Stage A's line equals the scratch reconstruction recorded in the prereg note of 2026-12-04.
+- **The registered reader, o1_read.py, crashed both times** in v8() (ValueError: could not convert string to float: 'w', line 49), at 12-04 12:17:44 and 12-08 19:44:33. The tracebacks are in o1_run2.log; o1_A.read and o1_B2.read are empty, kept as they are. See the prereg note of 2026-12-04 for the cause. The branch taken after Stage A (B2) is the one UNREADABLE gives.
+- **Controls:** O1 CONTROLS PASS (o1_controls.read, 2026-12-02 10:23); K-v8 rc 0 (o1_v8.out).
+- **Stage A (w = 1e−2):** 2026-12-02 10:55:57 – 12-04 12:17:44, rc 4.
+  - Thin order 3 PASS, wall 7134.9 s; COVERAGE OK.
+  - Set pass (Pped2, order 4): about 47 h, then "RESULT d0 mn REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error", "left=-2.94012e-1   right=4.62130e1".
+- **Stage B2 (w = 1e−3):** 2026-12-04 12:17:44 – 12-08 19:44:32, rc 4.
+  - Thin order 3 PASS, wall 4871.2 s; COVERAGE OK.
+  - Set pass: about 102 h, then the same error, with "left=-6.20277e42   right=6.20278e42".
+- **Premortem item 1 happened at both widths.** No REMD/REMDP line was printed, so no ρ8* exists, and MEETS/MISSES cannot be read. Neither stage says how far along the orbit (T_stop 375.634) the set got before it failed: the set pass prints nothing until it ends.
+- **Cost:** "O1 DONE 2026-12-08 19:44:33 ; O1 wall 154.59 h ; CORE-H TALLY = 174.53" (the harness line; the tally includes the 19.94 before O1). The estimate was 19 h (14–26); the one INFORM past 38 h was printed at 2026-12-03 23:09:35, and O1 carried on as registered (inform only). Fleet INFORM lines: 3 (L 800, 900, 800). No pass was stopped.
+- **Nothing beyond Stage B was registered, and nothing further is started or planned here** (the Bridge, 2026-12-08: Sumit is reviewing the fleet's direction).

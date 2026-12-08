@@ -1,0 +1,7 @@
+O1 CONTROL K-P: PASS (WID/WIDEND lines 185 vs committed 185, identical True)
+O1 CONTROL K-R: PASS (WID/WIDEND/WIDPOINCARE lines 260 vs committed 260, identical True)
+O1 CONTROL K1: PASS (18 lines (12 K1D), all CONTAINED: True)
+O1 CONTROL K1p: PASS (14 lines (12 K1D), all EXCLUDED: True)
+O1 CONTROL K2: PASS (coverplant FIRED: True)
+O1 CONTROL K3p: PASS (nanplant REFUSED (non-finite): True)
+O1 CONTROLS PASS
