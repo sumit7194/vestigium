@@ -1,0 +1,23 @@
+CONTROL READING PASS
+
+== A (w 0.01)
+  S (direction-1 log-stretch at T_stop) 0.093461 ; direction 2 0.089101 ; max of direction 1 along t 2.9902 at t 185.00
+  build-up (registered rule): top 5% of 1503 steps carry 1.4561 = 15.6 x S -> SPIKY
+  windows with rate > 3 S/T_stop = 7.46e-04: 3 windows, 140.63 time units in total; [0.00, 40.75], [84.50, 183.00], [374.25, 375.63]
+  centre min t6 8.9534 at t 0.00 ; ||D2f|| there 0.314, median 1.17, max 10.1 at t 34.75
+  cloud: cloud A : 621 points (520 cloud incl. 8 corners, 101 curve), 0 failed ; min t6 over all true points 8.915337e+00 at t 0.0000 (point 512)
+  cloud CROSSES t6<=0: NO ; max spread 3.089e-02 at t 159.50 ; spread at T_stop 7.572e-03
+  w e^S 1.098e-02 (w e^max 1.989e-01) beside the enclosure at failure about 50 (left -2.94e-1, right 4.62e1) ; Neon's gamma T ~ 105 beside S 0.093
+  POINTER (registered rule, literal) A: a cut at one bad place
+
+== B2 (w 0.001)
+  S (direction-1 log-stretch at T_stop) 0.093266 ; direction 2 0.087362 ; max of direction 1 along t 2.9892 at t 184.75
+  build-up (registered rule): top 5% of 1503 steps carry 1.4565 = 15.6 x S -> SPIKY
+  windows with rate > 3 S/T_stop = 7.45e-04: 3 windows, 140.63 time units in total; [0.00, 40.75], [84.25, 182.75], [374.25, 375.63]
+  centre min t6 8.9191 at t 0.00 ; ||D2f|| there 0.314, median 1.17, max 10.1 at t 34.75
+  cloud: cloud B2 : 621 points (520 cloud incl. 8 corners, 101 curve), 0 failed ; min t6 over all true points 8.915339e+00 at t 0.0000 (point 512)
+  cloud CROSSES t6<=0: NO ; max spread 3.055e-03 at t 158.75 ; spread at T_stop 7.588e-04
+  w e^S 1.098e-03 (w e^max 1.987e-02) beside the enclosure at failure about 6.2e42 ; Neon's gamma T ~ 105 beside S 0.093
+  POINTER (registered rule, literal) B2: a cut at one bad place
+
+PLOT /Users/sumit/Github/quantum/qsim/mn_homoclinic_spike/capd/dev_out/o1_stretch/stretch.png
