@@ -807,3 +807,40 @@ memo for Sumit, relayed by the Bridge.
   - o1_read.py, o1_run.sh and the running harness (PID 72355; B2 since 12:17:44) are not changed. The harness will call o1_read.py again when B2 ends and will crash the same way. Both stages are then read by o1_read_v2.py and reported as such.
   - Stage A's reading by the registered rule with this fix, reconstructed in a scratch copy before this commit: "O1 READING w 1e-2: UNREADABLE (stage did not finish: RESULT d0 mn REFUSED_OR_ERROR Interval error: MpInterval Function sqrt(x) - domain error)". It is re-read by o1_read_v2.py at B2's end, for the record.
   - Where the error came: the log shows only that it came in the set pass (order 4, pped2, after SETCN pped2), which ran from about 2026-12-02 12:54 (after the thin order-3 pass of 7134.9 s) to 12:17:44 on 12-04, about 47.4 h. The mn mode prints no per-step lines, so no box, step or time is in the log; the sqrt argument interval was [−0.294, 46.2].
+
+## Amendment S (written 2026-12-08 ≈ 22:40 IST, on Sumit's word relayed by the Bridge: "use tonight's learning to close the open Route 3 D0 loop"): D0 on thin β slices. Step 1 registered here, before any of its code or runs; steps 2–4 get their own amendments.
+**Context.**
+- O1 ended UNREADABLE at both widths (ff1ac22).
+- The stretch diagnostic (O1_STRETCH_DIAG_PREREG.md, 4c46bc3): the true dynamics are mild, and Neon's γT ≈ 105 is withdrawn.
+- The wrap log (O1_WRAP_LOG_PREREG.md, 197d4d4): the failure is the interval Jacobian over the set feeding the set's own width back into itself. Precision, the frame, the jets and real curvature are ruled out.
+- The split ladder (O1_SPLIT_LADDER_PREREG.md, dfa496f): in C0, 74 β slices of the w 1e−2 box all reach T_stop; k ≤ 32 does not.
+
+The aim is to finish D0's measurement, R(q, w) and q(w) at node 8 as defined above, on such slices, and to give the route-3 projection by the registered rule. Nothing is built beyond D0. TS stays closed.
+
+**A floor in the registered projection, from arithmetic alone (no run).**
+- The projection is 2.97 h × c₈(q + 2)/c₈(2) × (0.06/w), and c₈ rises with order, so the ratio is ≥ 1.
+- A slice of the w 1e−2 box has w = 1e−2/k, so 0.06/w = 6k and the projection is ≥ 17.82·k core-h.
+- So by the registered thresholds:
+  - TAMED (≤ 120) needs k ≤ 6;
+  - k ≥ 68 reads BLOCKED (> 1200) for every q;
+  - 7 ≤ k ≤ 67 is at best PARTIAL.
+- In C0, every k ≤ 32 failed and k = 74 passed. So unless Cⁿ sets need far fewer slices than C0, the registered reading of a sliced D0 is PARTIAL at best and likely BLOCKED.
+- The registered rule prices each piece at 2.97 h (D5d's full C² pass). Step 2 measures a piece's true cost. Step 3 reports both: the registered reading, and the measured-cost projection, pieces × per-piece cost.
+
+### Step 1: Cⁿ slicing check, double (mechanism check; minutes to about an hour)
+- **Jet order D0 needs:** set order 4. Stage A has set orders 2, 3, 4 for q = 1, 2, 3 (set order q + 1), and O1 used nset 4. The thin order is 3.
+- **Program:** `capd/wrap_dbl` (63f5f9a's source), mode `cnpped2` (O1's set: CnRect2Set with the inverse-QR policy and factor reorganisation), order 4, `split K J`. Same spec (o1_A_w1e-2), torder 15, tol 1e−14, double intervals. Per step it logs hull, seed (mid D·B5·2r0), exc = hull − seed, and the jet widths J1–J4 (CAPD keeps the Cⁿ set's r and B private).
+  - The jacPhi width is not exposed by the Cⁿ set, so it is not logged; J1's width stands in for it. This is said again in the result.
+- **Pieces (9):** the C0 ladder's worst pieces and the same β places on each grid.
+  - k = 32: J 18 (C0's worst at k 32), J 2, J 31;
+  - k = 74: J 42, J 5 (max WRAP along t), J 73 (max WRAP at T_stop);
+  - k = 128: J 73, J 9, J 127.
+- **Runner:** split_run3.sh's pattern (own-PID lanes, memory gate, MEMFLOOR 25%), at ≤ 3 lanes. Only one piece (k 74 J 5) is run first, logged, to time it. The other 8 follow only if that piece's wall projects the 9 under 3 h on 3 lanes; otherwise the projection goes to the Bridge first.
+- **WRAP** against each piece's own float cloud (the cl_K_J.tsv of the C0 ladder, which has the same pieces; for k 128 the clouds are made by o1_stretch cloudp, float, seconds).
+- **Readings:**
+  - Per piece: reaches T_stop or the failure t; WRAP at t 40 and at the last step; J1–J4 widths at the last step.
+  - **CARRIES OVER:** every piece at some k reaches T_stop.
+  - **PARTLY:** Cⁿ pieces fail later than C0's k = 1 (40.87) but not all reach T_stop at k 128.
+  - **DOES NOT CARRY OVER:** some piece at k 128 fails before t 100.
+  - The smallest k at which all its pieces reach T_stop goes to step 2.
+- Outputs: `capd/dev_out/d0s/`. Local commits. The RESULT section goes in ROUTE3_D0_RESULT.md, and is reported to the Bridge.
