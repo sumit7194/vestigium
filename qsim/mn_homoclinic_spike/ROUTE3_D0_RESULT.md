@@ -346,3 +346,52 @@ d3_c3.read and d3_run.log. Every pass reached T_stop in 183–185 steps, taking 
 - **Premortem item 1 happened at both widths.** No REMD/REMDP line was printed, so no ρ8* exists, and MEETS/MISSES cannot be read. Neither stage says how far along the orbit (T_stop 375.634) the set got before it failed: the set pass prints nothing until it ends.
 - **Cost:** "O1 DONE 2026-12-08 19:44:33 ; O1 wall 154.59 h ; CORE-H TALLY = 174.53" (the harness line; the tally includes the 19.94 before O1). The estimate was 19 h (14–26); the one INFORM past 38 h was printed at 2026-12-03 23:09:35, and O1 carried on as registered (inform only). Fleet INFORM lines: 3 (L 800, 900, 800). No pass was stopped.
 - **Nothing beyond Stage B was registered, and nothing further is started or planned here** (the Bridge, 2026-12-08: Sumit is reviewing the fleet's direction).
+
+## Closing (2026-12-08 night): the mechanism, the slicing fix, and the route-3 verdict from the registered rule plus measured slicing
+**Scope of this verdict.** It comes from D0's registered projection rule together with tonight's measured slicing. It does **not** come from a full D0 run. On Sumit's decision (relayed by the Bridge, 2026-12-08 ≈ 22:45), after the timed piece below:
+- the other 8 pieces of amendment S step 1 are not run;
+- nor are steps 2–4 (the MPFR full-config piece, the projection from it, and the sliced D0 table).
+
+R(q, w) and q(w) at node 8 therefore remain unmeasured.
+
+### The mechanism (O1_STRETCH_DIAG_PREREG.md 4c46bc3; O1_WRAP_LOG_PREREG.md 197d4d4)
+- The true dynamics along node 8's orbit are mild. The peak log-stretch is 2.99 (about 20×), and it is 0.09 at T_stop. True start clouds stay within about 3w and never come near the radicand's zero. Neon's γT ≈ 105 is withdrawn.
+- O1's failure is the enclosure's self-feeding. The interval Jacobian (jacPhi) is taken over the current set, so any excess width widens the next step's Jacobian, which widens the set again (jacPhi width 1.4 → 3.5e5 at w 1e−2).
+  - It runs away in the curved stretches (t 20–40; 100–158).
+  - Step remainders are negligible (about 1e−13), and the step control collapses only at the very end.
+- Ruled out, each by a direct comparison:
+  - precision (double and MPFR agree step for step);
+  - the frame (Pped2, Rect2 and Tripleton fail together);
+  - the jets (C1 equals C0);
+  - real curvature (the true cloud is affine to 0.09% of its width).
+
+### The slicing fix (O1_SPLIT_LADDER_PREREG.md, dfa496f; amendment S, 9b3fdb8)
+- **C0 Pped2 (double), β slices of the w 1e−2 box:**
+  - The worst piece survives to t 40.9 / 59.7 / 94.0 / 138.6 / 222.4 / 357.4 at k = 1 / 2 / 4 / 8 / 16 / 32.
+  - At **k = 74 all 74 pieces reach T_stop** (WRAP ≤ 51; 13 s each; 0.27 core-h).
+- **Cⁿ Pped2, set order 4 (D0's order), double, one timed piece k 74 J 5** (the C0 piece with the largest WRAP). Run 2026-12-08 22:36:31–23:21:41 at 9b3fdb8, PID 64912, one core, nice 10; output `capd/dev_out/d0s/cn4_74_5.out`.
+  - **It reaches T_stop:** 255 steps, wall 2697.5 s (0.75 core-h, the process alone on its core). h median 1.38, minimum 0.75.
+  - Its C0 part is as tight as the C0 run of the same piece:
+    - WRAP max 46.7 at t 351.7 and 22.9 at T_stop, against C0's 51.3 and 30.3;
+    - hull at T_stop 5.04e−3, against C0's 6.68e−3;
+    - WRAP at t 40 1.12, against 1.13.
+  - **Its jets are wide at T_stop.** Max width over the order-k jet coefficients:
+    - J1 6.46e1;
+    - J2 4.17e3;
+    - J3 3.41e5;
+    - J4 3.29e7.
+  - All four grow monotonically to T_stop. The first-derivative enclosure's width (65) is several times the true derivative's size (the true log-stretch is ≤ 3, i.e. a factor ≤ 20).
+  - So slicing carries the Cⁿ set's position to T_stop, but not its derivatives at any useful width.
+  - The C0 run has no jets. Its per-step Jacobian width (jacPhi) peaks at 5.1e−2, which is not a like-for-like quantity, so no J1 comparison with C0 is possible.
+  - This is one piece, in double. It is not D0's R, which needs the Poincaré step and the MPFR composite.
+- **The slice count the evidence supports:** C0 k = 32 fails (worst piece t 357.4) and k = 74 passes. The power-law shape of the ladder puts the crossing near k ≈ 35 (untested). Cⁿ was tested only at k = 74, on one piece.
+
+### The route-3 verdict (registered rule plus measured slicing; not a full D0)
+- **The rule's floor.** D0's projection is 2.97 h × c₈(q + 2)/c₈(2) × 0.06/w, with c₈ rising in order (ratio ≥ 1). For slices w = 1e−2/k it is **≥ 17.82·k core-h**:
+  - TAMED (≤ 120) needs k ≤ 6, which C0 rules out (k 8 fails at t 138.6);
+  - 7 ≤ k ≤ 67 is at best PARTIAL;
+  - k ≥ 68 is BLOCKED for every q.
+- **At the evidenced slice count, k = 74:** the floor is 1319 core-h, so the reading is **BLOCKED** for every q.
+- If about 35–67 slices sufficed for Cⁿ (untested), the floor would be 624–1194 core-h, so **PARTIAL at best**. The jets' measured width at k = 74 (J1 about 65, J4 about 3e7 at T_stop) makes a q ≤ 3 meeting the 1e−10 bar unlikely there, so the ratio c₈(q + 2)/c₈(2) would not stay near 1.
+- **Reading: route 3 (one leg, CAPD Cⁿ sets, sliced in β) is BLOCKED at the slice count tonight's evidence supports, and PARTIAL at best in any case.** The usual caveat holds: D0's projection is a lower bound on route 3's cost.
+- **What the thin-slice finding does to route 3's cost:** it removes the failure but multiplies the piece count. Each 10× cut in w costs about 10× in pieces under the rule (0.06/w), and the self-feeding loop forces w down to about 1e−4. So slicing trades an impossibility for a projected cost above the BLOCKED line.
