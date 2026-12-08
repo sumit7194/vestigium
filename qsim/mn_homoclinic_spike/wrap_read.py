@@ -44,7 +44,7 @@ def first(ts, cond):
 def main(files):
     runs = {}
     for fn in files:
-        name = Path(fn).stem; tag = "A" if name.endswith("_A") else "B2"
+        name = Path(fn).stem; tag = "B2" if "_B2" in name else "A"
         recs, tail = parse(fn); ct, cs = cloud(tag)
         t = np.array([r["t"] for r in recs]); hull = np.array([max(r["hull"]) for r in recs])
         seed = np.array([max(r["seed"]) for r in recs])
@@ -73,7 +73,7 @@ def main(files):
         hp = h[1:]; med = float(np.median(hp)) if len(hp) else float("nan")
         print(f"  step h: median {med:.4g}, min {hp.min() if len(hp) else float('nan'):.4g} ; first t with h < 0.1 median: {first(t[1:], hp < 0.1 * med)} ; collapses below 1e-2 median: {'YES' if len(hp) and hp.min() < 1e-2 * med else 'NO'}")
         runs[name] = dict(t=t, wrap=wrap, hull=hull, seed=seed, dirt=dirt, h=h, sp=sp, th=th, done=any("DONE" in x for x in tail))
-    pairs = [("c0_A", "c1_A"), ("c0_A", "cn_A")]
+    pairs = [("c0_A", "c1_A"), ("c0_A", "cn_A"), ("dbl_c0pped2_A", "dbl_c1pped2_A_lane2")]
     for a, b in pairs:
         if a in runs and b in runs:
             ta, tb = runs[a]["th"][100], runs[b]["th"][100]
@@ -86,14 +86,16 @@ def main(files):
         fig, ax = plt.subplots(3, 1, figsize=(8, 9), sharex=True)
         for n, r in runs.items():
             ax[0].semilogy(r["t"], np.maximum(r["wrap"], 1e-3), label=n)
-            l, = ax[1].semilogy(r["t"], np.maximum(r["hull"], 1e-300), label=f"{n} hull")
-            ax[1].semilogy(r["t"], np.maximum(r["seed"], 1e-300), ":", color=l.get_color(), label=f"{n} seed")
-            ax[1].semilogy(r["t"], np.maximum(r["dirt"], 1e-300), "--", color=l.get_color(), label=f"{n} dirt/exc")
+            if "pped2" in n or n.startswith("c0_"):
+                l, = ax[1].semilogy(r["t"], np.maximum(r["hull"], 1e-6), label=f"{n} hull")
+                ax[1].semilogy(r["t"], np.maximum(r["seed"], 1e-6), ":", color=l.get_color(), label=f"{n} seed")
+                ax[1].semilogy(r["t"], np.maximum(r["dirt"], 1e-6), "--", color=l.get_color(), label=f"{n} dirt")
+                ax[1].semilogy(r["t"], 2 * r["sp"], "-", color=l.get_color(), lw=.6, alpha=.5)
             ax[2].semilogy(r["t"][1:], np.maximum(r["h"][1:], 1e-300), label=n)
         for k in (10, 100, 1e6): ax[0].axhline(k, color="grey", lw=.5)
-        ax[0].set_ylabel("WRAP"); ax[1].set_ylabel("max width"); ax[2].set_ylabel("step h"); ax[2].set_xlabel("t")
+        ax[0].set_ylabel("WRAP"); ax[1].set_ylabel("max width (Pped2; thin = true 2 x spread; floor 1e-6)"); ax[2].set_ylabel("step h"); ax[2].set_xlabel("t")
         for a in ax: a.legend(fontsize=6, ncol=2); a.grid(alpha=.3)
-        ax[0].set_title("O1 wrap log (MPFR sets; WRAP = hull / (2 x float cloud spread))", fontsize=9)
+        ax[0].set_title("O1 wrap log (interval sets; WRAP = hull / (2 x float cloud spread))", fontsize=9)
         fig.tight_layout(); out = HERE / "capd" / "dev_out" / "o1_wrap" / "wrap.png"; fig.savefig(out, dpi=110); print("\nPLOT", out)
     except Exception as ex:
         print("PLOT not made:", ex)

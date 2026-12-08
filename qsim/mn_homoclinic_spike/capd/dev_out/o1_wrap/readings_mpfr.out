@@ -1,0 +1,26 @@
+
+== c0_A (387 steps) WRAPFAIL after step 387 t 40.867912 wall 285.0 s | RESULT wrap c0 ERROR Interval error: MpInterval Function sqrt(x) - domain error    left=-3.30709e62   right=3.30712e62
+  WRAP at start 2.41 ; max 1.18e+07 at t 40.868 ; at the last step 1.18e+07 (t 40.868)
+  first t with WRAP > 10: 28.8125
+  first t with WRAP > 100: 39.539062
+  first t with WRAP > 1e+06: 40.867912
+  at WRAP > 10 (t 28.812): hull 5.027e-01 seed 1.920e+00 dirt 1.405e+00 true 2*spread 4.960e-02 -> SEED-LED
+  first t with dirt > seed: 0.0
+  sum of step remainders to there 4.341e-13 = 3.09e-13 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.81 there 29.9 max 87 ; cond(mid B) there 71.7 max 214 ; jacPhi width there 1.440e+00 max 3.530e+05
+  t6 lower bound: min 3.272 at t 40.868 ; first t with t6 lower <= 0: None
+  step h: median 5.341e-05, min 2.268e-07 ; first t with h < 0.1 median: 40.867742 ; collapses below 1e-2 median: YES
+
+== c0_B2 (866 steps) WRAPFAIL after step 866 t 158.206748 wall 637.1 s | RESULT wrap c0 ERROR Interval error: MpInterval Function sqrt(x) - domain error    left=-2.29608e17   right=2.29649e17
+  WRAP at start 1.12 ; max 2.37e+06 at t 158.207 ; at the last step 2.37e+06 (t 158.207)
+  first t with WRAP > 10: 55.4375
+  first t with WRAP > 100: 139.1875
+  first t with WRAP > 1e+06: 158.206748
+  at WRAP > 10 (t 55.438): hull 2.313e-02 seed 2.289e-03 dirt 2.418e-02 true 2*spread 2.292e-03 -> DIRT-LED
+  first t with dirt > seed: 35.8125
+  sum of step remainders to there 5.342e-13 = 2.21e-11 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.83 there 15 max 35.9 ; cond(mid B) there 157 max 465 ; jacPhi width there 7.360e-02 max 3.575e+03
+  t6 lower bound: min 8.915 at t 0.000 ; first t with t6 lower <= 0: None
+  step h: median 5.841e-06, min 2.268e-07 ; first t with h < 0.1 median: 158.206689 ; collapses below 1e-2 median: NO
+
+PLOT /Users/sumit/Github/quantum/qsim/mn_homoclinic_spike/capd/dev_out/o1_wrap/wrap.png

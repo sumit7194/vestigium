@@ -1,0 +1,89 @@
+
+== dbl_c0pped2_A (387 steps) WRAPFAIL after step 387 t 40.867913 wall 33.0 s | RESULT wrap_dbl c0pped2 ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-3.30598e+62  right=-3.30598e+62
+  WRAP at start 2.41 ; max 1.18e+07 at t 40.868 ; at the last step 1.18e+07 (t 40.868)
+  first t with WRAP > 10: 28.8125
+  first t with WRAP > 100: 39.539063
+  first t with WRAP > 1e+06: 40.867913
+  at WRAP > 10 (t 28.812): hull 5.028e-01 seed 1.920e+00 dirt 1.406e+00 true 2*spread 4.960e-02 -> SEED-LED
+  first t with dirt > seed: 0.0
+  sum of step remainders to there 4.341e-13 = 3.09e-13 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.81 there 29.9 max 87 ; cond(mid B) there 71.7 max 214 ; jacPhi width there 1.440e+00 max 3.530e+05
+  t6 lower bound: min 3.272 at t 40.868 ; first t with t6 lower <= 0: None
+  step h: median 5.341e-05, min 2.268e-07 ; first t with h < 0.1 median: 40.867743 ; collapses below 1e-2 median: YES
+
+== dbl_c0rect2_A (387 steps) WRAPFAIL after step 387 t 40.793495 wall 32.0 s | RESULT wrap_dbl c0rect2 ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-3.26124e+61  right=-3.26124e+61
+  WRAP at start 2.41 ; max 1.09e+07 at t 40.793 ; at the last step 1.09e+07 (t 40.793)
+  first t with WRAP > 10: 28.8125
+  first t with WRAP > 100: 39.492188
+  first t with WRAP > 1e+06: 40.793495
+  at WRAP > 10 (t 28.812): hull 5.060e-01 seed 7.188e-01 dirt 1.164e+00 true 2*spread 4.960e-02 -> DIRT-LED
+  first t with dirt > seed: 0.0
+  sum of step remainders to there 4.402e-13 = 3.78e-13 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.81 there 14 max 21.8 ; cond(mid B) there 1 max 1 ; jacPhi width there 1.451e+00 max 3.276e+05
+  t6 lower bound: min 3.271 at t 40.793 ; first t with t6 lower <= 0: None
+  step h: median 5.341e-05, min 2.268e-07 ; first t with h < 0.1 median: 40.793326 ; collapses below 1e-2 median: YES
+
+== dbl_c0trip_A (387 steps) WRAPFAIL after step 387 t 40.886094 wall 31.9 s | RESULT wrap_dbl c0trip ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-9.24837e+63  right=-9.24837e+63
+  WRAP at start 2.41 ; max 1.31e+07 at t 40.886 ; at the last step 1.31e+07 (t 40.886)
+  first t with WRAP > 10: 28.8125
+  first t with WRAP > 100: 39.554688
+  first t with WRAP > 1e+06: 40.886094
+  at WRAP > 10 (t 28.812): hull 5.002e-01 seed 7.121e-01 dirt 7.403e-04 true 2*spread 4.960e-02 -> SEED-LED
+  first t with dirt > seed: 0.0
+  sum of step remainders to there 4.331e-13 = 5.85e-10 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.81 there 14 max 21.8 ; cond(mid B) there nan max nan ; jacPhi width there 1.437e+00 max 3.922e+05
+  t6 lower bound: min 3.27 at t 40.886 ; first t with t6 lower <= 0: None
+  step h: median 5.341e-05, min 2.268e-07 ; first t with h < 0.1 median: 40.885925 ; collapses below 1e-2 median: YES
+
+== dbl_c1pped2_A_lane2 (387 steps) WRAPFAIL after step 387 t 40.867913 wall 90.1 s | RESULT wrap_dbl c1pped2 ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-3.30598e+62  right=-3.30598e+62
+  WRAP at start 2.41 ; max 1.18e+07 at t 40.868 ; at the last step 1.18e+07 (t 40.868)
+  first t with WRAP > 10: 28.8125
+  first t with WRAP > 100: 39.539063
+  first t with WRAP > 1e+06: 40.867913
+  at WRAP > 10 (t 28.812): hull 5.028e-01 seed 4.974e-02 dirt 8.849e+00 true 2*spread 4.960e-02 -> DIRT-LED
+  first t with dirt > seed: 0.0
+  sum of step remainders to there 4.341e-13 = 4.91e-14 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.81 there 14.3 max 139 ; cond(mid B) there 1 max 176 ; jacPhi width there 1.440e+00 max 7.198e+05
+  derivative part width: start 0.000e+00 there 2.015e+01 max 9.614e+07
+  t6 lower bound: min 3.272 at t 40.868 ; first t with t6 lower <= 0: None
+  step h: median 5.341e-05, min 2.268e-07 ; first t with h < 0.1 median: 40.867743 ; collapses below 1e-2 median: YES
+
+== dbl_c0pped2_B2 (866 steps) WRAPFAIL after step 866 t 158.206748 wall 75.2 s | RESULT wrap_dbl c0pped2 ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-2.3455e+17  right=-2.3455e+17
+  WRAP at start 1.12 ; max 2.37e+06 at t 158.207 ; at the last step 2.37e+06 (t 158.207)
+  first t with WRAP > 10: 55.4375
+  first t with WRAP > 100: 139.1875
+  first t with WRAP > 1e+06: 158.206748
+  at WRAP > 10 (t 55.438): hull 2.313e-02 seed 2.289e-03 dirt 2.418e-02 true 2*spread 2.292e-03 -> DIRT-LED
+  first t with dirt > seed: 35.8125
+  sum of step remainders to there 5.343e-13 = 2.21e-11 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.83 there 15 max 35.9 ; cond(mid B) there 157 max 465 ; jacPhi width there 7.360e-02 max 3.578e+03
+  t6 lower bound: min 8.915 at t 0.000 ; first t with t6 lower <= 0: None
+  step h: median 5.841e-06, min 2.268e-07 ; first t with h < 0.1 median: 158.206689 ; collapses below 1e-2 median: NO
+
+== dbl_c0rect2_B2 (908 steps) WRAPFAIL after step 908 t 133.707597 wall 76.2 s | RESULT wrap_dbl c0rect2 ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-1.60128e+17  right=-1.60128e+17
+  WRAP at start 1.12 ; max 2.57e+06 at t 133.708 ; at the last step 2.57e+06 (t 133.708)
+  first t with WRAP > 10: 51.6875
+  first t with WRAP > 100: 67.3125
+  first t with WRAP > 1e+06: 133.707597
+  at WRAP > 10 (t 51.688): hull 3.422e-02 seed 4.819e-02 dirt 3.822e-03 true 2*spread 3.123e-03 -> SEED-LED
+  first t with dirt > seed: 33.4375
+  sum of step remainders to there 4.982e-13 = 1.3e-10 x dirt -> WRAPPING-FED
+  cond(mid C) start 3.83 there 47 max 73 ; cond(mid B) there 1 max 1 ; jacPhi width there 1.154e-01 max 3.678e+03
+  t6 lower bound: min 8.346 at t 133.708 ; first t with t6 lower <= 0: None
+  step h: median 5.007e-06, min 2.268e-07 ; first t with h < 0.1 median: 133.707548 ; collapses below 1e-2 median: NO
+
+== dbl_c0trip_B2 (871 steps) WRAPFAIL after step 871 t 154.073429 wall 74.0 s | RESULT wrap_dbl c0trip ERROR Interval error:  sqrt(x): Interval x must be nonnegative.      left=-1.3339e+16  right=-1.3339e+16
+  WRAP at start 1.12 ; max 2.15e+06 at t 154.073 ; at the last step 2.15e+06 (t 154.073)
+  first t with WRAP > 10: 55.4375
+  first t with WRAP > 100: 135.5
+  first t with WRAP > 1e+06: 154.073429
+  at WRAP > 10 (t 55.438): hull 2.293e-02 seed 4.575e-02 dirt -1.465e-03 true 2*spread 2.292e-03 -> SEED-LED
+  first t with dirt > seed: 37.0
+  sum of step remainders to there 5.350e-13 = inf x dirt -> REMAINDER-FED
+  cond(mid C) start 3.83 there 47.7 max 89.9 ; cond(mid B) there nan max nan ; jacPhi width there 7.575e-02 max 3.269e+03
+  t6 lower bound: min 8.915 at t 0.000 ; first t with t6 lower <= 0: None
+  step h: median 5.722e-06, min 2.268e-07 ; first t with h < 0.1 median: 154.07337 ; collapses below 1e-2 median: NO
+
+JETS dbl_c0pped2_A vs dbl_c1pped2_A_lane2: WRAP>100 at 39.539063 vs 39.539063 -> JETS DO NOT MATTER
+
+PLOT /Users/sumit/Github/quantum/qsim/mn_homoclinic_spike/capd/dev_out/o1_wrap/wrap.png
