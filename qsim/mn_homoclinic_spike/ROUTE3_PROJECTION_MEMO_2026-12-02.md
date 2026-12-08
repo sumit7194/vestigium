@@ -65,3 +65,22 @@ commit.
   - If it doesn't, multiple shooting is the next candidate, with a per-leg measurement first.
   - If neither works, route 3 closes. The other choices from the 30 Nov stop-or-go note remain.
 - Nothing gets built without your word.
+
+## Update, 2026-12-08 night: what tonight's tests changed (append-only; the text above is unchanged)
+- **Option 1 ran and ended without a reading.** Stage A (w 1e−2) and B2 (w 1e−3) were both UNREADABLE: the same sqrt domain error, with B2's enclosure about 6e42, after about 47 h and 102 h. Tally 174.53 core-h. ROUTE3_D0_RESULT.md, O1 result, ff1ac22.
+- **The "γT ≈ 105" reading is withdrawn.** It read the failure as steady true stretching from the seed.
+  - A float run of the true dynamics along node 8's orbit shows a peak log-stretch of 2.99 (about 20x) and 0.09 at T_stop.
+  - Clouds of true start points stay within about 3w and never near the radicand's zero.
+  - O1_STRETCH_DIAG_PREREG.md, 4c46bc3.
+- **The mechanism is the enclosure's self-feeding.** The interval Jacobian is taken over the current set, so any excess width widens the next step's Jacobian, which widens the set again.
+  - It runs away in the curved stretches (t 20–40, then 100–158).
+  - Precision (double = MPFR), the frame (Pped2 / Rect2 / Tripleton), the jets (C1 = C0) and real curvature (the true cloud is affine to 0.09%) are each ruled out.
+  - O1_WRAP_LOG_PREREG.md, 197d4d4.
+- **Slicing along β breaks it in C0.**
+  - The worst piece survives to t 41 / 60 / 94 / 139 / 222 / 357 at k = 1 / 2 / 4 / 8 / 16 / 32.
+  - At k = 74, all 74 pieces reach T_stop (WRAP ≤ 51; 0.27 core-h in double).
+  - O1_SPLIT_LADDER_PREREG.md, dfa496f.
+- **What it means for this memo's options.**
+  - Option 1 as registered (one set over w ≥ 1e−3) cannot carry node 8 to T_stop.
+  - Thin β slices can, at least in C0. The open part is whether Cⁿ sets at D0's set order 4 also survive on slices, and what R(q, w) is there. That is D0 amendment S (9b3fdb8), now running.
+  - The registered projection rule has an arithmetic floor on slices: ≥ 17.8·k core-h for w = 1e−2/k. So k ≥ 68 reads BLOCKED for any q, and TAMED needs k ≤ 6. A sliced route 3 is therefore at best PARTIAL by the registered rule. Step 3 of amendment S also gives a measured-cost projection beside it.
