@@ -31,3 +31,36 @@ The start box in u = (a, b, β) coordinates is u0 + C3·z with |z| ≤ r3 = (1.5
 
 ## Launch and safety
 Launched through tools/guarded_launch.sh. The runner is detached if the whole ladder is projected over 1 h (the wrap log's piece-sized runs took 33–76 s each, so the ladder is projected at about 1 h on 3 lanes). Nice 10. Pause only, no caps, no timeouts. Outputs go to `capd/dev_out/o1_split/`. Local commits; nothing is pushed unless the Bridge says so.
+
+## Result (ladder 2026-12-08 22:09:49–22:21:41 IST at 63f5f9a; confirmation k = 74 22:24:10–22:30:15 at 63d4758)
+Header time correction: this note was committed at 22:08:28, so it was written just before that, not at 22:10.
+
+**Incident.** split_run.sh's lane limit (`jobs -r` inside `$( )`) saw no jobs in zsh, so all 63 ladder pieces ran at once at nice 10 (1-min load about 81). The fleet's nice-15 jobs were slowed, not stopped. It was reported to the Bridge at once.
+- The results stand, because each piece is deterministic: K 32 J 18 run alone reproduces t 357.431982 exactly, with 61 s of CPU.
+- The ladder's per-piece walls are inflated by the timesharing.
+- Fixed in split_run2.sh (own child PIDs; dry self-test peak 3 of 3). The k = 74 run used it, and 3 live pieces were checked.
+- split_run3.sh adds a per-piece free-memory gate. runner_lane_test.sh, with its must-fail twin, PASSes (new runner max 3; the old runner's dry copy max 10; 6b7ce0c).
+
+- **Controls:** C1 PASS (k = 1 fails at 40.867913, as in the wrap log). C2 union OK at every k (1, 2, 4, 8, 16, 32, 74).
+- **Ladder** (worst piece: failure t; WRAP at t 40 / at its last step):
+
+  | k | worst failure t | WRAP at t 40 / last step |
+  |---|---|---|
+  | 1 | 40.87 | 136 / 1.2e7 |
+  | 2 | 59.74 | 12.3 / 1.2e7 |
+  | 4 | 94.04 | 4.5 / 2.6e6 |
+  | 8 | 138.59 | 2.7 / 9.6e6 |
+  | 16 | 222.40 | 1.8 / 1.6e7 |
+  | 32 | 357.43 | 1.3 / 3.4e7 |
+
+  Every piece fails at every k ≤ 32.
+- **Scaling (ESTIMATE):** t_fail = −400.5 − 87.2 ln(width) over k ≤ 32; γ_eff = 0.0115 per time unit. Max residual 54, so it reads **UNRELIABLE**. It extrapolates to 73.4 pieces for T_stop, the k run as the confirmation.
+  - The plain shape is closer to a power law: each halving adds more time (+19, +34, +45, +84, +135), t ∝ width^−0.62. That puts the crossing near k ≈ 35 (the Bridge's reading), untested.
+- **Confirmation k = 74: all 74 pieces reach T_stop** (183–184 steps, about 13 s each, 990 s = 0.27 core-h in all). **Splitting breaks the loop: YES at k = 74.**
+  - Margin: WRAP at T_stop has median 29.7 and max 31.0 (J 73). The largest WRAP along t over all pieces is 51.3 (J 5, at t 353.9), after which it falls back as the true set widens.
+  - In the failing runs the runaway set in once WRAP passed about 10²–10³, so k = 74 keeps every piece below that knee, by a factor of about 2–20.
+- **True per-piece CPU:** 13 s for a piece that reaches T_stop (k = 74). 33–62 s for one that fails, most of it in the final step-size collapse (k = 1: 33 s; K 32 J 18: 61 s).
+- **Plain words.**
+  - Splitting along β works. A 32-fold split carries the worst piece from t 41 to 357. A 74-fold split carries every piece to T_stop, with WRAP ≤ 51, for 0.27 core-h in double.
+  - The loop is weak per unit width: γ_eff ≈ 0.01 per time unit by the (unreliable) log fit. It still grows faster than the true dynamics, because a narrower piece's Jacobian width shrinks in proportion.
+  - This is C0 position only. O1 needs Cⁿ jets of the return map; no Cⁿ or MPFR piece was run here.
