@@ -1,0 +1,11 @@
+K  1: union OK ; 1 of 1 pieces fail ; worst piece J 0 fails at t 40.8679 ; WRAP at t 40 136, at its last step 1.18e+07 ; total wall 362.9 s (mean 362.9 s/piece)
+K  2: union OK ; 2 of 2 pieces fail ; worst piece J 1 fails at t 59.7400 ; WRAP at t 40 12.3, at its last step 1.16e+07 ; total wall 1044.8 s (mean 522.4 s/piece)
+K  4: union OK ; 4 of 4 pieces fail ; worst piece J 3 fails at t 94.0355 ; WRAP at t 40 4.46, at its last step 2.56e+06 ; total wall 2713.3 s (mean 678.3 s/piece)
+K  8: union OK ; 8 of 8 pieces fail ; worst piece J 7 fails at t 138.5925 ; WRAP at t 40 2.71, at its last step 9.63e+06 ; total wall 4739.2 s (mean 592.4 s/piece)
+K 16: union OK ; 16 of 16 pieces fail ; worst piece J 15 fails at t 222.3982 ; WRAP at t 40 1.76, at its last step 1.59e+07 ; total wall 9641.4 s (mean 602.6 s/piece)
+K 32: union OK ; 32 of 32 pieces fail ; worst piece J 18 fails at t 357.4320 ; WRAP at t 40 1.31, at its last step 3.41e+07 ; total wall 21301.2 s (mean 665.7 s/piece)
+CONTROL C1 k = 1 fails at 40.867913 (wrap log 40.867913): PASS
+SPLITTING BREAKS THE LOOP: PARTLY (worst failure t from 40.868 at K 1 to 357.432 at K 32)
+SCALING (ESTIMATE): t_fail = -400.464 + -87.195 ln(width) ; 1/gamma_eff = 87.195 (gamma_eff 0.0115 per time unit) ; max residual 54.16 -> UNRELIABLE
+  T_stop would need piece width 1.363e-04 = about 73.4 pieces ; cost about 13.6 core-h at 665.7 s/piece (ESTIMATE)
+PLOT /Users/sumit/Github/quantum/qsim/mn_homoclinic_spike/capd/dev_out/o1_split/split.png
