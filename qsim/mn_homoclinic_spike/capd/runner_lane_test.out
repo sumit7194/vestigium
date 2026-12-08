@@ -1,0 +1,3 @@
+new runner split_run3.sh: max concurrent 3 (must be 3)
+old runner split_run.sh (dry copy): max concurrent 10 (must be > 3)
+LANE TEST PASS
