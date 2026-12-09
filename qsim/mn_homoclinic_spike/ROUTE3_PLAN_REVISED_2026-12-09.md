@@ -65,3 +65,17 @@ For every β with β₀ ≤ |β| ≤ β* (β* = 0.03), the Manko–Novikov reduc
   - the ball is forced to 1e−8 to 1e−9 (contradicted for X at w 1e−2 by the measured coefficient decay, but unmeasured for γ_β and η);
   - Picard step collapse on the long last leg;
   - branch gluing (removed by the split in §2).
+
+## Addendum (2026-12-09 ≈ 14:10 IST): Gemini's second review (TheBridge fleet/reads/gemini_main_interval_feedback_2026-12-09.md), points 3(a)–(d)
+- **(a) t′ near β = 0** cannot come from differentiating a Taylor model: a function bounded by the remainder can have any derivative.
+  - On the inner piece, the rigorous version propagates ∂/∂β explicitly: a dual in β alongside the Taylor model in s, i.e. the variational equation in β. Complex Cauchy bounds on a β-disk are the alternative.
+  - T1 measured only that the *polynomial* carries D′ (ratio 1.00 at N 4/6/8). That is representability, not a rigorous derivative, and is stated so.
+- **(b) The remainder needs rigorous control (QR or shrink-wrapping).**
+  - Stage 1's float demo had no outward-rounded remainder.
+  - G1 (amendment G) shows what this means in practice: TaylorModels.jl's rigorous remainder, with QR preconditioning, did not survive the pendulum toy's shear (it stopped at t 14.9 of 50, widths 84–490× the truth).
+  - The rigorous remainder treatment is the open risk, not the polynomial degree.
+- **(c) The (a, b) radius.** D0's 1e−5 was the fit residual of its linear centre (sup|t_a| = 1.59e−5): truncation of the initial curve, not the periodic-orbit or manifold certificate.
+  - In the Taylor-model Krawczyk the centre is a degree-N polynomial, the residual is ~1e−12 at N 4 (and smaller at higher N), and the ball is set by the certificate. S2's δ* = 3.7e−11 and its node radii are ~1e−11.
+  - G0 (T3's numbers): at r = 1e−11, ε_t = 2.1e−9 against |t(β₀)| = 1.0e−6 at β₀ = 1e−3: CLOSABLE (ratio 0.002). At r = 1e−5 it is NOT CLOSABLE (ratio 2000 at β₀ = 1e−3, 68 even at β* = 0.03).
+  - So raising the β degree (to remove the fit residual) is the first remedy. The anisotropic Taylor model (degree N in β, 1 in a and b; 15–21 coefficients) is kept for the case where the certificate radius itself is large, which S2's numbers do not show.
+- **(d) Propagate only what t uses:** one tangent per leg, v = J₈⋯J₁·v_u, not the full J1 matrix. In TaylorModels.jl's API this is still a 10-variable system, because every state gets its own variable (G1b).
