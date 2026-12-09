@@ -1,0 +1,64 @@
+# The wall, three levers on the real orbit: registration (written 2026-12-09 ≈ 12:55 IST, before any code or run)
+
+Asked by the Bridge with Sumit's word (2026-12-09): a bounded demonstration, not a proof, after Route 3's D0 closing (aba9687). When it is done the thread closes. TS stays closed.
+
+**Setup correspondence:**
+- the field d0_main was built with (`qsim/capd/horseshoe/gen/mn_field.h`, blob 152c0d4) and its parameters;
+- O1's Stage A start set (spec o1_A_w1e-2, w 1e−2, β̄ 1/200) and its β slices exactly as in O1_SPLIT_LADDER_PREREG.md;
+- T_stop 375.63445076275184.
+
+What differs is the enclosure method: a float prototype, not CAPD.
+
+## Question
+The Bridge's toys (TheBridge learning/wrapping_plots.py) needed three levers together on a pendulum with an uncertain strength:
+1. every tracked quantity as a 1-D polynomial in the parameter, derivatives included;
+2. the leftover carried in a QR-rotated frame;
+3. a few thin slices in the parameter.
+
+Here the question is whether [degree-N polynomial in β] + [QR-frame leftover] + [k slices] keeps both the position enclosure (x) and the first-derivative enclosure (J1 = ∂z(t)/∂z(0), 5 × 5) within a small factor of the float truth on node 8's orbit, all the way to T_stop.
+
+## Method (`capd/tm_wall.cpp`; double, NON-RIGOROUS, stated)
+- **A 1-D Taylor model in s** (β = β̄_piece + (w_piece/2)·s, s ∈ [−1, 1]): degree-N coefficients plus an interval remainder.
+  - Arithmetic: products are truncated at degree N, and the dropped part is bounded by the sum of its |coefficients|. Remainders combine through the coefficient-sum range bound.
+  - sqrt, exp and 1/x by their Taylor series about the constant term, to degree N. The Lagrange tail uses the next derivative estimated at the ends and the centre of the range: an estimate, not a bound.
+  - **Non-rigorous:** no outward rounding, and estimated tails.
+- **The field:** the generated template `mn_field<S>` with S = this Taylor model, and with S = a dual number over it (5 tangents) for ∂f/∂z. The lift `mn_lift<S>` makes the start set.
+- **Time stepping:** classical RK4, fixed h = 0.02, on (z, J1), all in Taylor-model arithmetic.
+  - **Non-rigorous:** RK4's own truncation error is not enclosed.
+  - The truth uses adaptive DP5 at 1e−12, so the two centres may differ by RK4's global error. Widths are compared, not centres. Containment of truth points is reported descriptively.
+- **Lever 2 (frame):** after each step, the Taylor models' remainders (this step's truncation and tails) are moved into a leftover Q·[−ρ, ρ], with one ρ for the position and one per J1 column.
+  - The frame moves Lohner-style: M = I + hA + (hA)²/2 + (hA)³/6 + (hA)⁴/24, with A = ∂f/∂z at the step's middle stage, as an interval matrix over s. Then Q′ = QR(mid M · Q) and ρ′ = |Q′ᵀ M Q| ρ + |Q′ᵀ| e.
+  - The leftover's effect on M and on J1 is an estimated term, h·D2·|leftover| with D2 = 20, about twice the max ‖D²f‖ 10.1 along the orbit (4c46bc3): non-rigorous.
+  - "Frame off" keeps Q = I.
+- **Start set:**
+  - z(0) = lift(u(s)), u(s) = (ca₀ + ca₁ z_β, cb₀ + cb₁ z_β, β̄ + z_β), z_β = z_c + r_piece·s.
+  - The (a, b) box (r3 = 1.586e−5, 5.794e−6) goes into the position leftover through the lift's Jacobian.
+  - J1(0) = I.
+  - The (a, b) box's effect on J1 is not carried: J1 is the derivative along the β curve. Its truth is computed on that curve too. The (a, b) extent is 1/315 of β's at k = 1.
+- **Truth (float, per piece):**
+  - Position: 256 random points and the 8 corners of the piece, DP5 to T_stop. The x width is max − min over the cloud.
+  - J1: 33 points on the piece's β curve, with variational equations (exact derivatives by dual numbers, not finite differences). The J1 width is the max over the 25 entries of max − min.
+- **Ratios, on a grid of Δt = 1:**
+  - ratio_x = enclosure x width / true x width, where the enclosure width is the polynomial range sampled at 257 s points plus remainder and leftover;
+  - ratio_J = max-entry enclosure J1 width / max-entry true J1 width.
+  - A piece FAILS at t if a Taylor model's range hits sqrt or 1/x of a nonpositive number, or a value is non-finite, or either ratio exceeds 1e6.
+
+## Ladder
+N ∈ {4, 6, 8} × k ∈ {1, 2, 4, 8, 16}, every piece. Per (N, k): the worst piece's worst ratio along t, for x and for J1, or its failure t.
+
+## Readings (fixed now)
+- **(N, k) KEEPS:** every piece reaches T_stop and both worst ratios are ≤ 3. The answer is the smallest k that keeps at each N, and the cheapest (N, k) overall.
+- **Control A (known answer; can fail):** N = 8, k = 16 must give both worst ratios ≤ 1.5 ("approaches 1"). If it fails, the ladder is reported but not read.
+- **Control B (lever 1 off; must fail):** N = 1, k = 1 must FAIL, by breaking down before T_stop or by a worst J1 ratio > 10, as the C1/Cⁿ run did (J1 width 65 against a true derivative ≤ 20). If N = 1 keeps, the control is INVALID.
+- **Descriptive:** the cheapest keeping (N, k) with the frame off (lever 2 off), and N = 8 at k = 1 (lever 3 off; it is in the ladder).
+- **Pilot first:** N = 6, k = 4, the single piece J 0 (the β end where k 74 J 5 sits), timed. The ladder's projected time goes to the Bridge before launch if it is over 3 h. Multi-lane only through the split_run3 rules: own-PID lanes ≤ 3 and the memory gate.
+
+## Close-out
+A final section "The wall, closed" in ROUTE3_D0_RESULT.md covering:
+- the mechanism;
+- which lever beats which part;
+- this result;
+- what a rigorous version would still need (validated time stepping, outward rounding, rigorous enclosures of the metric functions on polynomials, two independent implementations);
+- the cost implication for route 3, as an estimate.
+
+Local commits; the hash goes to the Bridge.
