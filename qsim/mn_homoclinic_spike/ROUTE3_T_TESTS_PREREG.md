@@ -77,3 +77,31 @@ Sumit's cheap steps (relayed by the Bridge, 2026-12-09), after the revised plan 
 **G1b, one parameter variable for a 16-D system (answered at source, no run).** validated_integ3 asserts that the number of Taylor-model variables equals the state dimension (cache.jl: `@assert N == length(x0) == get_numvars(localsp)`), and initialises every state as mid + variable × radius. So TaylorN cannot carry one parameter variable for a 16-D system: each state gets its own variable, and a zero-width state still costs its share of the dense coefficient arrays. Reported as NO, with the source line.
 
 **T5's full node-8 leg** gets a timed pilot to t 40 (Float64, orderQ 4) after G1. Its projection for the full leg and for BigFloat goes to the Bridge before any run over 3 h.
+
+## Result, gate report (2026-12-09; runs 13:47–16:44 IST at 19f43d5 / 869060… / f9d396b / ac8c657; float and benchmark, no claims)
+- **T3, the ball term: control PASS** (variational J1 against central differences, 1.1e−8; the planted h 1e−14 disagrees by 1.4).
+  - At r = 1e−11 the ball's first-order relative width per leg is 2.85e−10 (S2's 7 near-periodic legs; |∂J1/∂(a, b)| ≈ 8e2, |J1| ≈ 29) and 4.9e−11 (the long legs).
+  - **ε_t = 2.06e−9. The β₀ rule gives 4.1e−6, rounded up to β₀ = 1e−3.**
+  - Neon's hole 2A (‖D²Φ‖ ~ 1e6) does not appear: the per-leg ‖D²Φ‖ is ~8e2.
+  - The truncation residual at w 1e−2 is below 1e−11 at N ≥ 4, from the measured coefficient decay. That answers hole 2B for X.
+- **G0, the error budget: CLOSABLE** at the certificate-scale ball (r 1e−11: ε_t/|t(β₀)| = 0.002 at β₀ 1e−3). NOT CLOSABLE at D0's 1e−5 box (ratio 2000; 68 even at β* = 0.03).
+  - The 1e−5 was D0's linear-centre fit residual, i.e. truncation of the initial curve, removed by a degree-N centre.
+  - t uses one tangent direction per leg.
+- **T2, S2's legs at the range end** (β ∈ [0.025, 0.035], w 1e−2, k 1): **PASS.**
+  - All 8 legs keep at N 4 (ratios ≤ 1.006) and N 6 (1.000).
+  - Controls: N 8 gives 1.0 (A PASS); N 1 gives rx 92, rJ 14.7 (B fails as required: PASS).
+  - The first launch failed on a bug in my leg mode (0/0 at t 0), fixed in 869060… with the failed outputs kept.
+- **T1, D′ on the inner piece** (D0 node 8, β ∈ [0, 2.5e−3]): **PASS** for representability.
+  - rD = 1.00 at N 4/6/8. The known-polynomial control is exact.
+  - The centre error, 2.9e−7, is the same at every N, so it comes from the finite-difference truth.
+  - This is representability only; a rigorous D′ needs an explicit β-derivative (plan addendum (a)).
+- **G1b: NO.** TaylorModels.jl gives every state its own variable (cache.jl assertion), so it cannot carry one parameter variable for a many-dimensional system.
+- **G1, TaylorModels.jl on the pendulum + J1 toy: FAILS** at orderQ 4 and 6. It stops at t 14.9 of 50 ("cannot prove existence and unicity"), with q and V1 widths 84–490× the truth. The inflation starts early: 1.65× at t 1.6, 5× by t 3. The shear leak is real for its rigorous remainder.
+  - A descriptive rerun at abstol 1e−12 ended in an internal package error (UndefVarError `t0` in ValidatedInteg) after 250 s.
+- **T5, TaylorModels.jl on D0's node-8 leg** (Float64, orderQ 4; the start's β-dependence carried by a change of variables):
+  - Field transcription check PASS (5.3e−16). Oscillator control PASS.
+  - The pilot reaches t 40 in 36 validated steps, **wall 9484 s (2.6 h; my estimate of 10–20 min was off by ~10×)**.
+  - Its x enclosure is 1.0× the truth at t 1.4, **4.6× near t 22, and 3.1× at t 40** (0.0271 against 0.0087). The float prototype gave 1.00.
+  - Projection, ESTIMATE: the full leg (375) is ~25 h in Float64; BigFloat ×50–100 is beyond 1000 h.
+  - **By the registered criterion (it reaches T_stop with rx ≤ 10 at BigFloat within ≤ 30 core-h per piece) TaylorModels.jl does NOT qualify as implementation 1. Its BigFloat run and its 10-variable tangent run were not made**, both being projected far over 3 h.
+- **T4 (precision):** not measured, since T5's BigFloat run was not made. The double/MPFR agreement of the wrap log (C0 sets) and S2's 128-bit certificate remain the only precision data.
