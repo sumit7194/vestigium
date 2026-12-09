@@ -1,0 +1,29 @@
+2026-12-09 13:57:00 LAUNCH_GUARD OK repo /Users/sumit/Github/quantum HEAD 78ef169c412f launch-hash 78ef169c412f839a438db9dbf925d879f026afb6 cwd qsim/mn_homoclinic_spike/tmjl files ['qsim/mn_homoclinic_spike/tmjl/g1_pendulum.jl'] dirs ['tools'] cmd nice -n 10 julia --project=/Users/sumit/Github/quantum/scratch/tmjl_env g1_pendulum.jl 6
+┌ Warning: Minimum absolute tolerance reached: 
+│   t[0] = 14.892763018327852
+│   δt = 8.411049634560186e-12
+│   reduced_abstol = 9.999999999999998e-51
+│   rem1 = 5-element Vector{Interval{Float64}}: …
+└ @ TaylorModels.ValidatedInteg ~/.julia/packages/TaylorModels/uhtsT/src/valid_integ/validated_integ3.jl:470
+┌ Warning: It cannot prove existence and unicity of the solution: 
+│   t[0] = 14.892763018327852
+│   δt = 8.411049634560186e-12
+│   rem1 = 5-element Vector{Interval{Float64}}: …
+│   _success = false
+└ @ TaylorModels.ValidatedInteg ~/.julia/packages/TaylorModels/uhtsT/src/valid_integ/validated_integ3.jl:473
+┌ Warning: Exiting due to unsuccessful step
+│   _success = false
+│   t0 = 14.892763018327852
+└ @ TaylorModels.ValidatedInteg ~/.julia/packages/TaylorModels/uhtsT/src/valid_integ/validated_integ3.jl:275
+G1STEP t 1.585 q enc 0.02500037642669005 true 0.015140430122654674 ratio 1.651 ; V1 enc 0.018114367871877923 true 0.013556479953069911 ratio 1.336
+G1STEP t 3.034 q enc 0.04077787121822796 true 0.00799776310667788 ratio 5.099 ; V1 enc 0.03706237957445602 true 0.01623174969847152 ratio 2.283
+G1STEP t 4.639 q enc 0.10461064509291101 true 0.04124682517841427 ratio 2.536 ; V1 enc 0.1136932852689424 true 0.026942772963173267 ratio 4.22
+G1STEP t 6.037 q enc 0.10861185070212931 true 0.03224299534888497 ratio 3.369 ; V1 enc 0.13545819421838073 true 0.06161596681136844 ratio 2.198
+G1STEP t 7.628 q enc 0.2290613254417374 true 0.05436913069269422 ratio 4.213 ; V1 enc 0.2567796683865846 true 0.0009167206533979844 ratio 280.1
+G1STEP t 8.986 q enc 0.2412696309837521 true 0.07095574920290892 ratio 3.4 ; V1 enc 0.4231522455338682 true 0.11766219747843831 ratio 3.596
+G1STEP t 10.517 q enc 0.3587145298507266 true 0.04043509422841585 ratio 8.871 ; V1 enc 0.3548190422358719 true 0.08297660978345789 ratio 4.276
+G1STEP t 11.872 q enc 0.7247884168054588 true 0.11254551468403116 ratio 6.44 ; V1 enc 1.2247956798325428 true 0.1287410572488843 ratio 9.514
+G1STEP t 13.196 q enc 0.8659511277080696 true 0.022615687896314407 ratio 38.29 ; V1 enc 1.549451552570785 true 0.2089206277164436 ratio 7.416
+G1STEP t 14.459 q enc 2.325240574548955 true 0.11372242424659362 ratio 20.45 ; V1 enc 2.9365479712874007 true 0.04617903589043992 ratio 63.59
+G1STEP t 14.893 q enc 14.27210041864292 true 0.14031132328406876 ratio 101.7 ; V1 enc 23.123719613021347 true 0.07719943408422925 ratio 299.5
+G1END orderQ 6 steps 86 t_reached 14.892763018327852 wall 253.2 s ; worst ratio q 278.1 V1 299.5 (worst at t 14.89) -> FAILS
