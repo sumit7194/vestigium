@@ -63,10 +63,10 @@ template <class T> inline Du<T> mn_exp(const Du<T>& a) { T e = mn_exp(a.v); Du<T
 #include "gen/mn_field.h"
 
 static const double PK = 4, PAL = -1.0 / 3, PE = 0.93528150456799871854, PL = 12.972532035607280691;
-static const double TSTOP = 375.63445076275184;
+static double TSTOP = 375.63445076275184;   /* T-tests: 'leg' overrides */
 // O1 Stage A spec (o1_A_w1e-2.spec) and its r3 (COVERAGE line)
-static const double CA[2] = {3.1548990329323012, 1.2040006024531968}, CB[2] = {0.358795768709061, -0.1979050398278323}, BBAR = 1.0 / 200;
-static const double R3[3] = {1.5861e-05, 5.7938e-06, 5.0000e-03};
+static double CA[2] = {3.1548990329323012, 1.2040006024531968}, CB[2] = {0.358795768709061, -0.1979050398278323}, BBAR = 1.0 / 200;
+static double R3[3] = {1.5861e-05, 5.7938e-06, 5.0000e-03};
 
 template <class S> static void field5(const S* z, S* f) { S c[5] = {S(PK), S(PAL), z[4], S(PE), S(PL)}; mn_field<S>(z, f, c); f[4] = S(0); }
 template <class S> static void lift(const S* u, S* z) {
@@ -95,18 +95,55 @@ static bool advanceT(bool var, std::vector<double>& y, double& t, double t1, dou
     h = hh * std::min(5.0, std::max(0.2, err == 0 ? 5 : 0.9 * std::pow(err, -0.2))); if (h < 1e-12) return false; }
   return true; }
 
+// ---------------- T3 (ROUTE3_T_TESTS_PREREG.md, 91e8a33): the ball's first-order effect. J1 by the variational equations; its
+// derivatives in the section coordinates (a, b) = (x, p_x) by central differences (h 1e-6), third by second differences (h 1e-4).
+static bool J1at(const double* u, double T, double J[25]) { double z[5]; lift<double>(u, z); std::vector<double> y(30, 0.0);
+  for (int i = 0; i < 5; ++i) { y[i] = z[i]; y[5 + 5 * i + i] = 1; } double t = 0, h = 1e-3; if (!advanceT(true, y, t, T, h)) return false;
+  for (int e = 0; e < 25; ++e) J[e] = y[5 + e]; return true; }
+static double maxabs(const double* a, int n) { double m = 0; for (int i = 0; i < n; ++i) m = std::max(m, std::fabs(a[i])); return m; }
+static int ballnorm(double X, double PX, double B, double T, double r) {
+  double u0[3] = {X, PX, B}, J0[25]; if (!J1at(u0, T, J0)) { std::printf("BALL FAIL at centre\n"); return 4; }
+  double nK = 0, nD3 = 0;
+  for (int a = 0; a < 2; ++a) { double up[3] = {X, PX, B}, um[3] = {X, PX, B}, Jp[25], Jm_[25], K[25]; double hh = 1e-6; up[a] += hh; um[a] -= hh;
+    J1at(up, T, Jp); J1at(um, T, Jm_); for (int e = 0; e < 25; ++e) K[e] = (Jp[e] - Jm_[e]) / (2 * hh); nK = std::max(nK, maxabs(K, 25));
+    double h3 = 1e-4; double u2p[3] = {X, PX, B}, u2m[3] = {X, PX, B}, J2p[25], J2m[25], D3[25]; u2p[a] += h3; u2m[a] -= h3; J1at(u2p, T, J2p); J1at(u2m, T, J2m);
+    for (int e = 0; e < 25; ++e) D3[e] = (J2p[e] - 2 * J0[e] + J2m[e]) / (h3 * h3); nD3 = std::max(nD3, maxabs(D3, 25)); }
+  { double h3 = 1e-4, D3[25], Jpp[25], Jpm[25], Jmp[25], Jmm[25]; double a1[3] = {X + h3, PX + h3, B}, a2[3] = {X + h3, PX - h3, B}, a3[3] = {X - h3, PX + h3, B}, a4[3] = {X - h3, PX - h3, B};
+    J1at(a1, T, Jpp); J1at(a2, T, Jpm); J1at(a3, T, Jmp); J1at(a4, T, Jmm); for (int e = 0; e < 25; ++e) D3[e] = (Jpp[e] - Jpm[e] - Jmp[e] + Jmm[e]) / (4 * h3 * h3); nD3 = std::max(nD3, maxabs(D3, 25)); }
+  double nJ = maxabs(J0, 25);
+  std::printf("BALL x %.17g px %.17g beta %.6g T %.10g : |J1| %.4e |dJ1/d(a,b)| %.4e |d2J1| %.4e ; r %.3e : eps1 %.4e eps1/|J1| %.4e eps2 %.4e\n", X, PX, B, T, nJ, nK, nD3, r, nK * r, nK * r / nJ, nD3 * r);
+  return 0; }
+static int ballctl() {   // control: Kerr periodic orbit, one period; variational J1 against central differences of the flow
+  double T = 107.616272269583, u0[3] = {2.75, 0, 0}, J0[25]; J1at(u0, T, J0); double worst[2] = {0, 0};
+  for (int k = 0; k < 2; ++k) { double hh = k == 0 ? 1e-6 : 1e-14;
+    for (int a = 0; a < 2; ++a) { double up[3] = {2.75, 0, 0}, um[3] = {2.75, 0, 0}, zp[5], zm[5], z0[5]; up[a] += hh; um[a] -= hh; lift<double>(up, zp); lift<double>(um, zm); lift<double>(u0, z0);
+      std::vector<double> yp(zp, zp + 5), ym(zm, zm + 5); double t = 0, h = 1e-3; advanceT(false, yp, t, T, h); t = 0; h = 1e-3; advanceT(false, ym, t, T, h);
+      double dz[5]; for (int i = 0; i < 5; ++i) dz[i] = (zp[i] - zm[i]) / (2 * hh);   /* the lifted initial direction */
+      for (int i = 0; i < 4; ++i) { double fd = (yp[i] - ym[i]) / (2 * hh), va = 0; for (int c = 0; c < 5; ++c) va += J0[5 * c + i] * dz[c];
+        worst[k] = std::max(worst[k], std::fabs(fd - va) / std::max(1.0, std::fabs(va))); } } }
+  bool ok = worst[0] <= 1e-6, plant = worst[1] > 1e-4;
+  std::printf("BALLCTL h 1e-6 max rel diff %.3e (<= 1e-6: %s) ; planted h 1e-14 %.3e (> 1e-4: %s) ; READING %s\n", worst[0], ok ? "yes" : "no", worst[1], plant ? "yes" : "no", ok && plant ? "PASS" : "FAIL");
+  return ok && plant ? 0 : 1; }
+
 int main(int argc, char** argv) {
+  if (argc >= 2 && std::string(argv[1]) == "ballctl") return ballctl();
+  if (argc >= 7 && std::string(argv[1]) == "ballnorm") return ballnorm(std::atof(argv[2]), std::atof(argv[3]), std::atof(argv[4]), std::atof(argv[5]), std::atof(argv[6]));
   if (argc < 4) { std::fprintf(stderr, "usage: tm_wall N K J [frameoff]\n"); return 2; }
-  NDEG = std::atoi(argv[1]); int K = std::atoi(argv[2]), J = std::atoi(argv[3]); bool frame = true, abLeft = false, curve = true; for (int a = 4; a < argc; ++a) { std::string o = argv[a]; if (o == "frameoff") frame = false; else if (o == "ableft") { abLeft = true; curve = false; } else if (o == "fullset") curve = false; else { std::fprintf(stderr, "bad option %s\n", argv[a]); return 2; } }
+  NDEG = std::atoi(argv[1]); int K = std::atoi(argv[2]), J = std::atoi(argv[3]); bool frame = true, abLeft = false, curve = true, dprime = false; for (int a = 4; a < argc; ++a) { std::string o = argv[a]; if (o == "frameoff") frame = false; else if (o == "dprime") dprime = true; else if (o == "leg" && a + 5 < argc) { CA[0] = std::atof(argv[a + 1]); CA[1] = 0; CB[0] = std::atof(argv[a + 2]); CB[1] = 0; TSTOP = std::atof(argv[a + 3]); BBAR = std::atof(argv[a + 4]); R3[0] = R3[1] = 0; R3[2] = std::atof(argv[a + 5]) / 2; a += 5; } else if (o == "ableft") { abLeft = true; curve = false; } else if (o == "fullset") curve = false; else { std::fprintf(stderr, "bad option %s\n", argv[a]); return 2; } }
   if (NDEG < 1 || NDEG > NMAX || J < 0 || J >= K) { std::fprintf(stderr, "bad args\n"); return 2; }
   auto T0 = std::chrono::steady_clock::now();
+  if (dprime) {   /* T1 control: the derivative loop on a known polynomial 1 + 2s + 3s^2 + 4s^3 + 5s^4 must give 2 + 6s + 12s^2 + 20s^3 */
+    TM a(1); for (int k = 1; k <= std::min(4, NDEG); ++k) a.c[k] = k + 1; double worst = 0;
+    for (int q = 0; q <= 256; ++q) { double sv = -1 + q / 128.0, v = 0, ex = 0; for (int k = NDEG; k >= 1; --k) v = v * sv + k * a.c[k]; for (int k = std::min(4, NDEG); k >= 1; --k) ex = ex * sv + k * (k + 1.0); worst = std::max(worst, std::fabs(v - ex) / std::max(1.0, std::fabs(ex))); }
+    std::printf("DCTL derivative of a known polynomial: max rel error %.3e -> %s\n", worst, worst <= 1e-12 ? "PASS" : "FAIL"); if (worst > 1e-12) return 5; }
   double rp = R3[2] / K, zc = -R3[2] + (2 * J + 1) * rp;   // piece: z_beta = zc + rp s
-  std::vector<double> grid; for (int g = 0; g <= 375; ++g) grid.push_back(g); grid.push_back(TSTOP); int ng = grid.size();
+  std::vector<double> grid; for (int g = 0; g < TSTOP; ++g) grid.push_back(g); grid.push_back(TSTOP); int ng = grid.size();
   std::printf("RUN tm_wall N %d K %d J %d frame %s set %s h 0.02 (float prototype, NOT rigorous) zc %.6e rp %.6e\n", NDEG, K, J, frame ? "QR" : "off", curve ? "beta-curve" : (abLeft ? "full,ab-in-leftover" : "full,ab-via-J1"), zc, rp); std::fflush(stdout);
   // ---- truth: x over the cloud; J1 entries over 33 points of the beta curve
   auto toU = [&](double za, double zb, double zbeta, double* u) { u[0] = CA[0] + za + CA[1] * zbeta; u[1] = CB[0] + zb + CB[1] * zbeta; u[2] = BBAR + zbeta; };
   std::vector<double> xlo(ng, INFINITY), xhi(ng, -INFINITY), xclo(ng, INFINITY), xchi(ng, -INFINITY); std::vector<std::array<double, 25>> jlo(ng), jhi(ng);
   for (auto& a : jlo) a.fill(INFINITY); for (auto& a : jhi) a.fill(-INFINITY);
+  std::vector<std::array<double, 25>> dlo(ng), dhi(ng), dmid(ng); for (auto& a : dlo) a.fill(INFINITY); for (auto& a : dhi) a.fill(-INFINITY);
   { std::mt19937_64 rng(20261209 + 1000 * K + J); std::uniform_real_distribution<double> uni(-1, 1); int bad = 0;
     for (int p = 0; p < 264; ++p) { double za, zb, zbe; if (p < 256) { za = R3[0] * uni(rng); zb = R3[1] * uni(rng); zbe = zc + rp * uni(rng); }
       else { int c = p - 256; za = R3[0] * ((c & 1) ? 1 : -1); zb = R3[1] * ((c & 2) ? 1 : -1); zbe = zc + rp * ((c & 4) ? 1 : -1); }
@@ -116,6 +153,11 @@ int main(int argc, char** argv) {
       std::vector<double> y(30, 0.0); for (int i = 0; i < 5; ++i) { y[i] = z[i]; y[5 + 5 * i + i] = 1; } double t = 0, h = 1e-3;
       for (int g = 0; g < ng; ++g) { if (g && !advanceT(true, y, t, grid[g], h)) { ++bad; break; }
         for (int e = 0; e < 25; ++e) { double v = y[5 + e]; /* e = 5 c + i: d z_i / d z0_c */ if (e == 0) { xclo[g] = std::min(xclo[g], y[0]); xchi[g] = std::max(xchi[g], y[0]); } jlo[g][e] = std::min(jlo[g][e], v); jhi[g][e] = std::max(jhi[g][e], v); } } }
+    if (dprime) for (int p = 0; p <= 32; ++p) { double s = -1 + p / 16.0, hd = 1e-6; std::vector<std::vector<double>> yy(2);   /* T1: D' truth by central differences in beta */
+      for (int sg = 0; sg < 2; ++sg) { double u[3], z[5]; toU(0, 0, zc + rp * s + (sg ? -hd : hd), u); lift<double>(u, z); yy[sg].assign(30, 0.0); for (int i = 0; i < 5; ++i) { yy[sg][i] = z[i]; yy[sg][5 + 5 * i + i] = 1; } }
+      double tt[2] = {0, 0}, hh2[2] = {1e-3, 1e-3};
+      for (int g = 0; g < ng; ++g) { if (g) for (int sg = 0; sg < 2; ++sg) advanceT(true, yy[sg], tt[sg], grid[g], hh2[sg]);
+        for (int e = 0; e < 25; ++e) { double v = (yy[0][5 + e] - yy[1][5 + e]) / (2 * hd); dlo[g][e] = std::min(dlo[g][e], v); dhi[g][e] = std::max(dhi[g][e], v); if (p == 16) dmid[g][e] = v; } } }
     std::printf("TRUTH 264 cloud points + 33 curve points (variational) done, %d failed, wall %.1f s\n", bad, std::chrono::duration<double>(std::chrono::steady_clock::now() - T0).count()); std::fflush(stdout); }
   // ---- the enclosure: z(s) and J1(s) as Taylor models, leftover in a QR frame
   TM z[5], Jm[5][5], Lab[5][2]; double Q[5][5] = {{0}}, rz[5] = {0}, rJ[5][5] = {{0}};   // rJ[c][.]: column c's leftover coefficients
@@ -128,7 +170,7 @@ int main(int argc, char** argv) {
     for (int i = 0; i < 5; ++i) { rz[i] = mag(z[i].r); z[i].r = Iv(0); Q[i][i] = 1;
       if (abLeft) rz[i] += std::fabs(Lab[i][0].c[0]) * R3[0] + std::fabs(Lab[i][1].c[0]) * R3[1]; }
     for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) Jm[i][j] = TM(i == j ? 1.0 : 0.0); }
-  const double h = 0.02; const double D2 = std::getenv("TMW_D2") ? std::atof(std::getenv("TMW_D2")) : 20.0; /* TMW_D2: development diagnostic override only */ double t = 0; int gi = 1; double worstX = 0, worstJ = 0, tWX = 0, tWJ = 0; std::string fail;
+  const double h = 0.02; const double D2 = std::getenv("TMW_D2") ? std::atof(std::getenv("TMW_D2")) : 20.0; /* TMW_D2: development diagnostic override only */ double t = 0; int gi = 1; double worstX = 0, worstJ = 0, tWX = 0, tWJ = 0, worstD = 0, tWD = 0, worstDerr = 0; std::string fail;
   auto sampled = [](const TM& a) { double lo = INFINITY, hi = -INFINITY; for (int i = 0; i <= 256; ++i) { double s = -1 + i / 128.0, v = 0; for (int k = NDEG; k >= 0; --k) v = v * s + a.c[k]; lo = std::min(lo, v); hi = std::max(hi, v); } return hi - lo + (a.r.hi - a.r.lo); };
   auto report = [&](int g) {
     double Lz[5]; for (int i = 0; i < 5; ++i) { Lz[i] = 0; for (int j = 0; j < 5; ++j) Lz[i] += std::fabs(Q[i][j]) * rz[j]; }
@@ -140,6 +182,11 @@ int main(int argc, char** argv) {
     double je = 0, jt = 0, jpoly = 0, jleft = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { double L = 0; for (int j = 0; j < 5; ++j) L += std::fabs(Q[i][j]) * rJ[c][j];
       je = std::max(je, sampled(Jm[i][c]) + 2 * L); jpoly = std::max(jpoly, sampled(Jm[i][c])); jleft = std::max(jleft, 2 * L); jt = std::max(jt, jhi[g][5 * c + i] - jlo[g][5 * c + i]); }
     double rx = xe / xt, rj = jt > 0 ? je / jt : 0; if (rx > worstX) { worstX = rx; tWX = grid[g]; } if (rj > worstJ) { worstJ = rj; tWJ = grid[g]; }
+    if (dprime) { double de = 0, dt = 0, derr = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { const TM& a = Jm[i][c]; double lo = INFINITY, hi = -INFINITY, d0 = a.c[1] / rp;
+          for (int q = 0; q <= 256; ++q) { double sv = -1 + q / 128.0, v = 0; for (int k = NDEG; k >= 1; --k) v = v * sv + k * a.c[k]; v /= rp; lo = std::min(lo, v); hi = std::max(hi, v); }
+          de = std::max(de, hi - lo); dt = std::max(dt, dhi[g][5 * c + i] - dlo[g][5 * c + i]); derr = std::max(derr, std::fabs(d0 - dmid[g][5 * c + i])); }
+        double rd = dt > 0 ? de / dt : 0; if (rd > worstD) { worstD = rd; tWD = grid[g]; } worstDerr = std::max(worstDerr, derr);
+        std::printf("TMD t %.4f Denc %.4e Dtrue %.4e rD %.4g centre_err %.3e\n", grid[g], de, dt, rd, derr); }
     std::printf("TMW t %.4f xenc %.4e xtrue %.4e rx %.4g Jenc %.4e Jtrue %.4e rJ %.4g Jpoly %.3e Jleft %.3e\n", grid[g], xe, xt, rx, je, jt, rj, jpoly, jleft); std::fflush(stdout);
     if (!(rx < 1e6) || !(rj < 1e6)) throw std::runtime_error("ratio above 1e6 or non-finite"); };
   try {
@@ -187,6 +234,7 @@ int main(int argc, char** argv) {
     }
   } catch (std::exception& e) { fail = e.what(); }
   double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - T0).count();
+  if (dprime) std::printf("TMDEND worst rD %.4g at t %.1f ; worst centre error %.3e\n", worstD, tWD, worstDerr);
   if (fail.empty()) std::printf("TMWEND N %d K %d J %d frame %s reaches T_stop ; worst rx %.4g at t %.1f ; worst rJ %.4g at t %.1f ; wall %.1f s\n", NDEG, K, J, frame ? "QR" : "off", worstX, tWX, worstJ, tWJ, wall);
   else std::printf("TMWFAIL N %d K %d J %d frame %s at t %.4f (%s) ; worst rx %.4g worst rJ %.4g before ; wall %.1f s\n", NDEG, K, J, frame ? "QR" : "off", t, fail.c_str(), worstX, worstJ, wall);
   return fail.empty() ? 0 : 4;
