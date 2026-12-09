@@ -1,0 +1,8 @@
+G0 eps_t (S2's 8 legs, r 1e-11) = 2.058e-09
+  r 1e-11 beta0 0.001 : eps_t 2.058e-09 |t(beta0)| 1.003e-06 ratio 0.00205 -> CLOSABLE
+  r 1e-11 beta0 0.002 : eps_t 2.058e-09 |t(beta0)| 2.006e-06 ratio 0.00103 -> CLOSABLE
+  r 1e-11 beta0 0.03 : eps_t 2.058e-09 |t(beta0)| 3.009e-05 ratio 6.84e-05 -> CLOSABLE
+  r 1e-05 beta0 0.001 : eps_t 2.058e-03 |t(beta0)| 1.003e-06 ratio 2.05e+03 -> NOT CLOSABLE
+  r 1e-05 beta0 0.002 : eps_t 2.058e-03 |t(beta0)| 2.006e-06 ratio 1.03e+03 -> NOT CLOSABLE
+  r 1e-05 beta0 0.03 : eps_t 2.058e-03 |t(beta0)| 3.009e-05 ratio 68.4 -> NOT CLOSABLE
+beta0 rule (2 eps_t / 1.003e-3, up to 1e-3): 4.105e-06 -> 1e-3
