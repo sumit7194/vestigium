@@ -97,15 +97,15 @@ static bool advanceT(bool var, std::vector<double>& y, double& t, double t1, dou
 
 int main(int argc, char** argv) {
   if (argc < 4) { std::fprintf(stderr, "usage: tm_wall N K J [frameoff]\n"); return 2; }
-  NDEG = std::atoi(argv[1]); int K = std::atoi(argv[2]), J = std::atoi(argv[3]); bool frame = !(argc > 4 && std::string(argv[4]) == "frameoff");
+  NDEG = std::atoi(argv[1]); int K = std::atoi(argv[2]), J = std::atoi(argv[3]); bool frame = true, abLeft = false, curve = true; for (int a = 4; a < argc; ++a) { std::string o = argv[a]; if (o == "frameoff") frame = false; else if (o == "ableft") { abLeft = true; curve = false; } else if (o == "fullset") curve = false; else { std::fprintf(stderr, "bad option %s\n", argv[a]); return 2; } }
   if (NDEG < 1 || NDEG > NMAX || J < 0 || J >= K) { std::fprintf(stderr, "bad args\n"); return 2; }
   auto T0 = std::chrono::steady_clock::now();
   double rp = R3[2] / K, zc = -R3[2] + (2 * J + 1) * rp;   // piece: z_beta = zc + rp s
   std::vector<double> grid; for (int g = 0; g <= 375; ++g) grid.push_back(g); grid.push_back(TSTOP); int ng = grid.size();
-  std::printf("RUN tm_wall N %d K %d J %d frame %s h 0.02 (float prototype, NOT rigorous) zc %.6e rp %.6e\n", NDEG, K, J, frame ? "QR" : "off", zc, rp); std::fflush(stdout);
+  std::printf("RUN tm_wall N %d K %d J %d frame %s set %s h 0.02 (float prototype, NOT rigorous) zc %.6e rp %.6e\n", NDEG, K, J, frame ? "QR" : "off", curve ? "beta-curve" : (abLeft ? "full,ab-in-leftover" : "full,ab-via-J1"), zc, rp); std::fflush(stdout);
   // ---- truth: x over the cloud; J1 entries over 33 points of the beta curve
   auto toU = [&](double za, double zb, double zbeta, double* u) { u[0] = CA[0] + za + CA[1] * zbeta; u[1] = CB[0] + zb + CB[1] * zbeta; u[2] = BBAR + zbeta; };
-  std::vector<double> xlo(ng, INFINITY), xhi(ng, -INFINITY); std::vector<std::array<double, 25>> jlo(ng), jhi(ng);
+  std::vector<double> xlo(ng, INFINITY), xhi(ng, -INFINITY), xclo(ng, INFINITY), xchi(ng, -INFINITY); std::vector<std::array<double, 25>> jlo(ng), jhi(ng);
   for (auto& a : jlo) a.fill(INFINITY); for (auto& a : jhi) a.fill(-INFINITY);
   { std::mt19937_64 rng(20261209 + 1000 * K + J); std::uniform_real_distribution<double> uni(-1, 1); int bad = 0;
     for (int p = 0; p < 264; ++p) { double za, zb, zbe; if (p < 256) { za = R3[0] * uni(rng); zb = R3[1] * uni(rng); zbe = zc + rp * uni(rng); }
@@ -115,21 +115,28 @@ int main(int argc, char** argv) {
     for (int p = 0; p <= 32; ++p) { double s = -1 + p / 16.0, u[3], z[5]; toU(0, 0, zc + rp * s, u); lift<double>(u, z);
       std::vector<double> y(30, 0.0); for (int i = 0; i < 5; ++i) { y[i] = z[i]; y[5 + 5 * i + i] = 1; } double t = 0, h = 1e-3;
       for (int g = 0; g < ng; ++g) { if (g && !advanceT(true, y, t, grid[g], h)) { ++bad; break; }
-        for (int e = 0; e < 25; ++e) { double v = y[5 + e]; /* e = 5 c + i: d z_i / d z0_c */ jlo[g][e] = std::min(jlo[g][e], v); jhi[g][e] = std::max(jhi[g][e], v); } } }
+        for (int e = 0; e < 25; ++e) { double v = y[5 + e]; /* e = 5 c + i: d z_i / d z0_c */ if (e == 0) { xclo[g] = std::min(xclo[g], y[0]); xchi[g] = std::max(xchi[g], y[0]); } jlo[g][e] = std::min(jlo[g][e], v); jhi[g][e] = std::max(jhi[g][e], v); } } }
     std::printf("TRUTH 264 cloud points + 33 curve points (variational) done, %d failed, wall %.1f s\n", bad, std::chrono::duration<double>(std::chrono::steady_clock::now() - T0).count()); std::fflush(stdout); }
   // ---- the enclosure: z(s) and J1(s) as Taylor models, leftover in a QR frame
-  TM z[5], Jm[5][5]; double Q[5][5] = {{0}}, rz[5] = {0}, rJ[5][5] = {{0}};   // rJ[c][.]: column c's leftover coefficients
+  TM z[5], Jm[5][5], Lab[5][2]; double Q[5][5] = {{0}}, rz[5] = {0}, rJ[5][5] = {{0}};   // rJ[c][.]: column c's leftover coefficients
   { TM u[3]; u[0] = TM(CA[0] + CA[1] * zc); u[0].c[1] = CA[1] * rp; u[1] = TM(CB[0] + CB[1] * zc); u[1].c[1] = CB[1] * rp; u[2] = TM(BBAR + zc); u[2].c[1] = rp;
-    lift<TM>(u, z);
-    // the (a, b) box into the position leftover, through the lift's Jacobian at the piece centre (float)
-    Du<double> ud[3], zd[5]; double uc[3]; toU(0, 0, zc, uc); for (int i = 0; i < 3; ++i) { ud[i] = Du<double>(uc[i]); if (i < 2) ud[i].d[i] = 1; } lift<Du<double>>(ud, zd);
-    for (int i = 0; i < 5; ++i) { rz[i] = std::fabs(zd[i].d[0]) * R3[0] + std::fabs(zd[i].d[1]) * R3[1]; rz[i] += mag(z[i].r); z[i].r = Iv(0); Q[i][i] = 1; }
+    // amendment 2: the (a, b) directions to first order through the tracked J1: z = P(s) + J1(s) Lab(s) e, |e_c| <= r3_c.
+    // Lab = d z0 / d(a, b) as Taylor models (the lift with dual tangents in a and b). 'ableft' = the registered start
+    // (the (a, b) box in the leftover through the lift's Jacobian at the piece centre), kept for the record.
+    { Du<TM> ud[3], zd[5]; for (int i = 0; i < 3; ++i) { ud[i] = Du<TM>(u[i]); if (i < 2) ud[i].d[i] = TM(1); } lift<Du<TM>>(ud, zd);
+      for (int i = 0; i < 5; ++i) { z[i] = zd[i].v; Lab[i][0] = zd[i].d[0]; Lab[i][1] = zd[i].d[1]; Lab[i][0].r = Iv(0); Lab[i][1].r = Iv(0); } }
+    for (int i = 0; i < 5; ++i) { rz[i] = mag(z[i].r); z[i].r = Iv(0); Q[i][i] = 1;
+      if (abLeft) rz[i] += std::fabs(Lab[i][0].c[0]) * R3[0] + std::fabs(Lab[i][1].c[0]) * R3[1]; }
     for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) Jm[i][j] = TM(i == j ? 1.0 : 0.0); }
   const double h = 0.02; const double D2 = std::getenv("TMW_D2") ? std::atof(std::getenv("TMW_D2")) : 20.0; /* TMW_D2: development diagnostic override only */ double t = 0; int gi = 1; double worstX = 0, worstJ = 0, tWX = 0, tWJ = 0; std::string fail;
   auto sampled = [](const TM& a) { double lo = INFINITY, hi = -INFINITY; for (int i = 0; i <= 256; ++i) { double s = -1 + i / 128.0, v = 0; for (int k = NDEG; k >= 0; --k) v = v * s + a.c[k]; lo = std::min(lo, v); hi = std::max(hi, v); } return hi - lo + (a.r.hi - a.r.lo); };
   auto report = [&](int g) {
     double Lz[5]; for (int i = 0; i < 5; ++i) { Lz[i] = 0; for (int j = 0; j < 5; ++j) Lz[i] += std::fabs(Q[i][j]) * rz[j]; }
-    double xe = sampled(z[0]) + 2 * Lz[0], xt = xhi[g] - xlo[g];
+    TM V0 = TM(0), V1 = TM(0); for (int j = 0; j < 5; ++j) { V0 = V0 + Jm[0][j] * Lab[j][0]; V1 = V1 + Jm[0][j] * Lab[j][1]; }
+    double plo = INFINITY, phi = -INFINITY; for (int q = 0; q <= 256; ++q) { double sv = -1 + q / 128.0, pv = 0, a0 = 0, a1 = 0;
+      for (int k = NDEG; k >= 0; --k) { pv = pv * sv + z[0].c[k]; a0 = a0 * sv + V0.c[k]; a1 = a1 * sv + V1.c[k]; }
+      double sp = (abLeft || curve) ? 0 : std::fabs(a0) * R3[0] + std::fabs(a1) * R3[1]; plo = std::min(plo, pv - sp); phi = std::max(phi, pv + sp); }
+    double xe = phi - plo + 2 * Lz[0] + (V0.r.hi - V0.r.lo) * R3[0] + (V1.r.hi - V1.r.lo) * R3[1], xt = curve ? xchi[g] - xclo[g] : xhi[g] - xlo[g];
     double je = 0, jt = 0, jpoly = 0, jleft = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { double L = 0; for (int j = 0; j < 5; ++j) L += std::fabs(Q[i][j]) * rJ[c][j];
       je = std::max(je, sampled(Jm[i][c]) + 2 * L); jpoly = std::max(jpoly, sampled(Jm[i][c])); jleft = std::max(jleft, 2 * L); jt = std::max(jt, jhi[g][5 * c + i] - jlo[g][5 * c + i]); }
     double rx = xe / xt, rj = jt > 0 ? je / jt : 0; if (rx > worstX) { worstX = rx; tWX = grid[g]; } if (rj > worstJ) { worstJ = rj; tWJ = grid[g]; }
@@ -170,7 +177,8 @@ int main(int argc, char** argv) {
             for (int i = 0; i < 5; ++i) Qn[i][j] = v[i] / nr; } }
       else for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) Qn[i][j] = (i == j);
       double T_[5][5], Tq[5][5]; for (int a = 0; a < 5; ++a) for (int b = 0; b < 5; ++b) { Iv s(0); for (int i = 0; i < 5; ++i) s = s + Iv(Qn[i][a]) * C[i][b]; T_[a][b] = mag(s); Tq[a][b] = std::fabs(Qn[b][a]); }
-      double so = 0.5 * hh * D2 * Lz * Lz;   /* amendment 1: second-order Taylor term, added once */
+      double dab = 0; if (!abLeft && !curve) for (int i = 0; i < 5; ++i) { double a = 0; for (int c = 0; c < 2; ++c) { TM V(0); for (int j = 0; j < 5; ++j) V = V + Jm[i][j] * Lab[j][c]; a += mag(range(V)) * R3[c]; } dab = std::max(dab, a); }
+      double so = 0.5 * hh * D2 * (abLeft ? Lz * Lz : dab * dab);   /* amendment 1: second-order Taylor term, added once; amendment 2: |delta| = the (a, b) image |J1 Lab| r (the leftover is truncation residue only) */
       double nz[5]; for (int a = 0; a < 5; ++a) { double s = 0; for (int b = 0; b < 5; ++b) s += T_[a][b] * rz[b] + Tq[a][b] * (ez[b] + so); nz[a] = s; }
       for (int c = 0; c < 5; ++c) { double jc = 0; for (int i = 0; i < 5; ++i) jc = std::max(jc, mag(range(Jm[i][c]))); double cp = 0 * jc;   /* amendment 1: no coupling into J1 (J1 truth is on the beta curve) */
         double nj[5]; for (int a = 0; a < 5; ++a) { double s = 0; for (int b = 0; b < 5; ++b) s += T_[a][b] * rJ[c][b] + Tq[a][b] * (eJ[c][b] + cp); nj[a] = s; } std::memcpy(rJ[c], nj, sizeof nj); }

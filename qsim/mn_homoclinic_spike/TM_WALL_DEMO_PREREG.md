@@ -78,3 +78,21 @@ Local commits; the hash goes to the Bridge.
 2. The position's second-order term becomes the Taylor remainder bound ½·h·D2·|δ|² with |δ| = the leftover's max-norm, D2 = 20 as an estimate (non-rigorous), added once per step to the leftover. The step matrix M keeps the range of A over s and is no longer widened.
 
 The ladder, readings and controls are unchanged. The pilot is rerun with the amended code, then the ladder.
+
+## Amendment 2 (written 2026-12-09 ≈ 13:20 IST, after development runs of the amended pilot; before any ladder run)
+**Development findings** (switches TMW_D2 and ableft; not readings; N 6, k 4, J 0):
+- **With amendment 1,** the J1 ratio is 1.000 throughout, but the position leftover still runs away (t 56 at D2 20, t 113 at D2 5, t 192 at D2 1). Even with D2 0, rx reaches 4.0 at t 102.
+- **Cause:** the leftover still held the (a, b) box (about 1e−5). Every step multiplied it by the interval step matrix, whose width over the β slice is genuine β variation, so the box wrapped. The pendulum toy had one parameter and no such box.
+- **Fix:** carry the (a, b) directions to first order through the tracked J1 polynomial, z ≈ P(s) + J1(s)·L_ab(s)·e, |e| ≤ (r3_a, r3_b), with L_ab = ∂z₀/∂(a, b) as Taylor models from the lift with dual tangents. The leftover then holds only truncation residue.
+  - With D2 0: rx = 1.0 and rJ = 1.0 to T_stop.
+  - With D2 20 and the second-order term on the (a, b) image only (|J1·L_ab|·r): it reaches T_stop with rx 13.6. That is a pessimistic bound, since the truth shows the real second-order effect is negligible.
+  - N 1, k 1 fails (rx 2042, rJ 21.8).
+
+**Amended readings:**
+1. **The ladder is read on the β curve (a = b = 0), the toy's setting.**
+   - Enclosure: the Taylor models in s plus the frame leftover (truncation residue; no (a, b) box, so no second-order term).
+   - Truth: the 33 curve points' x and J1 widths.
+   - This isolates the three levers in β, which is the Bridge's question.
+2. **Descriptive (not a reading): the full set at the cheapest keeping (N, k).** The (a, b) box via J1 to first order, plus the ½·h·D2·|J1·L_ab·r|² estimate, D2 = 20, against the 264-point cloud. Option `fullset`.
+3. **Controls unchanged:** A, N 8 k 16 ≤ 1.5; B, N 1 k 1 must fail, read on the curve. Also descriptive: frame off at the cheapest keeping (N, k).
+4. **Runner:** tmw_run.sh (own-PID lanes ≤ 3, memory gate 25%), lane-tested before use.
