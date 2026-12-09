@@ -1,0 +1,42 @@
+2026-12-09 12:55:29 LAUNCH_GUARD OK repo /Users/sumit/Github/quantum HEAD d4f4acf4e5f3 launch-hash d4f4acf4e5f30545ca18ea5127cbbab1a6d28d5d cwd qsim/mn_homoclinic_spike/capd files ['qsim/mn_homoclinic_spike/capd/tm_wall'] dirs ['tools'] cmd nice -n 10 ./tm_wall 6 4 0
+RUN tm_wall N 6 K 4 J 0 frame QR h 0.02 (float prototype, NOT rigorous) zc -3.750000e-03 rp 1.250000e-03
+TRUTH 264 cloud points + 33 curve points (variational) done, 0 failed, wall 0.5 s
+TMW t 0.0000 xenc 3.0417e-03 xtrue 3.0417e-03 rx 1 Jenc 0.0000e+00 Jtrue 0.0000e+00 rJ 0
+TMW t 1.0000 xenc 3.0350e-03 xtrue 3.0347e-03 rx 1 Jenc 1.2312e-03 Jtrue 2.5083e-04 rJ 4.908
+TMW t 2.0000 xenc 3.0274e-03 xtrue 3.0266e-03 rx 1 Jenc 3.0240e-03 Jtrue 5.1349e-04 rJ 5.889
+TMW t 3.0000 xenc 3.0189e-03 xtrue 3.0173e-03 rx 1.001 Jenc 5.1714e-03 Jtrue 7.9856e-04 rJ 6.476
+TMW t 4.0000 xenc 3.0098e-03 xtrue 3.0070e-03 rx 1.001 Jenc 8.3259e-03 Jtrue 1.1159e-03 rJ 7.461
+TMW t 5.0000 xenc 3.0004e-03 xtrue 2.9956e-03 rx 1.002 Jenc 1.3151e-02 Jtrue 1.4746e-03 rJ 8.918
+TMW t 6.0000 xenc 2.9912e-03 xtrue 2.9832e-03 rx 1.003 Jenc 2.0291e-02 Jtrue 1.8825e-03 rJ 10.78
+TMW t 7.0000 xenc 2.9825e-03 xtrue 2.9697e-03 rx 1.004 Jenc 3.0672e-02 Jtrue 2.3463e-03 rJ 13.07
+TMW t 8.0000 xenc 2.9747e-03 xtrue 2.9554e-03 rx 1.007 Jenc 4.5637e-02 Jtrue 2.8715e-03 rJ 15.89
+TMW t 9.0000 xenc 2.9679e-03 xtrue 2.9401e-03 rx 1.009 Jenc 6.7099e-02 Jtrue 3.4614e-03 rJ 19.38
+TMW t 10.0000 xenc 2.9622e-03 xtrue 2.9239e-03 rx 1.013 Jenc 9.7705e-02 Jtrue 4.1178e-03 rJ 23.73
+TMW t 11.0000 xenc 2.9573e-03 xtrue 2.9069e-03 rx 1.017 Jenc 1.4098e-01 Jtrue 4.8398e-03 rJ 29.13
+TMW t 12.0000 xenc 2.9529e-03 xtrue 2.8891e-03 rx 1.022 Jenc 2.0138e-01 Jtrue 5.6240e-03 rJ 35.81
+TMW t 13.0000 xenc 2.9482e-03 xtrue 2.8706e-03 rx 1.027 Jenc 2.8427e-01 Jtrue 6.4641e-03 rJ 43.98
+TMW t 14.0000 xenc 2.9425e-03 xtrue 2.8515e-03 rx 1.032 Jenc 3.9584e-01 Jtrue 7.3501e-03 rJ 53.85
+TMW t 15.0000 xenc 2.9354e-03 xtrue 2.8317e-03 rx 1.037 Jenc 5.4322e-01 Jtrue 8.2690e-03 rJ 65.69
+TMW t 16.0000 xenc 2.9266e-03 xtrue 2.8113e-03 rx 1.041 Jenc 7.3712e-01 Jtrue 9.2038e-03 rJ 80.09
+TMW t 17.0000 xenc 2.9161e-03 xtrue 2.7903e-03 rx 1.045 Jenc 9.9042e-01 Jtrue 1.0133e-02 rJ 97.74
+TMW t 18.0000 xenc 2.9042e-03 xtrue 2.7689e-03 rx 1.049 Jenc 1.3187e+00 Jtrue 1.1034e-02 rJ 119.5
+TMW t 19.0000 xenc 2.8912e-03 xtrue 2.7470e-03 rx 1.052 Jenc 1.7415e+00 Jtrue 1.1877e-02 rJ 146.6
+TMW t 20.0000 xenc 2.8780e-03 xtrue 2.7248e-03 rx 1.056 Jenc 2.2922e+00 Jtrue 1.2631e-02 rJ 181.5
+TMW t 21.0000 xenc 2.8660e-03 xtrue 2.7021e-03 rx 1.061 Jenc 3.0369e+00 Jtrue 1.3265e-02 rJ 228.9
+TMW t 22.0000 xenc 2.8558e-03 xtrue 2.6791e-03 rx 1.066 Jenc 4.0432e+00 Jtrue 1.3743e-02 rJ 294.2
+TMW t 23.0000 xenc 2.8481e-03 xtrue 2.6557e-03 rx 1.072 Jenc 5.3994e+00 Jtrue 1.4032e-02 rJ 384.8
+TMW t 24.0000 xenc 2.8437e-03 xtrue 2.6321e-03 rx 1.08 Jenc 7.2233e+00 Jtrue 1.4099e-02 rJ 512.3
+TMW t 25.0000 xenc 2.8439e-03 xtrue 2.6083e-03 rx 1.09 Jenc 9.6751e+00 Jtrue 1.3915e-02 rJ 695.3
+TMW t 26.0000 xenc 2.8505e-03 xtrue 2.5841e-03 rx 1.103 Jenc 1.2977e+01 Jtrue 1.3454e-02 rJ 964.5
+TMW t 27.0000 xenc 2.8663e-03 xtrue 2.5598e-03 rx 1.12 Jenc 1.7443e+01 Jtrue 1.2697e-02 rJ 1374
+TMW t 28.0000 xenc 2.8951e-03 xtrue 2.5352e-03 rx 1.142 Jenc 2.3534e+01 Jtrue 1.1633e-02 rJ 2023
+TMW t 29.0000 xenc 2.9433e-03 xtrue 2.5105e-03 rx 1.172 Jenc 3.1954e+01 Jtrue 1.0259e-02 rJ 3115
+TMW t 30.0000 xenc 3.0215e-03 xtrue 2.4855e-03 rx 1.216 Jenc 4.3822e+01 Jtrue 8.5809e-03 rJ 5107
+TMW t 31.0000 xenc 3.1484e-03 xtrue 2.4604e-03 rx 1.28 Jenc 6.1045e+01 Jtrue 7.3693e-03 rJ 8284
+TMW t 32.0000 xenc 3.3602e-03 xtrue 2.4350e-03 rx 1.38 Jenc 8.7132e+01 Jtrue 6.9753e-03 rJ 1.249e+04
+TMW t 33.0000 xenc 3.7358e-03 xtrue 2.4095e-03 rx 1.55 Jenc 1.2928e+02 Jtrue 6.7981e-03 rJ 1.902e+04
+TMW t 34.0000 xenc 4.4776e-03 xtrue 2.3839e-03 rx 1.878 Jenc 2.0480e+02 Jtrue 6.8677e-03 rJ 2.982e+04
+TMW t 35.0000 xenc 6.2754e-03 xtrue 2.3580e-03 rx 2.661 Jenc 3.6758e+02 Jtrue 6.8876e-03 rJ 5.337e+04
+TMW t 36.0000 xenc 1.3328e-02 xtrue 2.3319e-03 rx 5.715 Jenc 9.0583e+02 Jtrue 6.8563e-03 rJ 1.321e+05
+TMW t 37.0000 xenc 1.1355e+51 xtrue 2.3057e-03 rx 4.925e+53 Jenc 7.6258e+55 Jtrue 9.2491e-03 rJ 8.245e+57
+TMWFAIL N 6 K 4 J 0 frame QR at t 37.0000 (ratio above 1e6 or non-finite) ; worst rx 4.925e+53 worst rJ 8.245e+57 before ; wall 4.3 s

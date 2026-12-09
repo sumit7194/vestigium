@@ -125,15 +125,15 @@ int main(int argc, char** argv) {
     Du<double> ud[3], zd[5]; double uc[3]; toU(0, 0, zc, uc); for (int i = 0; i < 3; ++i) { ud[i] = Du<double>(uc[i]); if (i < 2) ud[i].d[i] = 1; } lift<Du<double>>(ud, zd);
     for (int i = 0; i < 5; ++i) { rz[i] = std::fabs(zd[i].d[0]) * R3[0] + std::fabs(zd[i].d[1]) * R3[1]; rz[i] += mag(z[i].r); z[i].r = Iv(0); Q[i][i] = 1; }
     for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) Jm[i][j] = TM(i == j ? 1.0 : 0.0); }
-  const double h = 0.02, D2 = 20.0; double t = 0; int gi = 1; double worstX = 0, worstJ = 0, tWX = 0, tWJ = 0; std::string fail;
+  const double h = 0.02; const double D2 = std::getenv("TMW_D2") ? std::atof(std::getenv("TMW_D2")) : 20.0; /* TMW_D2: development diagnostic override only */ double t = 0; int gi = 1; double worstX = 0, worstJ = 0, tWX = 0, tWJ = 0; std::string fail;
   auto sampled = [](const TM& a) { double lo = INFINITY, hi = -INFINITY; for (int i = 0; i <= 256; ++i) { double s = -1 + i / 128.0, v = 0; for (int k = NDEG; k >= 0; --k) v = v * s + a.c[k]; lo = std::min(lo, v); hi = std::max(hi, v); } return hi - lo + (a.r.hi - a.r.lo); };
   auto report = [&](int g) {
     double Lz[5]; for (int i = 0; i < 5; ++i) { Lz[i] = 0; for (int j = 0; j < 5; ++j) Lz[i] += std::fabs(Q[i][j]) * rz[j]; }
     double xe = sampled(z[0]) + 2 * Lz[0], xt = xhi[g] - xlo[g];
-    double je = 0, jt = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { double L = 0; for (int j = 0; j < 5; ++j) L += std::fabs(Q[i][j]) * rJ[c][j];
-      je = std::max(je, sampled(Jm[i][c]) + 2 * L); jt = std::max(jt, jhi[g][5 * c + i] - jlo[g][5 * c + i]); }
+    double je = 0, jt = 0, jpoly = 0, jleft = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { double L = 0; for (int j = 0; j < 5; ++j) L += std::fabs(Q[i][j]) * rJ[c][j];
+      je = std::max(je, sampled(Jm[i][c]) + 2 * L); jpoly = std::max(jpoly, sampled(Jm[i][c])); jleft = std::max(jleft, 2 * L); jt = std::max(jt, jhi[g][5 * c + i] - jlo[g][5 * c + i]); }
     double rx = xe / xt, rj = jt > 0 ? je / jt : 0; if (rx > worstX) { worstX = rx; tWX = grid[g]; } if (rj > worstJ) { worstJ = rj; tWJ = grid[g]; }
-    std::printf("TMW t %.4f xenc %.4e xtrue %.4e rx %.4g Jenc %.4e Jtrue %.4e rJ %.4g\n", grid[g], xe, xt, rx, je, jt, rj); std::fflush(stdout);
+    std::printf("TMW t %.4f xenc %.4e xtrue %.4e rx %.4g Jenc %.4e Jtrue %.4e rJ %.4g Jpoly %.3e Jleft %.3e\n", grid[g], xe, xt, rx, je, jt, rj, jpoly, jleft); std::fflush(stdout);
     if (!(rx < 1e6) || !(rj < 1e6)) throw std::runtime_error("ratio above 1e6 or non-finite"); };
   try {
     report(0);
@@ -158,7 +158,7 @@ int main(int argc, char** argv) {
           double mj = 0.5 * (Jm[i][c].r.lo + Jm[i][c].r.hi); Jm[i][c].c[0] += mj; eJ[c][i] = 0.5 * (Jm[i][c].r.hi - Jm[i][c].r.lo); Jm[i][c].r = Iv(0); } }
       // one-step map M over the set (interval matrix from A2's range), with the estimated leftover coupling
       double Lz = 0; for (int i = 0; i < 5; ++i) { double s = 0; for (int j = 0; j < 5; ++j) s += std::fabs(Q[i][j]) * rz[j]; Lz = std::max(Lz, s); }
-      Iv A[5][5], M[5][5], P[5][5]; for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) { Iv r = range(A2[i][j]); A[i][j] = Iv(r.lo * hh - hh * D2 * Lz, r.hi * hh + hh * D2 * Lz); M[i][j] = Iv(i == j ? 1.0 : 0.0) + A[i][j]; P[i][j] = A[i][j]; }
+      Iv A[5][5], M[5][5], P[5][5]; for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) { Iv r = range(A2[i][j]); A[i][j] = Iv(r.lo * hh, r.hi * hh);   /* amendment 1: no widening by the leftover */ M[i][j] = Iv(i == j ? 1.0 : 0.0) + A[i][j]; P[i][j] = A[i][j]; }
       for (int p = 2; p <= 4; ++p) { Iv N_[5][5]; for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) { Iv s(0); for (int q = 0; q < 5; ++q) s = s + P[i][q] * A[q][j]; N_[i][j] = s * Iv(1.0 / p); }
         for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) { P[i][j] = N_[i][j]; M[i][j] = M[i][j] + N_[i][j]; } }
       Iv C[5][5]; for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) { Iv s(0); for (int q = 0; q < 5; ++q) s = s + M[i][q] * Iv(Q[q][j]); C[i][j] = s; }
@@ -170,8 +170,9 @@ int main(int argc, char** argv) {
             for (int i = 0; i < 5; ++i) Qn[i][j] = v[i] / nr; } }
       else for (int i = 0; i < 5; ++i) for (int j = 0; j < 5; ++j) Qn[i][j] = (i == j);
       double T_[5][5], Tq[5][5]; for (int a = 0; a < 5; ++a) for (int b = 0; b < 5; ++b) { Iv s(0); for (int i = 0; i < 5; ++i) s = s + Iv(Qn[i][a]) * C[i][b]; T_[a][b] = mag(s); Tq[a][b] = std::fabs(Qn[b][a]); }
-      double nz[5]; for (int a = 0; a < 5; ++a) { double s = 0; for (int b = 0; b < 5; ++b) s += T_[a][b] * rz[b] + Tq[a][b] * ez[b]; nz[a] = s; }
-      for (int c = 0; c < 5; ++c) { double jc = 0; for (int i = 0; i < 5; ++i) jc = std::max(jc, mag(range(Jm[i][c]))); double cp = hh * D2 * Lz * jc;
+      double so = 0.5 * hh * D2 * Lz * Lz;   /* amendment 1: second-order Taylor term, added once */
+      double nz[5]; for (int a = 0; a < 5; ++a) { double s = 0; for (int b = 0; b < 5; ++b) s += T_[a][b] * rz[b] + Tq[a][b] * (ez[b] + so); nz[a] = s; }
+      for (int c = 0; c < 5; ++c) { double jc = 0; for (int i = 0; i < 5; ++i) jc = std::max(jc, mag(range(Jm[i][c]))); double cp = 0 * jc;   /* amendment 1: no coupling into J1 (J1 truth is on the beta curve) */
         double nj[5]; for (int a = 0; a < 5; ++a) { double s = 0; for (int b = 0; b < 5; ++b) s += T_[a][b] * rJ[c][b] + Tq[a][b] * (eJ[c][b] + cp); nj[a] = s; } std::memcpy(rJ[c], nj, sizeof nj); }
       std::memcpy(rz, nz, sizeof nz); std::memcpy(Q, Qn, sizeof Q);
       t += hh; if (std::fabs(t - grid[gi]) < 1e-9) { t = grid[gi]; report(gi); ++gi; }

@@ -62,3 +62,19 @@ A final section "The wall, closed" in ROUTE3_D0_RESULT.md covering:
 - the cost implication for route 3, as an estimate.
 
 Local commits; the hash goes to the Bridge.
+
+## Amendment 1 (written 2026-12-09 ≈ 13:05 IST, after the registered pilot and before any ladder run)
+**Pilot as registered** (N 6, k 4, J 0; d4f4acf; `capd/dev_out/tmw/pilot_N6_K4_J0.out`):
+- It FAILS at t 37 (ratio > 1e6), wall 4.3 s.
+- x tracks (rx 1.00 → 1.22 to t 30). J1 doesn't: rJ is 6.5 at t 3 and doubles about every 3 time units.
+
+**Cause, found with a development-only switch (TMW_D2), not a reading:** the registered leftover-coupling term, h·D2·|leftover| with D2 = 20. With it set to 0, the same piece gives rJ = 1.000 and rx ≤ 1.12 to t 66 (the J1 polynomial part equals the true J1 width to 4 digits). The term failed in two ways:
+- **On J1,** it added the (a, b) box's effect every step. The registration itself says that effect is not carried, and the J1 truth is on the β curve. The two lines contradicted each other.
+- **On the position,** it widened all 25 entries of the step matrix by h·D2·|leftover|. That makes the leftover's growth ∝ (leftover)² summed over every entry pair, about 5 × 20 = 100 per unit time against the true second-order size ½‖D²f‖ ≤ 5. So the leftover runs away in finite time.
+  - This is the self-feeding loop in miniature: an interval Jacobian widened by the set's own width. It is recorded as a finding, not hidden.
+
+**Amended method (the only changes):**
+1. J1 gets no leftover coupling, matching its curve-only truth, as the registration's (a, b) line says.
+2. The position's second-order term becomes the Taylor remainder bound ½·h·D2·|δ|² with |δ| = the leftover's max-norm, D2 = 20 as an estimate (non-rigorous), added once per step to the leftover. The step matrix M keeps the range of A over s and is no longer widened.
+
+The ladder, readings and controls are unchanged. The pilot is rerun with the amended code, then the ladder.
