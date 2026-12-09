@@ -1,0 +1,25 @@
+(N, k): pieces done ; all reach T_stop ; worst rx ; worst rJ ; total wall
+  N 4 k  1: all reach T_stop ; worst rx 1.001 ; worst rJ 1 ; wall 28.6 s -> KEEPS
+  N 4 k  2: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 57.2 s -> KEEPS
+  N 4 k  4: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 110.3 s -> KEEPS
+  N 4 k  8: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 214.3 s -> KEEPS
+  N 4 k 16: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 435.6 s -> KEEPS
+  N 6 k  1: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 40.2 s -> KEEPS
+  N 6 k  2: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 80.7 s -> KEEPS
+  N 6 k  4: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 160.4 s -> KEEPS
+  N 6 k  8: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 321.9 s -> KEEPS
+  N 6 k 16: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 643.8 s -> KEEPS
+  N 8 k  1: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 49.0 s -> KEEPS
+  N 8 k  2: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 98.9 s -> KEEPS
+  N 8 k  4: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 197.8 s -> KEEPS
+  N 8 k  8: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 382.2 s -> KEEPS
+  N 8 k 16: all reach T_stop ; worst rx 1 ; worst rJ 1 ; wall 745.3 s -> KEEPS
+SMALLEST KEEPING k at N 4: 1
+SMALLEST KEEPING k at N 6: 1
+SMALLEST KEEPING k at N 8: 1
+CHEAPEST KEEPING (N, k): (4, 1) at 28.6 s in all
+CONTROL A (N 8, k 16, both <= 1.5): worst rx 1, rJ 1 -> PASS
+CONTROL B (N 1, k 1 must fail): reaches T_stop ; worst rx 6222, rJ 21.76 -> FAILS as required (PASS)
+DESCRIPTIVE (4, 1, 0) frameoff: reaches T_stop ; worst rx 1.001 ; worst rJ 1 ; wall 25.5 s
+DESCRIPTIVE (4, 1, 0) fullset: reaches T_stop ; worst rx 13.28 ; worst rJ 1 ; wall 25.5 s
+PLOT /Users/sumit/Github/quantum/qsim/mn_homoclinic_spike/capd/dev_out/tmw/tmw.png

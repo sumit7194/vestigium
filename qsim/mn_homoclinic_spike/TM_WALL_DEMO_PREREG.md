@@ -96,3 +96,29 @@ The ladder, readings and controls are unchanged. The pilot is rerun with the ame
 2. **Descriptive (not a reading): the full set at the cheapest keeping (N, k).** The (a, b) box via J1 to first order, plus the ½·h·D2·|J1·L_ab·r|² estimate, D2 = 20, against the 264-point cloud. Option `fullset`.
 3. **Controls unchanged:** A, N 8 k 16 ≤ 1.5; B, N 1 k 1 must fail, read on the curve. Also descriptive: frame off at the cheapest keeping (N, k).
 4. **Runner:** tmw_run.sh (own-PID lanes ≤ 3, memory gate 25%), lane-tested before use.
+
+## Result, Stage 1 gate (ladder 2026-12-09 13:08:55–13:29:19 IST at 5897a77; descriptive runs 13:29:43–13:30:30; 3 lanes, peak 3, nice 10; about 1.1 core-h in all)
+Float prototype, NOT rigorous: no outward rounding, estimated Taylor tails, RK4's error not enclosed. Readings on the β curve (amendment 2). Outputs `capd/dev_out/tmw/` (r_N_K_J*.out, readings.out, tmw.png). Reader `tmw_read.py`.
+
+- **Every ladder cell KEEPS.** N ∈ {4, 6, 8} × k ∈ {1, 2, 4, 8, 16}: every piece reaches T_stop with worst rx ≤ 1.001 and worst rJ ≤ 1.000.
+  - The enclosure widths match the 33-point truth to 4–5 digits throughout. For example, at t 96, x 9.0231e−4 against 9.0229e−4, and J1 6.8990e−2 against 6.8990e−2.
+  - **Smallest keeping k: 1, at every N. Cheapest keeping (N, k) = (4, 1), 28.6 s.**
+- **Control A** (N 8, k 16, ≤ 1.5): rx 1.000, rJ 1.000, **PASS**.
+- **Control B** (N 1, k 1 must fail): rx 6222, rJ 21.8. It fails as required, so the control **PASSES**. Its J1 ratio is the C1/Cⁿ run's pattern: a J1 width several times the truth.
+- **Descriptive** (registered, at the cheapest keeping (4, 1)):
+  - **Frame off:** rx 1.001, rJ 1.000. No effect here, because with degree ≥ 4 the leftover holds only truncation residue, so there is nothing for the frame to rotate.
+  - **Full set with the (a, b) box** (first order through J1, plus the second-order estimate ½·h·D2·|J1·L_ab·r|², D2 = 20): it reaches T_stop with rx 13.3, rJ 1.0. The D2 = 0 development run of the same set gives rx 1.0 (amendment 2), so this is the second-order *bound*, not the dynamics.
+- **Exploratory** (NOT registered; run after the ladder to map the levers):
+  - N 2, k 1: rx 27, rJ 1.13.
+  - N 3, k 1: rx 1.13, rJ 1.00.
+  - N 1 with slicing alone, k 16 (pieces 0, 8, 15): rx 167–507, rJ 2.1. So slices without the polynomial do not keep x.
+- **Where the ratios peak:** every weak configuration peaks at t ≈ 101–103. There the true x width of the β curve passes near its minimum: the curve's x is nearly β-independent there (about 3e−4 at t ≈ 100 against 3e−3 at t 0). Any leftover therefore shows most there.
+
+**Gate reading (plain words).**
+- On node 8's real orbit, **lever 1 alone suffices**: carrying β as a polynomial of degree ≥ 4 in every tracked quantity, J1 included. It keeps the position and the first derivative at the float truth (ratio 1.00) over the whole w 1e−2 box to T_stop, with no slicing.
+  - Degree 3 is nearly enough (1.13), degree 2 is not (27), and degree 1 fails like the CAPD C1/Cⁿ runs.
+  - Levers 2 and 3 are not needed here. The orbit's β-dependence is smooth and mild (the curvature fit read FLAT), unlike the toy pendulum's.
+- **The fourth leak is the thin (a, b) box.**
+  - Kept in the leftover, it wraps through the interval step matrix (amendment 2's development runs).
+  - Carried to first order through J1, it is exact. Its *rigorous* second-order term with a global ‖D²f‖ bound costs about 13× at the curve's thinnest point (t ≈ 102).
+  - A proof-grade version needs a tighter second-order treatment there: (a, b) as polynomial variables too, or a local D²f bound.
