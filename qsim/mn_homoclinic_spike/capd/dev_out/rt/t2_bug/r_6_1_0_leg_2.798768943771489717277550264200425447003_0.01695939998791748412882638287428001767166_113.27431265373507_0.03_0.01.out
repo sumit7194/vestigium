@@ -1,0 +1,4 @@
+RUN tm_wall N 6 K 1 J 0 frame QR set beta-curve h 0.02 (float prototype, NOT rigorous) zc 0.000000e+00 rp 5.000000e-03
+TRUTH 264 cloud points + 33 curve points (variational) done, 0 failed, wall 0.3 s
+TMW t 0.0000 xenc 0.0000e+00 xtrue 0.0000e+00 rx nan Jenc 0.0000e+00 Jtrue 0.0000e+00 rJ 0 Jpoly 0.000e+00 Jleft 0.000e+00
+TMWFAIL N 6 K 1 J 0 frame QR at t 0.0000 (ratio above 1e6 or non-finite) ; worst rx 0 worst rJ 0 before ; wall 0.3 s

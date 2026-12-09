@@ -181,7 +181,7 @@ int main(int argc, char** argv) {
     double xe = phi - plo + 2 * Lz[0] + (V0.r.hi - V0.r.lo) * R3[0] + (V1.r.hi - V1.r.lo) * R3[1], xt = curve ? xchi[g] - xclo[g] : xhi[g] - xlo[g];
     double je = 0, jt = 0, jpoly = 0, jleft = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { double L = 0; for (int j = 0; j < 5; ++j) L += std::fabs(Q[i][j]) * rJ[c][j];
       je = std::max(je, sampled(Jm[i][c]) + 2 * L); jpoly = std::max(jpoly, sampled(Jm[i][c])); jleft = std::max(jleft, 2 * L); jt = std::max(jt, jhi[g][5 * c + i] - jlo[g][5 * c + i]); }
-    double rx = xe / xt, rj = jt > 0 ? je / jt : 0; if (rx > worstX) { worstX = rx; tWX = grid[g]; } if (rj > worstJ) { worstJ = rj; tWJ = grid[g]; }
+    double rx = xt > 1e-14 ? xe / xt : 0, rj = jt > 0 ? je / jt : 0;   /* T2 fix: a fixed start has true x width 0 at t 0; the ratio is read only where the truth is positive */ if (rx > worstX) { worstX = rx; tWX = grid[g]; } if (rj > worstJ) { worstJ = rj; tWJ = grid[g]; }
     if (dprime) { double de = 0, dt = 0, derr = 0; for (int c = 0; c < 5; ++c) for (int i = 0; i < 5; ++i) { const TM& a = Jm[i][c]; double lo = INFINITY, hi = -INFINITY, d0 = a.c[1] / rp;
           for (int q = 0; q <= 256; ++q) { double sv = -1 + q / 128.0, v = 0; for (int k = NDEG; k >= 1; --k) v = v * sv + k * a.c[k]; v /= rp; lo = std::min(lo, v); hi = std::max(hi, v); }
           de = std::max(de, hi - lo); dt = std::max(dt, dhi[g][5 * c + i] - dlo[g][5 * c + i]); derr = std::max(derr, std::fabs(d0 - dmid[g][5 * c + i])); }
