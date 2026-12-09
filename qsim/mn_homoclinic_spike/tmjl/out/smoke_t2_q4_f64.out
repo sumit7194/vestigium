@@ -1,0 +1,6 @@
+T5RUN TEND 2.0 orderQ 4 orderT 20 prec 64 abstol 1.0e-12 ; py remainder 4.5326073718855903e-13
+T5STEP k 2 t 2.0 xwidth 0.011946790210833225
+T5END steps 2 t_reached 2.0 wall 46.1 s
+real 50.02
+user 51.15
+sys 0.90

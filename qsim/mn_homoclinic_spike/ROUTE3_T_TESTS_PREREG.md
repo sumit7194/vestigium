@@ -49,3 +49,31 @@ Sumit's cheap steps (relayed by the Bridge, 2026-12-09), after the revised plan 
 
 ## Outputs
 `capd/dev_out/rt/` (T1–T3) and `scratch/tmjl_env/` plus `qsim/mn_homoclinic_spike/tmjl/` (T5 code committed; environment files gitignored). A gate report to the Bridge after all five.
+
+## Amendment G (written 2026-12-09 ≈ 14:05 IST, from the Bridge's relay of a second Gemini review, TheBridge fleet/reads/gemini_main_interval_feedback_2026-12-09.md; before any run named here)
+**State at writing.**
+- Already run, from this file: T3 (ball term), T2 (S2 legs), T1 (D′ inner piece), the T5 field check and the T5 oscillator control.
+- T5 MN smoke to t 2 (Float64, orderQ 4): it reaches t 2 in one validated step, x width 0.01195, wall 46 s including about 15 s of compilation.
+- That smoke needed two fixes to my T5 script, both programming errors, not method changes:
+  - a TaylorModel1 has no muladd, so the polynomial is now evaluated by plain Horner;
+  - validated_integ3 reduces a Taylor-model initial condition to a box (cache.jl), so the start's β-dependence is now carried by a change of variables, as written in t5_mn.jl's header.
+
+**G0, the float error budget at the stitch point (no code; from T3's numbers).**
+- Compare ε_t = Σ_legs |∂J1/∂(a, b)|·r/|J1| against |t(β₀)| = 1.003e−3·β₀, at r = 1e−11 (the certificate-scale ball) and at r = 1e−5 (D0's coverage box).
+- Reading: CLOSABLE if ε_t ≤ |t(β₀)|/10 at the chosen β₀; otherwise NOT CLOSABLE at that r.
+- Also stated:
+  - what sets the 1e−5 (it was D0's linear-centre fit residual, sup|t_a| = 1.59e−5, plus the node ball; that is, truncation of the initial curve, not the periodic-orbit or manifold certificate);
+  - how many J1 columns t(β) uses (one direction per leg: v = J₈⋯J₁ v_u).
+
+**G1, TaylorModels.jl on the pendulum + J1 toy, before node 8's full leg.**
+- The system: q′ = v, v′ = −(1 + p) sin q, V1′ = V2, V2′ = −(1 + p) cos q · V1, p′ = 0. Start q₀ = 1, v₀ = 0, V1 = 1, V2 = 0, p ∈ [−0.01, 0.01]. To T = 50.
+- validated_integ3, orderQ 4 and 6, orderT 20, Float64.
+- Truth: the ODE by RK4 (h 1e−3) at 41 p values.
+- **Reading:**
+  - SURVIVES SHEAR if it reaches T = 50 with the enclosure widths of q and V1 within 10× the truth's at every step end;
+  - FAILS otherwise, with where and how.
+- **Control:** the oscillator control (already PASS).
+
+**G1b, one parameter variable for a 16-D system (answered at source, no run).** validated_integ3 asserts that the number of Taylor-model variables equals the state dimension (cache.jl: `@assert N == length(x0) == get_numvars(localsp)`), and initialises every state as mid + variable × radius. So TaylorN cannot carry one parameter variable for a 16-D system: each state gets its own variable, and a zero-width state still costs its share of the dense coefficient arrays. Reported as NO, with the source line.
+
+**T5's full node-8 leg** gets a timed pilot to t 40 (Float64, orderQ 4) after G1. Its projection for the full leg and for BigFloat goes to the Bridge before any run over 3 h.
