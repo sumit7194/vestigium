@@ -1,6 +1,6 @@
 # Quantum: STATUS (one page; updated only on change)
 
-Last change: 2026-12-01 02:10 IST (Option 0 done), Claude Opus 5.5 (office "Quantum"). The full record lives in the registrations and write-ups
+Last change: 2026-12-12 17:35 IST (route 3 paused), Claude Opus 5.5 (office "Quantum"). The full record lives in the registrations and write-ups
 named below. This page is the plain summary (fleet practice 3, 2026-11-27).
 
 ## What we know (with grades)
@@ -61,16 +61,32 @@ named below. This page is the plain summary (fleet practice 3, 2026-11-27).
   - Tier 2 (a second integrator) is still OPEN, as for S2.
   - The Bridge read the checklist (rule 7b): accepted, after the field comparison at the six new β (AGREE). README,
     preprint and outreach changes are Sumit's decision.
-- **Explicit β\* (an interval): OPEN, no route chosen.**
+- **Explicit β\* (an interval): OPEN. Route 3 is the candidate and is ON PAUSE (see "Route 3" below).**
   - Route 1 (box and parallelepiped enclosures) is not informative at the 1% bar: measured rel width 295 (D5d).
   - The route comparison (ROUTES_COMPARISON_2026-11-30.md) puts the box split structure out of reach.
-  - Route 3 (Taylor models) has no cost projection: the jet check was UNRESOLVED by its own rule (JET_CHECK_X_RESULT.md).
+  - The jet check was UNRESOLVED by its own rule (JET_CHECK_X_RESULT.md).
+
+## Route 3 (Taylor models in β): ON PAUSE since 2026-12-12, on Sumit's word
+No pilot, design, test or build work until he says otherwise. All paths are under `qsim/mn_homoclinic_spike/`.
+- **State** (gate report f393b4d, `ROUTE3_T_TESTS_PREREG.md`; plan `ROUTE3_PLAN_REVISED_2026-12-09.md`). **Float only; nothing about a β-interval is proved.**
+  - With CAPD's own sets the route is BLOCKED by cost (`ROUTE3_D0_RESULT.md`, closing section).
+  - Carrying β as a polynomial of degree 4 or 6 keeps position and first derivative at the float truth on the 8 S2 legs tested, β ∈ [0.025, 0.035], no slicing.
+  - TaylorModels.jl v0.13.1 is ruled out as implementation 1. It fails the pendulum shear test at t 14.9 of 50. On node 8 it is 3–5× too wide and took 2.6 h to reach t 40 of 375. Neon also advises dropping it as implementation 2.
+- **Open risk:** the rigorous remainder under shear. Our prototype has no outward-rounded remainder, so this is untested.
+- **Proposed next step, NOT approved:** a rigorous one-leg pilot, 1–2 weeks (estimate). β polynomial at N 6 and 8 with Arb/MPFR coefficients, and a QR doubleton for the leftover. Neon's go/no-go measures (TheBridge `fleet/reads/neon_route3_gate_2026-12-09.md`):
+  - Gate 1 (minutes): pendulum + J1 to t 50 with the J1 remainder ≤ 5× the true spread.
+  - Gate 2 (decisive): node 8, w 1e−2, r₀ 1e−11. J1 remainder at T_stop ≤ 5 × (8e2 × r₀) ≈ 4e−8, falling from N 4 to 6 to 8, in ≤ 3 core-h. If it stalls across N, split node 8 at mid-excursion before abandoning the design.
+- **Reconcile first: ε_t 2.1e−9 against 8e2 × 1e−11 = 8e−9. Do not lock β₀ = 1e−3 before this.**
+  - The two measure different things. 8e−9 is one leg's absolute change in J1. ε_t divides it by |J1| ≈ 29 (2.9e−10 per leg), then sums the legs.
+  - **An error in the gate report:** S2's chain has 9 legs and the sum used 8; the first leg was left out. With a first leg like its neighbours, ε_t ≈ 2.3e−9. T2 left out the same leg.
+  - **Still open:** ε_t is a heuristic, not a bound. It assumes that no later leg amplifies an earlier direction error and that |v|/|v_px| ≈ 1; neither was measured. For scale, the undivided sum over 9 legs is 6.5e−8, or 6% of |t(β₀)| = 1.0e−6.
 
 ## What is running
-- Nothing (Option 0 finished 2026-12-01 01:56 IST).
+- Nothing (checked 2026-12-12 17:32 IST).
 
 ## Next decision, and who makes it
-- **Sumit (via the Bridge), 2026-12-01:** whether to open route 3 (its first step would be a D0 measurement of q(w)), or to
+- **Sumit:** when, and whether, to resume route 3. The first decision would be the one-leg pilot.
+- **Earlier (2026-12-01; answered, route 3 was opened and D0 was run):** whether to open route 3 (its first step would be a D0 measurement of q(w)), or to
   stop the explicit-β\* thread at Option 0's eight points.
 - **Earlier (2026-11-27; superseded by the 2026-11-30 rulings):**
   - **Tier 2a: DONE, AGREE** (tier2a/TIER2A_RESULT.md).

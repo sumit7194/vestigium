@@ -105,3 +105,9 @@ Sumit's cheap steps (relayed by the Bridge, 2026-12-09), after the revised plan 
   - Projection, ESTIMATE: the full leg (375) is ~25 h in Float64; BigFloat ×50–100 is beyond 1000 h.
   - **By the registered criterion (it reaches T_stop with rx ≤ 10 at BigFloat within ≤ 30 core-h per piece) TaylorModels.jl does NOT qualify as implementation 1. Its BigFloat run and its 10-variable tangent run were not made**, both being projected far over 3 h.
 - **T4 (precision):** not measured, since T5's BigFloat run was not made. The double/MPFR agreement of the wrap log (C0 sets) and S2's 128-bit certificate remain the only precision data.
+
+## Correction, 2026-12-12 (from the record; no new run; route 3 is on pause)
+- **T3, G0 and T2 covered 8 of S2's 9 legs.** `bvp.spec` has 9 leg times; the first leg (from the W^u point to z₁) was left out. "All S2 legs" above means the 8 legs from z₁ to z₈.
+  - With a first leg like its neighbours (2.85e−10), ε_t ≈ 2.34e−9 instead of 2.06e−9. The G0 reading at r = 1e−11 does not change. T2 says nothing about the first leg.
+- **ε_t is a heuristic, not a bound.** It assumes that later legs do not amplify an earlier direction error and that |v|/|v_px| ≈ 1. Neither was measured, so β₀ = 1e−3 is not locked. STATUS.md lists this as the first thing to reconcile.
+- Saved from the scratchpad or inline use: `g0_budget.py` (output identical), `tmjl/g1_pendulum_abstol_descriptive.jl` (run with G1_ABSTOL=1e-12) and `tmjl/env/` (the pinned Julia environment).
